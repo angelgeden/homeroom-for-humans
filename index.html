@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#141311">
+  <meta name="theme-color" content="#000000">
   <script>try{var t=JSON.parse(localStorage.getItem("homeroom-prefs")||"{}").theme;if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -349,7 +349,7 @@
         /* dark (default) */
         --bg:#141311;--surface:#1b1a17;--surface2:#23211d;--input:#100f0d;
         --line:#2f2c28;--line2:#423e38;--ink:#f1ede3;--muted:#aaa497;--dim:#7d786e;
-        --accent:#F2B33D;--accent-ink:#1F1D1A;--accent-tint:rgba(242,179,61,.12);
+        --accent:#bdb8ff;--accent-ink:#17162a;--accent-tint:rgba(189,184,255,.12);
         --g:#52d18f;--y:#f4c84f;--r:#ff6f6b;--gt:#6fdca2;--yt:#f6d26e;--rt:#ff8a86;
         --g-tint:rgba(82,209,143,.09);--y-tint:rgba(244,200,79,.09);--r-tint:rgba(255,111,107,.09);
         --on-zone:#141311;--toast-bg:#f1ede3;--toast-ink:#141311;--grain:.035;
@@ -363,7 +363,7 @@
       :root[data-theme="light"]{
         --bg:#f5f2eb;--surface:#fffdf8;--surface2:#efebe2;--input:#fffdf8;
         --line:#e1dbcf;--line2:#cbc3b4;--ink:#1d1b17;--muted:#5d584e;--dim:#857f73;
-        --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.16);
+        --accent:#4b44b5;--accent-ink:#ffffff;--accent-tint:rgba(75,68,181,.08);
         --g:#2fae6b;--y:#e2ae1c;--r:#e5484d;--gt:#1c7a4b;--yt:#875b00;--rt:#bf2f37;
         --g-tint:rgba(47,174,107,.08);--y-tint:rgba(226,174,28,.10);--r-tint:rgba(229,72,77,.07);
         --on-zone:#ffffff;--toast-bg:#1d1b17;--toast-ink:#f5f2eb;--grain:0;
@@ -373,7 +373,7 @@
         :root:not([data-theme="dark"]){
           --bg:#f5f2eb;--surface:#fffdf8;--surface2:#efebe2;--input:#fffdf8;
           --line:#e1dbcf;--line2:#cbc3b4;--ink:#1d1b17;--muted:#5d584e;--dim:#857f73;
-          --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.16);
+          --accent:#4b44b5;--accent-ink:#ffffff;--accent-tint:rgba(75,68,181,.08);
           --g:#2fae6b;--y:#e2ae1c;--r:#e5484d;--gt:#1c7a4b;--yt:#875b00;--rt:#bf2f37;
           --g-tint:rgba(47,174,107,.08);--y-tint:rgba(226,174,28,.10);--r-tint:rgba(229,72,77,.07);
           --on-zone:#ffffff;--toast-bg:#1d1b17;--toast-ink:#f5f2eb;--grain:0;
@@ -401,8 +401,9 @@
       header:after{display:none}
       .eyebrow{font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.2em;color:var(--muted)!important}
       h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.04;font-size:clamp(2.5rem,6.5vw,4.3rem);margin:0 0 12px;color:var(--ink)}
-      h1.brand-title{display:flex;align-items:center;gap:.32em}
-      .locker-mark{flex:0 0 auto;width:.9em;height:.9em;border-radius:.2em}
+      h1 .dots{display:flex;gap:4px;margin-top:12px}
+      h1 .dots i{display:block;width:30px;height:5px}
+      h1 .dots i:nth-child(1){background:var(--g)}h1 .dots i:nth-child(2){background:var(--y)}h1 .dots i:nth-child(3){background:var(--r)}
       header p.description{color:var(--muted);font-size:1.02rem}
       #planSub{font-family:var(--font-mono);color:var(--accent);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
       .privacy-pill{border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--muted);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
@@ -410,7 +411,7 @@
       .hdr-btn:hover{background:var(--surface2)}
       header .header-main{padding-right:58px}
       @media(min-width:900px){header .header-main{padding-right:64px}}
-      @media(max-width:650px){body.mode-quick header{padding:calc(14px + env(safe-area-inset-top)) 0 14px}body.mode-quick h1{font-size:1.75rem;margin:0}body.mode-quick #planSub{margin-top:4px}}
+      @media(max-width:650px){body.mode-quick header{padding:calc(14px + env(safe-area-inset-top)) 0 14px}body.mode-quick h1{font-size:1.75rem;margin:0}body.mode-quick h1 .dots{margin-top:7px}body.mode-quick h1 .dots i{width:18px;height:3px}body.mode-quick #planSub{margin-top:4px}}
 
       /* ---------- Panels, toolbar, tabs ---------- */
       .top-panel,.quick-top,.check-card,.zone,.quick-zone,.log-list,.overlay-card,dialog{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:none}
@@ -731,58 +732,208 @@
     .hard-row label{margin:0!important}
     .hard-row input[type=text]{width:100%;padding:10px 12px;font-size:1rem}
     .hard-done{font-weight:700;color:var(--gt);margin:6px 0 0}
-    /* ================= Homeroom for Humans shell ================= */
-    body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    /* ================= Homeroom for Humans: Apple-style layer ================= */
+    @media screen{
+      :root{
+        --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,'Segoe UI',Roboto,sans-serif;
+        --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,'Segoe UI',Roboto,sans-serif;
+        --font-mono:var(--font-body);
+        --r-sm:10px;--r-md:16px;
+        --bg:#000000;--surface:#1C1C1E;--surface2:#2C2C2E;--input:#1C1C1E;
+        --line:#38383A;--line2:#48484A;--ink:#FFFFFF;--muted:#8E8E93;--dim:#636366;
+        --accent:#F2B33D;--accent-ink:#1F1D1A;--accent-tint:rgba(242,179,61,.14);
+        --g:#30D158;--y:#FFD60A;--r:#FF453A;--gt:#30D158;--yt:#FFD60A;--rt:#FF6961;
+        --on-zone:#000000;--toast-bg:#F2F2F7;--toast-ink:#000000;--grain:0;
+        --help-bg:#D92D20;--muted2:#AEAEB2;--tabbar:rgba(22,22,24,.92);
+      }
+      :root[data-theme="light"]{
+        --bg:#F2F2F7;--surface:#FFFFFF;--surface2:#E5E5EA;--input:#FFFFFF;
+        --line:#D1D1D6;--line2:#C7C7CC;--ink:#000000;--muted:#6C6C70;--dim:#8E8E93;
+        --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.2);
+        --g:#248A3D;--y:#E2AE1C;--r:#D70015;--gt:#1C7A4B;--yt:#875B00;--rt:#BF2F37;
+        --on-zone:#FFFFFF;--toast-bg:#1C1C1E;--toast-ink:#FFFFFF;--muted2:#3C3C43;--tabbar:rgba(249,249,249,.94);
+      }
+      @media (prefers-color-scheme:light){
+        :root:not([data-theme="dark"]){
+          --bg:#F2F2F7;--surface:#FFFFFF;--surface2:#E5E5EA;--input:#FFFFFF;
+          --line:#D1D1D6;--line2:#C7C7CC;--ink:#000000;--muted:#6C6C70;--dim:#8E8E93;
+          --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.2);
+          --g:#248A3D;--y:#E2AE1C;--r:#D70015;--gt:#1C7A4B;--yt:#875B00;--rt:#BF2F37;
+          --on-zone:#FFFFFF;--toast-bg:#1C1C1E;--toast-ink:#FFFFFF;--muted2:#3C3C43;--tabbar:rgba(249,249,249,.94);
+        }
+      }
+      body{font-feature-settings:normal;letter-spacing:-.01em}
+      /* header: iOS large title */
+      header{border-bottom:0;padding:calc(18px + env(safe-area-inset-top)) 0 8px}
+      header .header-main{padding-right:130px}
+      body:not(.in-room) header .header-main{padding-right:190px}
+      body.in-room .hdr-btn{display:none!important}
+      .eyebrow{font-size:.8rem!important;font-weight:600;letter-spacing:.02em!important;text-transform:uppercase;margin:0 0 2px}
+      h1{font-weight:800;letter-spacing:-.025em;font-size:2.125rem!important;line-height:1.1;margin:0 0 4px}
+      body.in-room header p.description,body.in-room .privacy-pill{display:none}
+      header p.description{font-size:.95rem}
+      .privacy-pill{border-radius:999px;letter-spacing:.02em;text-transform:none;font-size:.78rem}
+      .hdr-btn{border-radius:999px;border:0;background:var(--surface2);width:40px;height:40px;right:136px!important;top:calc(14px + env(safe-area-inset-top))!important}
+      /* controls */
+      body .btn{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600;border-radius:12px;min-height:44px}
+      body .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      body .btn.primary:hover{filter:brightness(1.06)}
+      .tabs{border:0!important;background:var(--surface)!important;border-radius:10px!important;padding:3px!important;gap:3px!important}
+      .tabs button{border:0!important;border-radius:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:.88rem!important;padding:8px 6px!important;margin:0!important}
+      .tabs button[aria-selected="true"]{background:var(--surface2)!important;color:var(--ink)!important}
+      .zone-pick button{text-transform:none;letter-spacing:0;font-size:.88rem;border-radius:999px}
+      .crisis a{border-radius:14px}
+      .person a,.person button,.tools-row button,.tools-row button.share,.pending,.pending button,.prompt-card,.contact-card,.emergency-bar{border-radius:12px}
+      .field-label,label.field-label,.metadata .field-label,.prompt-card label,.contact-card label,.quick-entry h4{letter-spacing:.02em!important}
+      .zone-heading h2,.quick-zone h3,.quick-top h2,.check-card h2,.overlay-card h2,dialog h2{letter-spacing:-.02em;font-weight:800}
+      dialog{border-radius:20px}
+      .toast{border-radius:14px}
+    }
+
+    /* ---------- shell ---------- */
+    body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
     body.in-room #main{display:none!important}
-    .beta-bar{background:#F2B33D;color:#1F1D1A;font-size:.82rem;font-weight:600;text-align:center;padding:7px 44px 7px 12px;line-height:1.35}
-    .room-view{padding-top:18px;padding-bottom:18px}
-    .room{display:flex;flex-direction:column;gap:14px}
+    body.in-room.has-mini{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+    .beta-bar{background:#F2B33D;color:#1F1D1A;font-size:.8rem;font-weight:600;text-align:center;padding:6px 12px;line-height:1.35}
+    h1.brand-title{display:flex;align-items:center;gap:.28em}
+    .locker-mark{flex:0 0 auto;width:.82em;height:.82em;border-radius:.2em}
+    .help-pill{position:fixed;top:calc(env(safe-area-inset-top) + 46px);right:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:999px;border:0;background:var(--help-bg,#D92D20);color:#FFFFFF;font:inherit;font-size:.9rem;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
+    .room-view{padding-top:6px;padding-bottom:18px}
+    .room{display:flex;flex-direction:column;gap:22px}
     .room[hidden]{display:none!important}
-    .room-intro{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
-    .room-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px}
-    .room-card h2{font-family:var(--font-display);font-size:1.35rem;margin:0 0 6px;color:var(--ink)}
-    .room-card h3{font-size:1rem;margin:16px 0 8px;color:var(--ink)}
-    .room-card p{margin:0 0 8px;color:var(--ink);line-height:1.5}
-    .room-card .kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-    .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-    .room-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .room-actions .btn{min-height:44px}
-    .room-card .stress-opts{display:grid;gap:8px}
-    .lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
-    .lesson summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;min-height:44px}
-    .lesson summary::-webkit-details-marker{display:none}
-    .lesson summary .num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-weight:800;font-size:.9rem;color:var(--accent)}
-    .lesson summary b{display:block;font-size:1.05rem;color:var(--ink)}
-    .lesson summary small{display:block;color:var(--muted);font-size:.86rem}
-    .lesson summary:after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--muted)}
-    .lesson[open] summary:after{content:"–"}
-    .lesson .lesson-body{padding:0 18px 18px 64px}
-    .lesson .lesson-body p{margin:0 0 10px;color:var(--ink);line-height:1.5}
-    .lesson .lesson-body .tag{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-    @media(max-width:560px){.lesson .lesson-body{padding:0 16px 16px}}
-    .corner{border-left:4px solid var(--corner,var(--accent))}
-    .corner.meditation{--corner:#8f86e8}.corner.garden{--corner:var(--g)}.corner.soft{--corner:#e7a0c0}.corner.make{--corner:#F2B33D}
-    .corner-photo{display:block;width:100%;height:150px;object-fit:cover;border-radius:var(--r-sm);margin:0 0 12px;background:var(--surface2)}
-    .room-note{font-size:.86rem;color:var(--muted);margin:4px 0 0}
-    .room-foot{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:8px;line-height:1.5}
-    .locker-list{display:grid;gap:8px}
-    .locker-list button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
-    .locker-list button .ic{font-size:1.3rem}
-    .locker-list button b{display:block}
-    .locker-list button small{display:block;color:var(--muted);font-size:.85rem}
-    .room-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px env(safe-area-inset-bottom)}
-    .room-nav button{background:transparent;border:0;border-top:2px solid transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:58px;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.02em;cursor:pointer}
-    .room-nav button .ic{font-size:1.25rem;line-height:1}
-    .room-nav button[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
-    .room-nav button.bp[aria-current="page"]{border-top-color:var(--r)}
-    .help-fab{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:36;background:var(--r);color:var(--on-zone);border:0;border-radius:999px;padding:11px 16px;min-height:44px;font:inherit;font-weight:800;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer}
-    .qexit-float{bottom:calc(72px + env(safe-area-inset-bottom))!important}
-    .toast{bottom:calc(128px + env(safe-area-inset-bottom))!important}
+    .room-intro{margin:-12px 0 0;color:var(--muted2,var(--muted));font-size:.95rem;line-height:1.45}
+    .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+    .sec-head h2{margin:0;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+    .sec-head button{background:none;border:0;color:var(--accent);font:inherit;font-size:.95rem;cursor:pointer;padding:6px 0}
+    .card{background:var(--surface);border-radius:18px;padding:18px}
+    .card .kicker{font-size:.8rem;font-weight:600;color:var(--accent);margin:0}
+    .card h2{margin:2px 0 14px;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+    .stress4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .stress4 button{border:0;border-radius:14px;background:var(--surface2);color:var(--ink);padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:.78rem;font-weight:600;min-height:76px;cursor:pointer}
+    .stress4 button i{width:22px;height:22px;border-radius:50%;display:block}
+    .stress4 [data-hstress=ready] i{background:var(--g)}.stress4 [data-hstress=reacting] i{background:var(--y)}.stress4 [data-hstress=injured] i{background:#FF9F0A}.stress4 [data-hstress=ill] i{background:var(--r)}
+    .hello{display:flex;align-items:flex-end;gap:8px}
+    .hello>div{flex:1 1 auto;min-width:0}
+    .hello img{flex:0 0 auto;width:96px;height:auto;margin:-30px -6px -2px 0}
+    .card .note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+    .shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}
+    .shelf::-webkit-scrollbar{display:none}
+    .shelf>*{scroll-snap-align:start;flex:0 0 auto}
+    .lesson-card{width:min(300px,78vw);height:170px;border:0;border-radius:16px;position:relative;overflow:hidden;text-align:left;padding:0;cursor:pointer;color:#FFFFFF;font:inherit}
+    .lesson-card.light{color:#1F1D1A}
+    .lesson-card .ring{position:absolute;right:-34px;top:-34px;width:170px;height:170px;border-radius:50%;border:22px solid currentColor;opacity:.12}
+    .lesson-card .txt{position:absolute;left:18px;right:18px;bottom:16px}
+    .lesson-card small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+    .lesson-card b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+    .tile{width:140px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+    .tile .art,.corner-art{display:flex;align-items:flex-end;justify-content:center;border-radius:14px;overflow:hidden}
+    .tile .art img{width:118px;height:auto;margin-bottom:-4px}
+    .corner-art img{width:auto;height:112%;max-width:96%;object-fit:contain;object-position:bottom;margin-bottom:-6px}
+    .tile .art{width:140px;height:140px}
+    .tile b,.ctile b{display:block;font-size:.95rem;font-weight:600;margin-top:7px}
+    .tile small,.ctile small{display:block;font-size:.82rem;color:var(--muted)}
+    .glyph-ring{width:52px;height:52px;border-radius:50%;border:3px solid #FFFFFF;opacity:.92}
+    .glyph-leaf{width:40px;height:58px;border-radius:40px 40px 4px 40px;background:#FFFFFF;opacity:.92;transform:rotate(45deg)}
+    .glyph-cloud{width:66px;height:42px;border-radius:24px;background:#FFFFFF;opacity:.92}
+    .glyph-block{width:46px;height:46px;border-radius:10px;background:#FFFFFF;opacity:.92;transform:rotate(12deg)}
+    .c-meditation{background:#5E5CE6}.c-garden{background:#248A3D}.c-soft{background:#D9628E}.c-make{background:#B27A0E}.c-recess{background:#2F6FA8}
+    .recess-card{display:flex;align-items:center;gap:16px;min-height:116px;box-sizing:border-box;width:100%;border:0;border-radius:18px;padding:18px;position:relative;overflow:hidden;color:#FFFFFF;text-align:left;cursor:pointer;font:inherit}
+    .recess-card .hill{position:absolute;left:-30px;right:-30px;bottom:-64px;height:100px;border-radius:50%;background:#2A5E8E}
+    .recess-card .txt{position:relative;flex:1 1 auto;min-width:0}
+    .recess-card small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.88}
+    .recess-card b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
+    .recess-card .txt span.sub{display:block;font-size:.88rem;color:#FFFFFF;opacity:.9;margin-top:3px}
+    .recess-card .pose{position:relative;flex:0 0 auto;width:68px;height:auto;align-self:flex-end;margin:-6px 4px -20px 0}
+    .recess-card .pose{transform:scaleX(-1)}
+    .recess-card::after{content:"";position:absolute;right:66px;top:14px;width:26px;height:26px;border-radius:50%;background:#F2B33D}
+    .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    @media(min-width:700px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+    .ctile .corner-art{height:124px}
+    .group{background:var(--surface);border-radius:14px;overflow:hidden}
+    .group-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px 16px}
+    .row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 16px;min-height:54px;cursor:pointer}
+    .row+.row{border-top:.5px solid var(--line)}
+    .row .ico{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;color:#FFFFFF}
+    .row .ico svg{width:18px;height:18px}
+    .row .t{flex:1 1 auto;min-width:0}
+    .row .t b{display:block;font-weight:400;font-size:1.02rem}
+    .row .t small{display:block;font-size:.82rem;color:var(--muted)}
+    .row .chev{color:var(--dim);flex:0 0 auto}
+    .row[hidden]{display:none}
+    .class-hero{background:#F2B33D;color:#1F1D1A;border-radius:20px;position:relative;overflow:hidden;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+    .class-hero .ring{position:absolute;right:-60px;top:-40px;width:240px;height:240px;border-radius:50%;border:32px solid #1F1D1A;opacity:.1}
+    .class-hero .teacher{position:absolute;right:-6px;bottom:0;width:140px;height:auto}
+    .class-hero small,.class-hero h2,.class-hero>p{max-width:calc(100% - 135px)!important}
+    @media(min-width:560px){.class-hero .teacher{width:190px}.class-hero small,.class-hero h2,.class-hero>p{max-width:calc(100% - 200px)!important}}
+    .class-hero small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.78;position:relative}
+    .class-hero h2{position:relative;margin:4px 0 2px;font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:#1F1D1A}
+    .class-hero p{position:relative;margin:0;font-size:.95rem;line-height:1.4}
+    .hero-actions{display:flex;gap:10px}
+    .play-btn{flex:1 1 auto;height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+    .ep{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}
+    .ep .thumb{flex:0 0 132px;height:74px;border-radius:10px;position:relative;overflow:hidden}
+    .ep .thumb span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:800;color:#FFFFFF;opacity:.9}
+    .ep .thumb.light span{color:#1F1D1A}
+    .ep .thumb i{position:absolute;left:0;bottom:0;height:4px;background:#FFFFFF}
+    .ep .thumb.light i{background:#1F1D1A}
+    .ep b{display:block;font-size:1rem;font-weight:600;line-height:1.25}
+    .ep small{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+    .eplist{display:flex;flex-direction:column;gap:14px}
+    .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-radius:10px;padding:3px;gap:3px}
+    .seg button{height:36px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+    .seg button[aria-pressed="true"]{background:var(--surface2)}
+    .back-link{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--accent);font:inherit;font-size:1.05rem;padding:8px 0;min-height:44px;cursor:pointer;align-self:flex-start;margin-bottom:-14px}
+    .feel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .feel3 button{height:46px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+    .fine{font-size:.78rem;color:var(--muted);line-height:1.45;margin:10px 0 0}
+    .room-foot{font-size:.8rem;color:var(--muted);line-height:1.5;margin:0}
+    /* mini player */
+    .mini{position:fixed;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:34;height:62px;border-radius:14px;background:rgba(44,44,46,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;gap:12px;padding:0 6px 0 10px;box-shadow:0 8px 24px rgba(0,0,0,.4);color:#FFFFFF;border:0;font:inherit;text-align:left;cursor:pointer;max-width:620px;margin:0 auto}
+    .mini[hidden]{display:none}
+    .mini .art{width:42px;height:42px;border-radius:8px;flex:0 0 auto}
+    .mini .t{flex:1 1 auto;min-width:0}.mini b{display:block;font-size:.95rem;font-weight:600}.mini small{display:block;font-size:.8rem;color:#AEAEB2}
+    .mini .go{width:44px;height:44px;display:grid;place-items:center}
+    /* tab bar */
+    .room-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--tabbar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .room-nav button{background:transparent;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:52px;font:inherit;font-size:.66rem;font-weight:600;cursor:pointer}
+    .room-nav button svg{width:26px;height:26px}
+    .room-nav button[aria-current="page"]{color:var(--accent)}
+    :root[data-theme="light"] .room-nav button[aria-current="page"]{color:#B27A0E}
+    @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .room-nav button[aria-current="page"]{color:#9A6A0B}}
+    .qexit-float{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+    .toast{bottom:calc(166px + env(safe-area-inset-bottom))!important}
+    /* sheets */
     #helpDialog .crisis{display:flex;flex-direction:column;gap:8px;margin:12px 0}
-    #helpDialog .crisis a{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px;min-height:44px}
-    #practiceDialog .p-step{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-    #practiceDialog .p-text{font-size:1.2rem;line-height:1.5;color:var(--ink);min-height:5.5em;margin:6px 0 14px}
-    @media print{.room-nav,.help-fab,.room-view,.beta-bar{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
+    #helpDialog .crisis a{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px;min-height:48px}
+    #lessonDialog .tag{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+    #lessonDialog p{color:var(--ink);line-height:1.5;margin:0}
+    #lessonDialog .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .player{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 28px calc(26px + env(safe-area-inset-bottom));box-sizing:border-box;color:#FFFFFF;overflow-y:auto}
+    .player[hidden]{display:none}
+    .player .grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
+    .player .top{align-self:stretch;display:flex;justify-content:space-between;align-items:center;margin-top:10px;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
+    .player .top button.x{width:44px;height:44px;border:0;background:none;color:#FFFFFF;display:grid;place-items:center;cursor:pointer}
+    .player .where{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.78)}
+    .player .help-in{height:34px;padding:0 13px;border-radius:999px;border:0;background:#D92D20;color:#FFFFFF;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+    .player .art{margin-top:20px;width:min(300px,72vw);aspect-ratio:1;border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+    .player .art .glow{position:absolute;left:14%;top:12%;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16)}
+    .player .art img{position:relative;width:auto;height:88%;max-width:92%;object-fit:contain;object-position:bottom;margin-bottom:-2%}
+    .player .meta,.player .bar,.player .stepbox{align-self:stretch;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
+    .player .meta{margin-top:24px}
+    .player .meta b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+    .player .meta small{display:block;font-size:1rem;color:rgba(255,255,255,.75);margin-top:2px}
+    .player .bar{margin-top:16px}
+    .player .bar .track{height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+    .player .bar .fill{height:100%;background:#FFFFFF;transition:width .25s}
+    .player .bar .lbl{display:flex;justify-content:space-between;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.7);margin-top:6px}
+    .player .stepbox{margin-top:16px;font-size:1.2rem;line-height:1.5;min-height:5.2em}
+    .player .ctrls{display:flex;align-items:center;gap:40px;margin-top:6px}
+    .player .ctrls button{border:0;background:none;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;width:64px;height:64px}
+    .player .ctrls button:disabled{opacity:.35;cursor:default}
+    .player .ctrls .main-btn{width:76px;height:76px;border-radius:50%;background:#FFFFFF;color:#000000;font:inherit;font-weight:800;font-size:.95rem}
+    .player .foot{margin-top:auto;padding-top:18px;font-size:.82rem;color:rgba(255,255,255,.75);text-align:center}
+    @media print{.room-nav,.help-pill,.room-view,.beta-bar,.mini,.player{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
   </style>
 </head>
 <body>
@@ -964,129 +1115,198 @@
   <div class="footer-row"><span>My Safety Plan · Works offline · No account · Your answers stay on your device</span><span>A planning tool, not an emergency service. Best used alongside a clinician and people you trust.</span></div>
 </main>
 <div id="roomView" class="shell room-view" hidden>
-  <section class="room" id="room-homeroom" aria-labelledby="hrGreet" hidden>
-    <div class="room-card">
-      <h2 id="hrGreet">Welcome to Homeroom</h2>
-      <p>Come as you are. All are welcome. Start with a quick check on how much is on you today.</p>
-      <h3 id="hrStressTitle">How's my stress right now?</h3>
-      <div class="stress-opts" role="group" aria-labelledby="hrStressTitle">
-        <button type="button" class="stress-opt ready" data-hstress="ready"><i aria-hidden="true"></i><span><b>Ready</b><small>Coping well. Getting things done.</small></span></button>
-        <button type="button" class="stress-opt reacting" data-hstress="reacting"><i aria-hidden="true"></i><span><b>Reacting</b><small>A lot going on, but it will pass.</small></span></button>
-        <button type="button" class="stress-opt injured" data-hstress="injured"><i aria-hidden="true"></i><span><b>Hurting</b><small>It isn't passing. Hard to stay in control.</small></span></button>
-        <button type="button" class="stress-opt ill" data-hstress="ill"><i aria-hidden="true"></i><span><b>Not okay</b><small>I'm struggling, or it's lasted for weeks.</small></span></button>
+  <!-- ============ HOMEROOM ============ -->
+  <section class="room" id="room-homeroom" aria-label="Homeroom" hidden>
+    <div class="card">
+      <div class="hello">
+        <div><p class="kicker" id="hrGreet">Welcome</p>
+        <h2 id="hrStressTitle">How's your stress right now?</h2></div>
+        <img src="images/tea.webp" alt="Angel sitting on a cushion with a warm drink" width="96" height="113">
       </div>
-      <p class="room-note">Your answer opens the next step in your safety plan.</p>
+      <div class="stress4" role="group" aria-labelledby="hrStressTitle">
+        <button type="button" data-hstress="ready"><i aria-hidden="true"></i>Ready</button>
+        <button type="button" data-hstress="reacting"><i aria-hidden="true"></i>Reacting</button>
+        <button type="button" data-hstress="injured"><i aria-hidden="true"></i>Hurting</button>
+        <button type="button" data-hstress="ill"><i aria-hidden="true"></i>Not okay</button>
+      </div>
+      <p class="note">Your answer opens the next step in your safety plan.</p>
     </div>
-    <div class="room-grid">
-      <div class="room-card">
-        <p class="kicker">Today's practice</p>
-        <h2 id="hrPracticeTitle"></h2>
-        <p id="hrPracticeText"></p>
-        <div class="room-actions"><button type="button" class="btn primary" id="hrPracticeGo">Try it</button></div>
-      </div>
-      <div class="room-card">
-        <p class="kicker">Today's lesson</p>
-        <h2 id="hrLessonTitle"></h2>
-        <p id="hrLessonText"></p>
-        <div class="room-actions"><button type="button" class="btn" id="hrLessonGo">Read it in Class</button></div>
+
+    <button type="button" class="recess-card c-recess" data-go="recess">
+      <span class="hill" aria-hidden="true"></span>
+      <span class="txt"><small id="hrRecessMeta">Recess</small><b id="hrRecessTitle">Walk and notice five things</b><span class="sub">Step out, then come back and check in</span></span>
+      <img class="pose" src="images/recess.webp" alt="" width="68" height="121">
+    </button>
+
+    <div>
+      <div class="sec-head"><h2>Today in Class</h2><button type="button" data-room="class">See All</button></div>
+      <div class="shelf" id="hrLessons"></div>
+    </div>
+
+    <div>
+      <div class="sec-head"><h2>Corners</h2><button type="button" data-room="corners">See All</button></div>
+      <div class="shelf">
+        <button type="button" class="tile" data-corner="meditation"><span class="art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Breath and body</small></button>
+        <button type="button" class="tile" data-corner="garden"><span class="art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to now</small></button>
+        <button type="button" class="tile" data-corner="soft"><span class="art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Kindness first</small></button>
+        <button type="button" class="tile" data-corner="make"><span class="art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Busy hands</small></button>
       </div>
     </div>
     <p class="room-foot">Homeroom for Humans is emotional education. It isn't therapy, diagnosis or an emergency service. Use it alongside the people and care that support you. Everything you write stays on this device.</p>
   </section>
 
+  <!-- ============ CLASS ============ -->
   <section class="room" id="room-class" aria-label="Class" hidden>
-    <p class="room-intro">Each lesson has three parts: the idea, what it looks like in real life, and a small practice to try.</p>
-    <div id="lessonList" class="room" style="gap:10px"></div>
+    <div class="class-hero">
+      <span class="ring" aria-hidden="true"></span>
+      <img class="teacher" src="images/teacher.webp" alt="Angel holding up the Homeroom locker" width="140" height="174">
+      <small>Season 1 · <span id="clCount">9</span> lessons</small>
+      <h2>Feelings 101</h2>
+      <p>The emotional skills nobody taught us in school. One idea at a time.</p>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="play-btn" id="clContinue"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span id="clContinueLabel">Start Lesson 1</span></button>
+    </div>
+    <div>
+      <div class="sec-head"><h2>Lessons</h2></div>
+      <div class="eplist" id="lessonList"></div>
+    </div>
   </section>
 
+  <!-- ============ CORNERS ============ -->
   <section class="room" id="room-corners" aria-label="Corners" hidden>
-    <p class="room-intro">Pick a corner and stay as long as you like. If a practice doesn't feel right, stop. Keeping your eyes open is always fine.</p>
-    <div class="room-card corner meditation" id="corner-meditation">
-      <p class="kicker">Meditation corner</p>
-      <h2>Slow down and settle</h2>
-      <p>Quiet practices for your breath and body.</p>
-      <div class="room-actions">
-        <button type="button" class="btn primary" data-practice="breathe">🫁 Breathe with me</button>
-        <button type="button" class="btn" data-practice="bodyscan">Two-minute body scan</button>
-        <button type="button" class="btn" data-practice="notice">Notice and name</button>
+    <p class="room-intro">Places to practice. Stay as long as you like. If a practice doesn't feel right, stop.</p>
+    <div>
+      <div class="sec-head"><h2>Inside</h2></div>
+      <div class="cgrid">
+        <button type="button" class="ctile" data-corner="meditation"><span class="corner-art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Slow down and settle</small></button>
+        <button type="button" class="ctile" data-corner="garden"><span class="corner-art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to right now</small></button>
+        <button type="button" class="ctile" data-corner="soft"><span class="corner-art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Be gentle with yourself</small></button>
+        <button type="button" class="ctile" data-corner="make"><span class="corner-art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Busy hands, quieter mind</small></button>
       </div>
     </div>
-    <div class="room-card corner garden" id="corner-garden">
-      <p class="kicker">Garden corner</p>
-      <h2>Come back to right now</h2>
-      <p>Use your senses and the living world to ground yourself.</p>
-      <div class="room-actions">
-        <button type="button" class="btn primary" data-practice="grounding">5-4-3-2-1 grounding</button>
-        <button type="button" class="btn" data-practice="growing">Find something growing</button>
-      </div>
+    <div id="cornerDetail" hidden>
+      <div class="sec-head"><h2 id="cdTitle"></h2></div>
+      <div class="group" id="cdList"></div>
     </div>
-    <div class="room-card corner soft" id="corner-soft">
-      <p class="kicker">Soft corner</p>
-      <h2>Be gentle with yourself</h2>
-      <p>Blankets-and-soft-things energy. Practices for the days you need kindness more than advice.</p>
-      <div class="room-actions">
-        <button type="button" class="btn primary" data-practice="kind">Kind words for a hard moment</button>
-        <button type="button" class="btn" data-practice="comfort">Make a comfort plan</button>
-      </div>
-    </div>
-    <div class="room-card corner make" id="corner-make">
-      <p class="kicker">Make corner</p>
-      <h2>Busy hands, quieter mind</h2>
-      <p>Painting, building, sorting, doodling. Giving your hands one small job can help your thoughts slow down.</p>
-      <div class="room-actions">
-        <button type="button" class="btn primary" data-practice="busyhands">Ten minutes of busy hands</button>
-        <button type="button" class="btn" data-practice="sortreset">Reset one small space</button>
-      </div>
+    <div>
+      <div class="sec-head"><h2>Step outside</h2></div>
+      <button type="button" class="recess-card c-recess" data-go="recess">
+        <span class="hill" aria-hidden="true"></span>
+        <span class="txt"><small>Recess</small><b>Movement that leaves the room</b><span class="sub">Walks, stretches, one song to dance to</span></span>
+        <img class="pose" src="images/recess.webp" alt="" width="68" height="121">
+      </button>
     </div>
   </section>
 
+  <!-- ============ RECESS ============ -->
+  <section class="room" id="room-recess" aria-label="Recess" hidden>
+    <button type="button" class="back-link" data-room="corners"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Corners</button>
+    <p class="room-intro" style="margin-top:0">Movement that leaves the room. Go as you are, put the phone away, and come back to check in.</p>
+    <button type="button" class="recess-card c-recess" id="rcHero">
+      <span class="hill" aria-hidden="true"></span>
+      <span class="txt"><small id="rcHeroMeta">Today's recess</small><b id="rcHeroTitle"></b><span class="sub">Tap to start</span></span>
+      <img class="pose" src="images/recess.webp" alt="" width="68" height="121">
+    </button>
+    <div>
+      <div class="seg" role="group" aria-label="How much energy do I have?">
+        <button type="button" data-energy="low" aria-pressed="true">Low energy</button>
+        <button type="button" data-energy="some" aria-pressed="false">Some</button>
+        <button type="button" data-energy="lots" aria-pressed="false">Lots</button>
+      </div>
+    </div>
+    <div class="group" id="rcList"></div>
+    <div class="card">
+      <h2 style="margin-bottom:4px">Back from recess?</h2>
+      <p style="margin:0 0 12px;color:var(--muted2,var(--muted))">How do you feel compared with before?</p>
+      <div class="feel3">
+        <button type="button" data-feel="lighter">Lighter</button>
+        <button type="button" data-feel="same">About the same</button>
+        <button type="button" data-feel="harder">Harder</button>
+      </div>
+      <p class="fine">No steps, goals or streaks. Sitting and gentle options always count. If you feel worse, your safety plan and Need help are always one tap away.</p>
+    </div>
+  </section>
+
+  <!-- ============ MY LOCKER ============ -->
   <section class="room" id="room-locker" aria-label="My Locker" hidden>
     <p class="room-intro">Your tools, ready when you need them. Everything here is saved only on this device.</p>
-    <div class="room-card">
-      <p class="kicker">Check in</p>
-      <div class="locker-list">
-        <button type="button" data-go="zones"><span class="ic" aria-hidden="true">🚦</span><span><b>My zones</b><small>Green, yellow and red: what helps in each.</small></span></button>
-        <button type="button" data-go="check"><span class="ic" aria-hidden="true">🫀</span><span><b>Feelings check-in</b><small>Name the feeling, notice your body, see what helps.</small></span></button>
-        <button type="button" data-go="patterns"><span class="ic" aria-hidden="true">📈</span><span><b>My patterns</b><small>What's come up over the last 30 days.</small></span></button>
+    <div>
+      <p class="group-label">Check in</p>
+      <div class="group">
+        <button type="button" class="row" data-go="zones"><span class="ico" style="background:#30A14E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg></span><span class="t"><b>My zones</b><small>What helps in green, yellow and red</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="check"><span class="ico" style="background:#D9628E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="t"><b>Feelings check-in</b><small>Name it, notice it, find what helps</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="patterns"><span class="ico" style="background:#2F6FA8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></span><span class="t"><b>My patterns</b><small>The last 30 days</small></span><span class="chev">›</span></button>
       </div>
     </div>
-    <div class="room-card">
-      <p class="kicker">Tools</p>
-      <div class="locker-list">
-        <button type="button" data-go="thought"><span class="ic" aria-hidden="true">🧠</span><span><b>Thought log</b><small>Catch a thought and look at it from another side.</small></span></button>
-        <button type="button" data-go="cope"><span class="ic" aria-hidden="true">🗓</span><span><b>Cope ahead</b><small>Plan and practice for something hard that's coming.</small></span></button>
-        <button type="button" data-go="say"><span class="ic" aria-hidden="true">💬</span><span><b>What I'll say</b><small>Build a clear, kind way to ask for what you need.</small></span></button>
-        <button type="button" data-go="feel"><span class="ic" aria-hidden="true">🌿</span><span><b>My feel-good week</b><small>Soothing things that fill you back up.</small></span></button>
-        <button type="button" data-go="rel" id="lockerRel"><span class="ic" aria-hidden="true">🤍</span><span><b>Relationship check</b><small>Reflect on how a relationship feels.</small></span></button>
-        <button type="button" data-go="skills"><span class="ic" aria-hidden="true">🧰</span><span><b>Skills library</b><small>Coping skills, with how-tos.</small></span></button>
+    <div>
+      <p class="group-label">Tools</p>
+      <div class="group">
+        <button type="button" class="row" data-go="thought"><span class="ico" style="background:#5E5CE6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9z"/></svg></span><span class="t"><b>Thought log</b><small>Look at a thought from another side</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="cope"><span class="ico" style="background:#B27A0E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="t"><b>Cope ahead</b><small>Plan for something hard that's coming</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="say"><span class="ico" style="background:#248A3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg></span><span class="t"><b>What I'll say</b><small>Ask for what you need, clearly and kindly</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="feel"><span class="ico" style="background:#4C8C6A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></span><span class="t"><b>My feel-good week</b><small>Things that fill you back up</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="rel" id="lockerRel"><span class="ico" style="background:#8E8E93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="11" r="2.5"/><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M14 15.5c2.6-.6 5.3.5 7 3.5"/></svg></span><span class="t"><b>Relationship check</b><small>Reflect on how a relationship feels</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="skills"><span class="ico" style="background:#3A3A3C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span><span class="t"><b>Skills library</b><small>Coping skills, with how-tos</small></span><span class="chev">›</span></button>
       </div>
     </div>
   </section>
 </div>
+
+<button type="button" class="mini" id="mini" hidden aria-label="Start today's practice">
+  <span class="art" id="miniArt"></span>
+  <span class="t"><b id="miniTitle">Breathe with me</b><small id="miniSub">Today's practice</small></span>
+  <span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
+</button>
+
 <nav class="room-nav" aria-label="Rooms">
-  <button type="button" data-room="homeroom"><span class="ic" aria-hidden="true">🍎</span>Homeroom</button>
-  <button type="button" data-room="class"><span class="ic" aria-hidden="true">✏️</span>Class</button>
-  <button type="button" data-room="corners"><span class="ic" aria-hidden="true">🌱</span>Corners</button>
-  <button type="button" data-room="locker"><span class="ic" aria-hidden="true">🗂</span>My Locker</button>
-  <button type="button" data-room="backpack" class="bp"><span class="ic" aria-hidden="true">🎒</span>My Backpack</button>
+  <button type="button" data-room="homeroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 7h6M9 10h6M9 13h6M14.5 16.5v2"/></svg>Homeroom</button>
+  <button type="button" data-room="class"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20H4v-4z"/><path d="M14 6l4 4"/></svg>Class</button>
+  <button type="button" data-room="corners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>Corners</button>
+  <button type="button" data-room="locker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M8 9v2M16 9v2"/></svg>My Locker</button>
+  <button type="button" data-room="backpack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 3.5h6M9 14h6v4H9z"/></svg>Backpack</button>
 </nav>
-<button type="button" class="help-fab" id="helpFab" aria-haspopup="dialog">Need help now</button>
+<button type="button" class="help-pill" id="helpFab" aria-haspopup="dialog">Need help</button>
+
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <form method="dialog">
     <h2 id="helpTitle">Need help now</h2>
     <p>If you might act on thoughts of hurting yourself or someone else, reach out now. You don't have to be sure it's an emergency.</p>
     <div class="crisis" id="helpCrisis" aria-label="Crisis support"></div>
-    <div class="dialog-actions"><button type="button" class="btn" id="helpPlan">🎒 Open my safety plan</button><span></span><button type="button" class="btn primary" id="helpClose">Close</button></div>
+    <div class="dialog-actions"><button type="button" class="btn" id="helpPlan">Open my safety plan</button><span></span><button type="button" class="btn primary" id="helpClose">Close</button></div>
   </form>
 </dialog>
-<dialog id="practiceDialog" aria-labelledby="pTitle">
+
+<dialog id="lessonDialog" aria-labelledby="lsTitle">
   <form method="dialog">
-    <h2 id="pTitle"></h2>
-    <p class="p-step" id="pStep"></p>
-    <p class="p-text" id="pText" aria-live="polite"></p>
-    <div class="dialog-actions"><button type="button" class="btn" id="pBack">Back</button><span></span><button type="button" class="btn" id="pClose">Close</button><button type="button" class="btn primary" id="pNext">Next</button></div>
+    <p class="kicker" id="lsKicker" style="margin:0;font-size:.8rem;font-weight:600;color:var(--muted)"></p>
+    <h2 id="lsTitle" style="margin:2px 0 0"></h2>
+    <span class="tag">The idea</span><p id="lsIdea"></p>
+    <span class="tag">In real life</span><p id="lsLife"></p>
+    <span class="tag">Try it</span>
+    <div class="acts" id="lsActs"></div>
+    <div class="dialog-actions" style="margin-top:16px"><span></span><button type="button" class="btn" id="lsNext">Next lesson</button><button type="button" class="btn primary" id="lsClose">Done</button></div>
   </form>
 </dialog>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plTitle">
+  <span class="grab" aria-hidden="true"></span>
+  <div class="top">
+    <button type="button" class="x" id="plClose" aria-label="Close practice"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <span class="where" id="plWhere"></span>
+    <button type="button" class="help-in" id="plHelp">Need help</button>
+  </div>
+  <div class="art" id="plArt"><div class="glow" aria-hidden="true"></div><img id="plImg" src="images/meditate.webp" alt=""></div>
+  <div class="meta"><b id="plTitle"></b><small id="plSub"></small></div>
+  <div class="bar"><div class="track"><div class="fill" id="plFill"></div></div><div class="lbl"><span id="plStep"></span><span id="plLeft"></span></div></div>
+  <p class="stepbox" id="plText" aria-live="polite"></p>
+  <div class="ctrls">
+    <button type="button" id="plBack" aria-label="Previous step"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
+    <button type="button" class="main-btn" id="plNext">Next</button>
+    <button type="button" id="plSkip" aria-label="Next step"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
+  </div>
+  <p class="foot">Stop anytime. Keeping your eyes open is always fine.</p>
+</div>
 <div id="breathe" class="hidden" role="dialog" aria-modal="true" aria-label="Breathe with me">
   <div class="bmodes" role="group" aria-label="Breathing pattern">
     <button type="button" data-bmode="calm" aria-pressed="true">Calm · in 4, out 6</button>
@@ -3403,124 +3623,178 @@
   $('#feelBtn').addEventListener('click',openFeel);
   $('#feelClose').addEventListener('click',()=>$('#feelDialog').close());
 
-  /* ================= Homeroom for Humans shell ================= */
-  const ROOM_KEY='homeroom-room';
+  /* ================= Homeroom for Humans shell (Apple-style) ================= */
+  const ROOM_KEY='homeroom-room',PROG_KEY='homeroom-progress',RECESS_KEY='homeroom-recess';
   const ROOMS={
-    homeroom:{eyebrow:'Homeroom for Humans',title:'Homeroom',desc:'A little more human. A little less alone.'},
-    class:{eyebrow:'Homeroom for Humans',title:'Class',desc:'One idea at a time, with a small practice to try.'},
-    corners:{eyebrow:'Homeroom for Humans',title:'Corners',desc:'Quiet places to practice. Stay as long as you like.'},
-    locker:{eyebrow:'Homeroom for Humans',title:'My Locker',desc:'Your tools, ready when you need them.'},
-    backpack:{eyebrow:'Homeroom for Humans · My Backpack',title:'My Safety Plan',desc:'Notice your signals. Know what helps. Make your next step a little easier.'}
+    homeroom:{eyebrow:'',title:'Homeroom',desc:'A little more human. A little less alone.',tab:'homeroom'},
+    class:{eyebrow:'Homeroom for Humans',title:'Class',desc:'',tab:'class'},
+    corners:{eyebrow:'Homeroom for Humans',title:'Corners',desc:'',tab:'corners'},
+    recess:{eyebrow:'Corners',title:'Recess',desc:'',tab:'corners'},
+    locker:{eyebrow:'Homeroom for Humans',title:'My Locker',desc:'',tab:'locker'},
+    backpack:{eyebrow:'My Backpack',title:'My Safety Plan',desc:'Notice your signals. Know what helps. Make your next step a little easier.',tab:'backpack'}
+  };
+  const CORNERS={
+    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','bodyscan','notice']},
+    garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','growing']},
+    soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['kind','comfort']},
+    make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['busyhands','sortreset']},
+    recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
-    bodyscan:{title:'Two-minute body scan',steps:[
+    breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
+    bodyscan:{title:'Two-minute body scan',sub:'Notice, don\'t fix',corner:'meditation',min:2,steps:[
       'Sit or lie down in a way that feels okay. Let your eyes close, or rest your gaze on the floor.',
       'Notice the top of your head and your face. Is your jaw tight? You don\'t have to change anything. Just notice.',
       'Move your attention to your shoulders, arms and hands. Notice warmth, weight or tension.',
       'Notice your chest and belly as you breathe. Let the breath be however it is.',
       'Notice your legs and feet, and where your body meets the chair, bed or floor.',
-      'Take one slower breath. What did you notice? Whatever it was is useful information.'
-    ]},
-    notice:{title:'Notice and name',steps:[
+      'Take one slower breath. What did you notice? Whatever it was is useful information.']},
+    notice:{title:'Notice and name',sub:'Find the word for it',corner:'meditation',min:1,steps:[
       'Pause for a moment wherever you are.',
       'Ask: what am I feeling right now? Try to find one word. "Tired," "worried" and "flat" all count.',
       'Ask: where do I feel it in my body?',
       'Say it to yourself kindly: "I\'m noticing I feel ___." Naming a feeling can make it a little easier to hold.',
-      'If you want, log it in My Locker so you can see your patterns later.'
-    ]},
-    grounding:{title:'5-4-3-2-1 grounding',steps:[
+      'If you want, log it in My Locker so you can see your patterns later.']},
+    grounding:{title:'5-4-3-2-1 grounding',sub:'Use your senses',corner:'garden',min:3,steps:[
       'Look around. Name 5 things you can see.',
       'Name 4 things you can feel: your feet, your clothes, the chair, the air.',
       'Name 3 things you can hear.',
       'Name 2 things you can smell, or 2 smells you like.',
       'Name 1 thing you can taste, or one kind thing you can say to yourself.',
-      'Notice your breath. You\'re here, right now.'
-    ]},
-    growing:{title:'Find something growing',steps:[
+      'Notice your breath. You\'re here, right now.']},
+    growing:{title:'Find something growing',sub:'Slow, like a plant',corner:'garden',min:2,steps:[
       'Find something alive: a plant, a tree out the window, a weed in the sidewalk, even a photo of one.',
       'Look at it for a full minute. Notice its colors, shape and edges.',
       'Notice that it grows slowly, without rushing.',
-      'Take one slow breath. You can grow slowly too.'
-    ]},
-    kind:{title:'Kind words for a hard moment',steps:[
+      'Take one slow breath. You can grow slowly too.']},
+    kind:{title:'Kind words for a hard moment',sub:'Talk to yourself like a friend',corner:'soft',min:2,steps:[
       'Put a hand somewhere comforting, like your chest, your cheek or your arm, if that feels okay.',
       'Say to yourself: "This is a hard moment."',
       'Then: "Hard moments are part of being human. I\'m not the only one."',
       'Then: "May I be kind to myself right now." Use your own words if these don\'t fit.',
-      'Ask: what would I say to a friend who felt this way? Try saying that to yourself.'
-    ]},
-    comfort:{title:'Make a comfort plan',steps:[
+      'Ask: what would I say to a friend who felt this way? Try saying that to yourself.']},
+    comfort:{title:'Make a comfort plan',sub:'Soft, soothing, someone',corner:'soft',min:3,steps:[
       'Think of one thing that feels soft or comforting: a blanket, a hoodie, a plush, a warm drink.',
       'Think of one sound that soothes you: a song, rain sounds, a voice you trust.',
       'Think of one person or pet you could be near, or message.',
-      'Put these three in your safety plan under your green or yellow zone, so they\'re ready when you need them.'
-    ]},
-    busyhands:{title:'Ten minutes of busy hands',steps:[
+      'Put these three in your safety plan under your green or yellow zone, so they\'re ready when you need them.']},
+    busyhands:{title:'Ten minutes of busy hands',sub:'Paint, build, sort, doodle',corner:'make',min:10,steps:[
       'Pick one simple thing for your hands: painting, a puzzle, building blocks, folding laundry, doodling or kneading dough.',
       'Set a timer for ten minutes. There\'s no goal and no right way.',
       'Notice the colors, textures and small movements as you work.',
       'When your mind wanders, gently bring it back to your hands.',
-      'When the timer ends, notice how you feel compared with before.'
-    ]},
-    sortreset:{title:'Reset one small space',steps:[
+      'When the timer ends, notice how you feel compared with before.']},
+    sortreset:{title:'Reset one small space',sub:'Small and finished',corner:'make',min:5,steps:[
       'Pick one small space: a corner of your desk, a shelf or a bedside table. Keep it small.',
       'Take everything off, or move it to one side.',
       'Put back only what you want to see there. The rest can go in a box for later, with no decisions needed today.',
-      'Look at the space for a moment. Small, finished things can feel steadying.'
-    ]}
+      'Look at the space for a moment. Small, finished things can feel steadying.']},
+    shoulders:{title:'Roll your shoulders',sub:'Seated is fine',corner:'recess',energy:'low',min:1,steps:[
+      'Sit or stand however is comfortable.',
+      'Slowly roll your shoulders up, back and down, five times.',
+      'Now roll them forward five times.',
+      'Let your hands rest. Notice how your neck and shoulders feel now.']},
+    sky:{title:'Find the sky',sub:'A window works',corner:'recess',energy:'low',min:2,steps:[
+      'Go to a window or step outside.',
+      'Look up and find the sky. Notice its color and any clouds.',
+      'Take three slow breaths while you look.',
+      'Notice one thing that\'s far away. Let your eyes rest there for a moment.']},
+    stretch:{title:'Stretch break',sub:'Seated or standing',corner:'recess',energy:'low',min:3,steps:[
+      'Reach both arms up slowly, as high as feels okay.',
+      'Let them float down. Gently tip your head toward one shoulder, then the other.',
+      'Turn slowly to look over one shoulder, then the other.',
+      'Shake out your hands. Notice where you feel looser.']},
+    shake:{title:'Shake it out',sub:'One minute, any way you like',corner:'recess',energy:'some',min:1,steps:[
+      'Stand up if you can, or sit tall.',
+      'Shake your hands for ten seconds. Then your arms.',
+      'Shake one leg, then the other, or bounce gently.',
+      'Stop and stand still. Notice your heartbeat and your breath.']},
+    walk:{title:'Walk and notice five things',sub:'Around the block or the room',corner:'recess',energy:'some',min:10,steps:[
+      'Put on shoes if you need them and step outside, or walk around inside.',
+      'Walk at whatever pace feels okay. There\'s no distance to reach.',
+      'Notice five things on the way: a color, a sound, a smell, something moving, something still.',
+      'When you head back, notice how your body feels.',
+      'Come back to Recess and tell the app how you feel.']},
+    dance:{title:'One song to dance to',sub:'Pick a song, any moves',corner:'recess',energy:'lots',min:3,steps:[
+      'Pick a song you like. Something with a beat helps.',
+      'Move however you want. Small moves count. No one is watching.',
+      'Let the song carry you to the end.',
+      'Stand still for a moment. Notice your breath.']},
+    brisk:{title:'Brisk walk or jog',sub:'Get your heart going',corner:'recess',energy:'lots',min:15,steps:[
+      'Head out for a walk at a pace that makes you breathe a bit faster.',
+      'If you like to jog or run, go for it. If not, a brisk walk is just as good.',
+      'Ease back to a slow walk for the last few minutes.',
+      'Come back to Recess and tell the app how you feel.']}
   };
+  const RECESS_ORDER=['shoulders','sky','stretch','shake','walk','dance','brisk'];
   const LESSONS=[
-    {t:'What stress feels like in your body',s:'Your body often knows before your mind does.',
+    {t:'What stress feels like in your body',s:'Your body often knows before your mind does.',c:'#F2B33D',light:true,min:3,
      idea:'Stress shows up in the body first: a tight jaw, shallow breath, a busy stomach, restless legs. Learning your own signs gives you an early warning.',
      life:'You snap at someone and then notice your shoulders have been up by your ears all afternoon.',
      go:[['Try the body scan','bodyscan'],['Check my stress','stress']]},
-    {t:'Green, yellow, red: knowing your zones',s:'Three zones, and what helps in each.',
+    {t:'Green, yellow, red: knowing your zones',s:'Three zones, and what helps in each.',c:'#2B4C7E',min:4,
      idea:'Green is steady. Yellow is early warning, when small actions help most. Red is overwhelmed, when you reach for support and your plan.',
      life:'You notice you stopped texting friends back. That\'s a yellow sign, and a good moment to use a yellow-zone skill.',
      go:[['Open my zones','zones']]},
-    {t:'Burnout has stages',s:'It builds slowly, so you can catch it early.',
+    {t:'Burnout has stages',s:'It builds slowly, so you can catch it early.',c:'#A24D2C',min:3,
      idea:'Burnout usually creeps in. It starts with pushing harder, then neglecting your own needs, then pulling away, then feeling empty.',
      life:'You skip lunch to keep working, then skip the gym, then skip the call with your friend. Each one makes sense alone.',
      go:[['Do a feelings check-in','check']]},
-    {t:'Catching a thought before it runs',s:'A thought is something you have, not a fact about you.',
+    {t:'Catching a thought before it runs',s:'A thought is something you have, not a fact about you.',c:'#5E5CE6',min:3,
      idea:'When we\'re stressed, thoughts jump to the worst case. Writing a thought down and looking at the evidence can slow it down.',
      life:'"They didn\'t reply, so they must be upset with me." Or they might just be busy.',
      go:[['Open my thought log','thought']]},
-    {t:'Slowing down your breath',s:'A longer breath out tells your body it\'s okay to settle.',
+    {t:'Slowing down your breath',s:'A longer breath out tells your body it\'s okay to settle.',c:'#24225E',min:2,
      idea:'Breathing out more slowly than you breathe in can help calm your nervous system. It\'s a skill, so it gets easier with practice.',
      life:'Before a hard conversation, three slow breaths can help you start steadier.',
      go:[['Breathe with me','breathe']]},
-    {t:'Grounding with your senses',s:'Your senses can bring you back to right now.',
+    {t:'Grounding with your senses',s:'Your senses can bring you back to right now.',c:'#248A3D',min:3,
      idea:'When your mind is racing or far away, noticing what you can see, hear and feel helps you come back to the present.',
      life:'In a busy store you feel overwhelmed, so you name five things you can see.',
      go:[['Try 5-4-3-2-1','grounding']]},
-    {t:'Being soft with yourself',s:'Kindness works better than criticism.',
+    {t:'Being soft with yourself',s:'Kindness works better than criticism.',c:'#D9628E',min:3,
      idea:'Being harsh with ourselves rarely helps us change. Speaking to yourself like you would to a friend makes it easier to try again.',
      life:'Instead of "I always mess this up," a friend would say "That was a rough day. You\'ll figure it out."',
      go:[['Try kind words for a hard moment','kind']]},
-    {t:'Busy hands, quieter mind',s:'A small task for your hands can calm a busy head.',
+    {t:'Busy hands, quieter mind',s:'A small task for your hands can calm a busy head.',c:'#B27A0E',min:2,
      idea:'Simple, repetitive things like painting, building or sorting give your attention somewhere to rest. That can help big feelings settle.',
      life:'After a long day, ten minutes with a puzzle or a paintbrush helps more than scrolling.',
      go:[['Try ten minutes of busy hands','busyhands']]},
-    {t:'Plan for hard days on an easier day',s:'A safety plan is easier to write when you feel steady.',
+    {t:'Movement that leaves the room',s:'Moving your body can shift how you feel.',c:'#2F6FA8',min:2,
+     idea:'Movement doesn\'t have to be exercise. A short walk, a stretch or one song to dance to can change your mood and help stress move through.',
+     life:'You\'ve been stuck at your desk all afternoon. Five minutes outside and things feel a little lighter.',
+     go:[['Go to Recess','recess']]},
+    {t:'Plan for hard days on an easier day',s:'A safety plan is easier to write when you feel steady.',c:'#1F1D1A',min:4,
      idea:'Thinking clearly is hardest when things are hardest. A plan written on a steadier day is ready when you need it. It works best filled in with someone you trust, like a counselor or a close friend.',
      life:'Your plan lists your early signs, what helps, and who to call, so you don\'t have to figure it out in the moment.',
      go:[['Open My Backpack','plan']]}
   ];
   const dayIndex=n=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%n;};
   const openDlg=d=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};
-  let room='homeroom';
+  const readJSON=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||f;}catch(e){return f;}};
+  const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  let progress=readJSON(PROG_KEY,{seen:{}});
+  let room='homeroom',energy='low';
+  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess');return keys[dayIndex(keys.length)];};
+  const todayRecess=()=>RECESS_ORDER[dayIndex(RECESS_ORDER.length)];
+
   function setRoom(r,{focusTop=true}={}){
     if(!ROOMS[r])r='homeroom';
     room=r;const inPack=r==='backpack';
     document.body.classList.toggle('in-room',!inPack);
     $('#roomView').hidden=inPack;
     Object.keys(ROOMS).forEach(k=>{const s=document.getElementById('room-'+k);if(s)s.hidden=k!==r;});
-    document.querySelectorAll('[data-room]').forEach(b=>{if(b.dataset.room===r)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    const R=ROOMS[r];$('#hdrEyebrow').textContent=R.eyebrow;$('#hdrTitle').textContent=R.title;$('#hdrDesc').textContent=R.desc;
+    const R=ROOMS[r];
+    document.querySelectorAll('.room-nav [data-room]').forEach(b=>{if(b.dataset.room===R.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    const eb=$('#hdrEyebrow');
+    if(r==='homeroom'){eb.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});}else eb.textContent=R.eyebrow;
+    $('#hdrTitle').textContent=R.title;$('#hdrDesc').textContent=R.desc;
     if(inPack)setView(prefs.view);else document.body.classList.add('mode-quick');
     if(r==='homeroom')renderHomeroom();
+    if(r==='class')renderClass();
+    if(r==='recess')renderRecess();
     if(r==='locker')$('#lockerRel').hidden=!!prefs.relOff;
+    renderMini();
     try{localStorage.setItem(ROOM_KEY,r);}catch(e){}
     try{history.replaceState(null,'','#'+r);}catch(e){}
     if(focusTop)window.scrollTo(0,0);
@@ -3529,48 +3803,113 @@
     setRoom('backpack');setView(view);
     if(target){const el=$(target);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);}
   }
+  function renderMini(){
+    const m=$('#mini'),show=room!=='backpack';
+    m.hidden=!show;document.body.classList.toggle('has-mini',show);
+    if(!show)return;
+    const k=room==='recess'?todayRecess():todayPractice(),P=PRACTICES[k],C=CORNERS[P.corner];
+    $('#miniArt').style.background=C.color;$('#miniTitle').textContent=P.title;
+    $('#miniSub').textContent=(room==='recess'?'Today\'s recess':'Today\'s practice')+' · '+P.min+' min';
+    m.onclick=()=>runAction(k);
+  }
   function renderHomeroom(){
     const h=new Date().getHours(),name=((plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
     $('#hrGreet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(name?', '+name:'');
-    const keys=Object.keys(PRACTICES).concat('breathe'),pk=keys[dayIndex(keys.length)];
-    $('#hrPracticeTitle').textContent=pk==='breathe'?'Breathe with me':PRACTICES[pk].title;
-    $('#hrPracticeText').textContent=pk==='breathe'?'A few slow breaths, guided at your pace.':PRACTICES[pk].steps[0];
-    $('#hrPracticeGo').onclick=()=>runAction(pk);
-    const L=LESSONS[dayIndex(LESSONS.length)];
-    $('#hrLessonTitle').textContent=L.t;$('#hrLessonText').textContent=L.s;
-    $('#hrLessonGo').onclick=()=>{setRoom('class');const d=document.getElementById('lesson-'+LESSONS.indexOf(L));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60);}};
+    const rk=todayRecess();$('#hrRecessTitle').textContent=PRACTICES[rk].title;$('#hrRecessMeta').textContent='Recess · '+PRACTICES[rk].min+' min';
+    const shelf=$('#hrLessons');shelf.replaceChildren();
+    const start=nextLesson();
+    for(let n=0;n<4;n++){const i=(start+n)%LESSONS.length;shelf.append(lessonCard(i));}
   }
-  function renderLessons(){
+  function lessonCard(i){
+    const L=LESSONS[i],b=node('button',{type:'button',class:'lesson-card'+(L.light?' light':'')});
+    b.style.background=L.c;
+    const tx=node('span',{class:'txt'});tx.append(node('small',{},'Lesson '+(i+1)+' · '+L.min+' min'),node('b',{},L.t));
+    b.append(node('span',{class:'ring','aria-hidden':'true'}),tx);
+    b.addEventListener('click',()=>openLesson(i));return b;
+  }
+  function nextLesson(){for(let i=0;i<LESSONS.length;i++)if(!progress.seen[i])return i;return dayIndex(LESSONS.length);}
+  function renderClass(){
+    $('#clCount').textContent=LESSONS.length;
+    const n=nextLesson(),done=Object.keys(progress.seen).length;
+    $('#clContinueLabel').textContent=(done&&done<LESSONS.length?'Continue: Lesson ':done>=LESSONS.length?'Revisit Lesson ':'Start Lesson ')+(n+1);
+    $('#clContinue').onclick=()=>openLesson(n);
     const list=$('#lessonList');list.replaceChildren();
     LESSONS.forEach((L,i)=>{
-      const d=node('details',{class:'lesson',id:'lesson-'+i});
-      const sm=node('summary');const txt=node('span');
-      txt.append(node('b',{},L.t),node('small',{},L.s));
-      sm.append(node('span',{class:'num','aria-hidden':'true'},String(i+1)),txt);
-      const body=node('div',{class:'lesson-body'});
-      const p1=node('p');p1.append(node('span',{class:'tag'},'The idea'),document.createTextNode(L.idea));
-      const p2=node('p');p2.append(node('span',{class:'tag'},'In real life'),document.createTextNode(L.life));
-      const acts=node('div',{class:'room-actions'});
-      L.go.forEach(([label,a],j)=>{const b=node('button',{type:'button',class:j?'btn':'btn primary'},label);b.addEventListener('click',()=>runAction(a));acts.append(b);});
-      const p3=node('p');p3.append(node('span',{class:'tag'},'Try it'));
-      body.append(p1,p2,p3,acts);d.append(sm,body);list.append(d);
+      const b=node('button',{type:'button',class:'ep'});
+      const th=node('span',{class:'thumb'+(L.light?' light':'')});th.style.background=L.c;
+      th.append(node('span',{},String(i+1)));
+      if(progress.seen[i]){const bar=node('i');bar.style.width='100%';th.append(bar);}
+      const t=node('span');t.append(node('b',{},L.t),node('small',{},L.min+' min'+(progress.seen[i]?' · Done':'')));
+      b.append(th,t);b.addEventListener('click',()=>openLesson(i));list.append(b);
     });
   }
-  let pCur=null,pIdx=0;
-  function openPractice(k){pCur=PRACTICES[k];pIdx=0;$('#pTitle').textContent=pCur.title;renderPractice();openDlg($('#practiceDialog'));}
-  function renderPractice(){
-    $('#pStep').textContent='Step '+(pIdx+1)+' of '+pCur.steps.length;
-    $('#pText').textContent=pCur.steps[pIdx];
-    $('#pBack').disabled=pIdx===0;
-    $('#pNext').textContent=pIdx===pCur.steps.length-1?'Done':'Next';
+  let curLesson=0;
+  function openLesson(i){
+    curLesson=i;const L=LESSONS[i];
+    $('#lsKicker').textContent='Lesson '+(i+1)+' · '+L.min+' min';$('#lsTitle').textContent=L.t;
+    $('#lsIdea').textContent=L.idea;$('#lsLife').textContent=L.life;
+    const a=$('#lsActs');a.replaceChildren();
+    L.go.forEach(([label,act],j)=>{const b=node('button',{type:'button',class:j?'btn':'btn primary'},label);b.addEventListener('click',()=>{$('#lessonDialog').close();runAction(act);});a.append(b);});
+    $('#lsNext').hidden=i>=LESSONS.length-1;
+    progress.seen[i]=true;writeJSON(PROG_KEY,progress);
+    openDlg($('#lessonDialog'));
   }
-  $('#pBack').addEventListener('click',()=>{if(pIdx>0){pIdx--;renderPractice();}});
-  $('#pNext').addEventListener('click',()=>{if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{$('#practiceDialog').close();notify('Nice work. Small practices add up.');}});
-  $('#pClose').addEventListener('click',()=>$('#practiceDialog').close());
+  $('#lsClose').addEventListener('click',()=>{$('#lessonDialog').close();if(room==='class')renderClass();if(room==='homeroom')renderHomeroom();});
+  $('#lsNext').addEventListener('click',()=>{$('#lessonDialog').close();openLesson(curLesson+1);});
+  function showCorner(k){
+    const C=CORNERS[k];$('#cornerDetail').hidden=false;$('#cdTitle').textContent=C.name;
+    const g=$('#cdList');g.replaceChildren();
+    C.list.forEach(pk=>{const P=PRACTICES[pk],b=node('button',{type:'button',class:'row'});
+      const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=C.color;
+      const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.sub+' · '+P.min+' min'));
+      b.append(ico,t,node('span',{class:'chev','aria-hidden':'true'},'›'));b.addEventListener('click',()=>runAction(pk));g.append(b);});
+    setTimeout(()=>$('#cornerDetail').scrollIntoView({behavior:'smooth',block:'start'}),60);
+  }
+  function renderRecess(){
+    const k=todayRecess(),P=PRACTICES[k];
+    $('#rcHeroTitle').textContent=P.title;$('#rcHeroMeta').textContent='Today\'s recess · '+P.min+' min';$('#rcHero').onclick=()=>runAction(k);
+    document.querySelectorAll('[data-energy]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.energy===energy)));
+    const g=$('#rcList');g.replaceChildren();
+    RECESS_ORDER.filter(pk=>PRACTICES[pk].energy===energy).forEach(pk=>{const P=PRACTICES[pk],b=node('button',{type:'button',class:'row'});
+      const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=CORNERS.recess.color;
+      const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.min+' min · '+P.sub));
+      b.append(ico,t,node('span',{class:'chev','aria-hidden':'true'},'›'));b.addEventListener('click',()=>runAction(pk));g.append(b);});
+  }
+  document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{energy=b.dataset.energy;renderRecess();}));
+  document.querySelectorAll('[data-feel]').forEach(b=>b.addEventListener('click',()=>{
+    const log=readJSON(RECESS_KEY,[]);log.push({at:new Date().toISOString(),feel:b.dataset.feel});writeJSON(RECESS_KEY,log.slice(-200));
+    if(b.dataset.feel==='harder')notify('Thanks for checking in. If things feel heavy, your safety plan and Need help are one tap away.');
+    else notify(b.dataset.feel==='lighter'?'Nice. Movement helped today.':'Thanks for checking in. Showing up still counts.');
+  }));
+  // practice player
+  let pCur=null,pKey='',pIdx=0,pFocus=null;
+  function openPractice(k){
+    pKey=k;pCur=PRACTICES[k];pIdx=0;const C=CORNERS[pCur.corner];
+    const pl=$('#player');pl.style.background=C.deep;$('#plArt').style.background=C.color;
+    const im=$('#plImg');im.src='images/'+C.img+'.webp';im.alt=C.alt;
+    $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;
+    pFocus=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';renderPractice();$('#plNext').focus();
+  }
+  function closePractice(){$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();}
+  function renderPractice(){
+    const n=pCur.steps.length;
+$('#plText').textContent=pCur.steps[pIdx];
+    $('#plFill').style.width=Math.round((pIdx+1)/n*100)+'%';
+    $('#plStep').textContent='Step '+(pIdx+1)+' of '+n;$('#plLeft').textContent='About '+pCur.min+' min';
+    $('#plBack').disabled=pIdx===0;$('#plNext').textContent=pIdx===n-1?'Done':'Next';
+  }
+  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Small practices add up.');if(pCur.corner==='recess')setRoom('recess');}}
+  $('#plNext').addEventListener('click',stepNext);
+  $('#plSkip').addEventListener('click',stepNext);
+  $('#plBack').addEventListener('click',()=>{if(pIdx>0){pIdx--;renderPractice();}});
+  $('#plClose').addEventListener('click',closePractice);
+  $('#plHelp').addEventListener('click',()=>{closePractice();openHelp();});
+  $('#player').addEventListener('keydown',e=>{if(e.key==='Escape')closePractice();});
   function runAction(a){
-    if(PRACTICES[a])return openPractice(a);
+    if(PRACTICES[a]&&PRACTICES[a].steps)return openPractice(a);
     switch(a){
       case 'breathe':return openBreathe();
+      case 'recess':return setRoom('recess');
       case 'stress':setRoom('homeroom');setTimeout(()=>$('#hrStressTitle').scrollIntoView({behavior:'smooth',block:'center'}),60);return;
       case 'zones':return toPack('quick','#quickGrid');
       case 'check':return toPack('check');
@@ -3586,8 +3925,8 @@
   }
   const maybeSetup=()=>{if(!prefs.setupDone&&!hasContent(plan))openSetup();};
   document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{setRoom(b.dataset.room);if(b.dataset.room==='backpack')maybeSetup();}));
-  document.querySelectorAll('[data-practice]').forEach(b=>b.addEventListener('click',()=>runAction(b.dataset.practice)));
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>runAction(b.dataset.go)));
+  document.querySelectorAll('[data-corner]').forEach(b=>b.addEventListener('click',()=>{if(room!=='corners')setRoom('corners',{focusTop:false});showCorner(b.dataset.corner);}));
   document.querySelectorAll('[data-hstress]').forEach(b=>b.addEventListener('click',()=>{
     toPack('quick');const t=document.querySelector('#stressCard [data-stress="'+b.dataset.hstress+'"]');
     if(t){t.click();setTimeout(()=>$('#stressCard').scrollIntoView({behavior:'smooth',block:'start'}),60);}
@@ -3598,7 +3937,6 @@
   $('#helpPlan').addEventListener('click',()=>{$('#helpDialog').close();toPack('quick');});
   window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ROOMS[h]&&h!==room)setRoom(h);});
   function initRooms(){
-    renderLessons();
     let start=location.hash.slice(1);
     if(!ROOMS[start]){try{start=localStorage.getItem(ROOM_KEY)||'';}catch(e){start='';}}
     setRoom(ROOMS[start]?start:'homeroom',{focusTop:false});
@@ -3606,7 +3944,7 @@
   }
 
   load();syncBook();renderEditor();renderPerson();renderCrisisAll();renderPlans();setView(prefs.view);renderPending();
-  /* Homeroom: guided setup opens when someone first opens My Backpack, not on arrival */
+  /* Homeroom: guided setup opens the first time someone opens My Backpack */
   showLock();
   initRooms();
 })();
