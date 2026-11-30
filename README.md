@@ -10,12 +10,12 @@ Homeroom for Humans is emotional education for grown-ups: learn a skill, practic
 
 ## The rooms
 
-- **Homeroom.** A daily stress check-in, today's Recess, today's lessons and the Corners, with today's practice ready in the bar above the tabs.
-- **Class.** Season 1: Feelings 101. Ten short lessons, each with the idea, what it looks like in real life, and a small practice to try. Your progress is saved on the device.
-- **Corners.** Places to practice. Inside: Meditation, Garden, Soft and Make. Step outside: **Recess**, movement that leaves the room, sorted by low, some or lots of energy, with a "how do you feel now?" check-in when you come back. No steps, goals or streaks.
-- **My Locker.** Your tools: zones, feelings check-in, patterns, thought log, Cope ahead, What I'll say, feel-good week, relationship check and skills.
-- **My Backpack.** My Safety Plan, described below.
-- **Need help** stays at the top of every screen and opens crisis lines and your own people.
+- **🍎 Homeroom.** A daily stress check-in, today's practice and today's lesson.
+- **✏️ Class.** Short lessons, one idea at a time: the idea, what it looks like in real life, and a small practice to try.
+- **🌱 Corners.** Places to practice. Meditation (breathing, body scan), Garden (grounding), Soft (kind words, comfort plan) and Make (busy hands, reset one small space).
+- **🗂 My Locker.** Your tools: zones, feelings check-in, patterns, thought log, Cope ahead, What I'll say, feel-good week, relationship check and skills.
+- **🎒 My Backpack.** Your safety plan, described below.
+- **Need help now** stays on every screen and opens crisis lines and your own people.
 
 ---
 

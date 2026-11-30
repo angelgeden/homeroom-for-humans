@@ -933,6 +933,27 @@
     .player .ctrls button:disabled{opacity:.35;cursor:default}
     .player .ctrls .main-btn{width:76px;height:76px;border-radius:50%;background:#FFFFFF;color:#000000;font:inherit;font-weight:800;font-size:.95rem}
     .player .foot{margin-top:auto;padding-top:18px;font-size:.82rem;color:rgba(255,255,255,.75);text-align:center}
+    .note-paper{position:relative;background:#FFF8E1;color:#1F1D1A;border-radius:6px;padding:20px 22px 34px;transform:rotate(-1.2deg);box-shadow:0 10px 28px rgba(0,0,0,.28);background-image:repeating-linear-gradient(180deg,transparent 0 31px,#EADCB4 31px 32px);background-position:0 12px}
+    .note-paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#E9A3A3}
+    .note-paper p{margin:0 0 0 22px;font-size:1.3rem;line-height:32px;font-weight:600;color:#1F1D1A!important;min-height:96px}
+    .note-sign{position:absolute;right:20px;bottom:10px;font-size:.95rem;font-style:italic;color:#6B6458}
+    .note-heavy{margin:16px 0 0;font-size:.9rem;color:var(--muted2,var(--muted))!important;line-height:1.5}
+    .linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+    .slip{background:#FFF8E1;color:#1F1D1A;border:2px dashed #C9A54A;border-radius:8px;padding:16px 18px;font-size:1.05rem;line-height:1.6}
+    .slip p{margin:4px 0;color:#1F1D1A!important}
+    .slip-top{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6458;margin-bottom:6px}
+    .slip input{background:transparent!important;border:0!important;border-bottom:2px solid #1F1D1A!important;border-radius:0!important;color:#1F1D1A!important;font:inherit;font-weight:700;padding:2px 4px;min-height:auto}
+    .slip p.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+    .slip #slipName{display:inline-block!important;width:8em!important;flex:0 0 auto}.slip #slipWhat{display:block;width:100%!important;margin:4px 0}
+    .slip input::placeholder{color:#8C8370!important;font-weight:500}
+    .slip-date{font-size:.8rem;color:#6B6458;margin-top:6px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .chips button{border:1px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px}
+    .kept{display:flex;align-items:flex-start;gap:12px;padding:12px 16px}
+    .kept+.kept{border-top:.5px solid var(--line)}
+    .kept .t{flex:1 1 auto;min-width:0;font-size:.98rem;line-height:1.4}
+    .kept .t small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+    .kept button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;padding:0 4px}
     @media print{.room-nav,.help-pill,.room-view,.beta-bar,.mini,.player{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
   </style>
 </head>
@@ -1148,8 +1169,8 @@
       <div class="shelf">
         <button type="button" class="tile" data-corner="meditation"><span class="art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Breath and body</small></button>
         <button type="button" class="tile" data-corner="garden"><span class="art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to now</small></button>
-        <button type="button" class="tile" data-corner="soft"><span class="art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Kindness first</small></button>
-        <button type="button" class="tile" data-corner="make"><span class="art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Busy hands</small></button>
+        <button type="button" class="tile" data-corner="soft"><span class="art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Comfort and kindness</small></button>
+        <button type="button" class="tile" data-corner="make"><span class="art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Color, build, doodle</small></button>
       </div>
     </div>
     <p class="room-foot">Homeroom for Humans is emotional education. It isn't therapy, diagnosis or an emergency service. Use it alongside the people and care that support you. Everything you write stays on this device.</p>
@@ -1181,8 +1202,8 @@
       <div class="cgrid">
         <button type="button" class="ctile" data-corner="meditation"><span class="corner-art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Slow down and settle</small></button>
         <button type="button" class="ctile" data-corner="garden"><span class="corner-art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to right now</small></button>
-        <button type="button" class="ctile" data-corner="soft"><span class="corner-art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Be gentle with yourself</small></button>
-        <button type="button" class="ctile" data-corner="make"><span class="corner-art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Busy hands, quieter mind</small></button>
+        <button type="button" class="ctile" data-corner="soft"><span class="corner-art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Comfort and kindness</small></button>
+        <button type="button" class="ctile" data-corner="make"><span class="corner-art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Color, build, doodle, create</small></button>
       </div>
     </div>
     <div id="cornerDetail" hidden>
@@ -1231,6 +1252,10 @@
   <!-- ============ MY LOCKER ============ -->
   <section class="room" id="room-locker" aria-label="My Locker" hidden>
     <p class="room-intro">Your tools, ready when you need them. Everything here is saved only on this device.</p>
+    <div id="keptWrap" hidden>
+      <p class="group-label">Kept in my locker</p>
+      <div class="group" id="keptList"></div>
+    </div>
     <div>
       <p class="group-label">Check in</p>
       <div class="group">
@@ -1286,6 +1311,30 @@
     <span class="tag">Try it</span>
     <div class="acts" id="lsActs"></div>
     <div class="dialog-actions" style="margin-top:16px"><span></span><button type="button" class="btn" id="lsNext">Next lesson</button><button type="button" class="btn primary" id="lsClose">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="noteDialog" aria-labelledby="noteHead">
+  <form method="dialog">
+    <h2 id="noteHead" style="margin:0 0 14px">Notes from Angel</h2>
+    <div class="note-paper"><p id="noteText" aria-live="polite"></p><span class="note-sign">— Angel</span></div>
+    <p class="note-heavy" id="noteHeavy" hidden>Heavy day? You don't have to carry it alone. <button type="button" class="linkish" id="noteHelp">Need help</button> · <button type="button" class="linkish" id="notePlan">My safety plan</button></p>
+    <div class="dialog-actions" style="margin-top:16px;flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="noteKeep" aria-pressed="false">☆ Keep it</button><span></span><button type="button" class="btn" id="noteAnother">Another note</button><button type="button" class="btn primary" id="noteDone">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="slipDialog" aria-labelledby="slipHead">
+  <form method="dialog">
+    <h2 id="slipHead" style="margin:0 0 14px">Permission slip</h2>
+    <div class="slip">
+      <div class="slip-top">Homeroom for Humans · Permission slip</div>
+      <p class="line">Angel excuses <input id="slipName" type="text" maxlength="40" placeholder="your name" aria-label="Your name"> from</p>
+      <input id="slipWhat" type="text" maxlength="80" placeholder="being productive" aria-label="What you're excused from">
+      <p>today. Rest is allowed.</p>
+      <div class="slip-date" id="slipDate"></div>
+    </div>
+    <div class="chips" id="slipIdeas" aria-label="Ideas"></div>
+    <div class="dialog-actions" style="margin-top:16px"><button type="button" class="btn" id="slipCancel">Not now</button><span></span><button type="button" class="btn primary" id="slipKeep">Keep in my locker</button></div>
   </form>
 </dialog>
 
@@ -3636,8 +3685,8 @@
   const CORNERS={
     meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','bodyscan','notice']},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','growing']},
-    soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['kind','comfort']},
-    make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['busyhands','sortreset']},
+    soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
+    make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloring','build','doodle','yourproject','busyhands','sortreset']},
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
@@ -3667,6 +3716,33 @@
       'Look at it for a full minute. Notice its colors, shape and edges.',
       'Notice that it grows slowly, without rushing.',
       'Take one slow breath. You can grow slowly too.']},
+    notes:{title:'Notes from Angel',sub:'Kind words when you need them',corner:'soft',min:1},
+    slip:{title:'Permission slip',sub:'Excuse yourself from something today',corner:'soft',min:2},
+    findsoft:{title:'Find something soft',sub:'A blanket, a plush, a hoodie',corner:'soft',min:2,steps:[
+      'Find something soft nearby: a blanket, a plush, a hoodie, a pillow.',
+      'Hold it in your hands or against your chest. Notice its texture. Is it fuzzy, smooth, squishy?',
+      'Notice its weight and its warmth.',
+      'Take three slow breaths while you hold it.',
+      'Keep holding it as long as you like. Comfort counts as care.']},
+    burrito:{title:'Blanket burrito',sub:'Let the blanket hold you',corner:'soft',min:3,steps:[
+      'Grab the coziest blanket you can find.',
+      'Wrap it around your shoulders, or all the way around you. Snug, not tight.',
+      'Let your body lean into the weight of it. You don\'t have to hold yourself up right now.',
+      'Take five slow breaths. Let each breath out be a little longer than the breath in.',
+      'Stay wrapped up as long as you like.']},
+    warmdrink:{title:'Warm drink ritual',sub:'Tea, cocoa, warm milk, anything warm',corner:'soft',min:5,steps:[
+      'Make a warm drink you like, slowly. Tea, cocoa, warm milk or even warm water all work.',
+      'While it heats, notice the sounds: the kettle, the spoon, the pour.',
+      'Hold the cup in both hands. Feel the warmth move into your fingers.',
+      'Watch the steam for a moment. Notice the smell.',
+      'Take the first sip on purpose, slowly. Nothing else needs your attention right now.']},
+    senses:{title:'Soothe with your senses',sub:'One comfort for each sense',corner:'soft',min:5,steps:[
+      'Touch: find something soft or warm to hold.',
+      'Hearing: put on a calming sound, a song you love, rain sounds or a voice you trust.',
+      'Smell: find a scent you like, such as lotion, a candle, coffee or fresh air from a window.',
+      'Taste: have something comforting, like a warm drink or a small treat, and taste it slowly.',
+      'Sight: look at something you find pleasant, like a photo, the sky or a favorite object.',
+      'Notice which one helped most. You can add it to your safety plan\'s green zone.']},
     kind:{title:'Kind words for a hard moment',sub:'Talk to yourself like a friend',corner:'soft',min:2,steps:[
       'Put a hand somewhere comforting, like your chest, your cheek or your arm, if that feels okay.',
       'Say to yourself: "This is a hard moment."',
@@ -3678,6 +3754,30 @@
       'Think of one sound that soothes you: a song, rain sounds, a voice you trust.',
       'Think of one person or pet you could be near, or message.',
       'Put these three in your safety plan under your green or yellow zone, so they\'re ready when you need them.']},
+    coloring:{title:'Color for ten minutes',sub:'A coloring book or a printed page',corner:'make',min:10,steps:[
+      'Grab a coloring book, a printed coloring page, or any paper with shapes on it. Markers, pencils or crayons all work.',
+      'Pick a small section to start. You don\'t have to finish the page.',
+      'Choose colors you like right now. There\'s no right color for anything.',
+      'Notice the feel of the pencil and the sound it makes. When your mind wanders, come back to the next shape.',
+      'Stop whenever you like. Look at what you colored and notice how you feel.']},
+    build:{title:'Build something small',sub:'Building blocks, bricks or a kit',corner:'make',min:15,steps:[
+      'Get out some building blocks or bricks, or a small kit you\'ve been saving.',
+      'Decide if you want to follow instructions or build whatever comes to mind. Both count.',
+      'Sort a few pieces by color or size first. Sorting can be calming on its own.',
+      'Build one small thing: a tiny house, a creature, a tower. Small is the point.',
+      'Put it somewhere you\'ll see it. Notice how it feels to have made something.']},
+    doodle:{title:'Doodle without a plan',sub:'Any paper, any pen',corner:'make',min:5,steps:[
+      'Grab any paper and any pen. A sticky note or the back of an envelope is fine.',
+      'Start with a simple shape and repeat it: circles, lines, waves, little boxes.',
+      'Let the shapes grow and connect. There\'s nothing to get right.',
+      'If a word or feeling shows up, you can draw it as a shape or a color.',
+      'When you stop, notice your breathing and your shoulders.']},
+    yourproject:{title:'Your own creative project',sub:'Painting, knitting, minis, music, anything',corner:'make',min:15,steps:[
+      'Pick something creative you already enjoy: painting, mini painting, knitting, beading, baking, music, a puzzle.',
+      'Set up just enough to start. Ten or fifteen minutes is plenty.',
+      'Focus on the doing, not the result. Unfinished is fine.',
+      'When your mind drifts to worries, gently bring it back to your hands.',
+      'Before you put it away, notice one thing you liked about the time you spent.']},
     busyhands:{title:'Ten minutes of busy hands',sub:'Paint, build, sort, doodle',corner:'make',min:10,steps:[
       'Pick one simple thing for your hands: painting, a puzzle, building blocks, folding laundry, doodling or kneading dough.',
       'Set a timer for ten minutes. There\'s no goal and no right way.',
@@ -3726,6 +3826,40 @@
       'Ease back to a slow walk for the last few minutes.',
       'Come back to Recess and tell the app how you feel.']}
   };
+  const NOTES=[
+    'This is hard, and you\'re still here.',
+    'You don\'t have to earn rest.',
+    'A rough day is not a rough life.',
+    'You\'re allowed to take up space today.',
+    'Feelings are visitors. This one won\'t stay forever.',
+    'So far, you\'ve made it through every hard day. That counts.',
+    'You can do the next small thing, and nothing more.',
+    'Being tired is information, not a failure.',
+    'You can be a work in progress and still be enough right now.',
+    'Your feelings make sense, even the messy ones.',
+    'Hi. Unclench your jaw. Drop your shoulders. Take a sip of water.',
+    'You don\'t have to have it all figured out by tonight.',
+    'Asking for help is a skill, not a weakness.',
+    'Somebody is glad you exist. I\'m one of them.',
+    'Slow is still moving.',
+    'You\'re doing better than the voice in your head says.',
+    'Kindness counts when it\'s for you, too.',
+    'It\'s okay to cancel plans to take care of yourself.',
+    'Mistakes mean you were trying.',
+    'You can start your day over at any time, even at 3 p.m.',
+    'Not every thought you have is true.',
+    'Your worth isn\'t measured in how much you got done.',
+    'Soft isn\'t weak. Soft takes courage.',
+    'You\'re allowed to outgrow old versions of yourself.',
+    'Breathe out a little longer than you breathe in. There you go.',
+    'The people who love you don\'t need you to be perfect.',
+    'Today can be a "just get through it" day. That\'s enough.',
+    'You\'re not behind. You\'re on your own timeline.',
+    'Hard feelings can be a sign of how much you care.',
+    'Homeroom will be here whenever you come back.'
+  ];
+  const KEPT_KEY='homeroom-kept';
+  const SLIP_IDEAS=['being productive','answering every text','having it all figured out','being "on" today','finishing the whole list','fixing everything at once'];
   const RECESS_ORDER=['shoulders','sky','stretch','shake','walk','dance','brisk'];
   const LESSONS=[
     {t:'What stress feels like in your body',s:'Your body often knows before your mind does.',c:'#F2B33D',light:true,min:3,
@@ -3775,7 +3909,7 @@
   const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   let progress=readJSON(PROG_KEY,{seen:{}});
   let room='homeroom',energy='low';
-  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess');return keys[dayIndex(keys.length)];};
+  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip');return keys[dayIndex(keys.length)];};
   const todayRecess=()=>RECESS_ORDER[dayIndex(RECESS_ORDER.length)];
 
   function setRoom(r,{focusTop=true}={}){
@@ -3793,7 +3927,7 @@
     if(r==='homeroom')renderHomeroom();
     if(r==='class')renderClass();
     if(r==='recess')renderRecess();
-    if(r==='locker')$('#lockerRel').hidden=!!prefs.relOff;
+    if(r==='locker'){$('#lockerRel').hidden=!!prefs.relOff;renderKept();}
     renderMini();
     try{localStorage.setItem(ROOM_KEY,r);}catch(e){}
     try{history.replaceState(null,'','#'+r);}catch(e){}
@@ -3905,9 +4039,58 @@ $('#plText').textContent=pCur.steps[pIdx];
   $('#plClose').addEventListener('click',closePractice);
   $('#plHelp').addEventListener('click',()=>{closePractice();openHelp();});
   $('#player').addEventListener('keydown',e=>{if(e.key==='Escape')closePractice();});
+  // Notes from Angel
+  let noteIdx=-1,noteTimes=[];
+  const kept=()=>readJSON(KEPT_KEY,[]);
+  function showNote(){
+    let i;do{i=Math.floor(Math.random()*NOTES.length);}while(NOTES.length>1&&i===noteIdx);noteIdx=i;
+    $('#noteText').textContent=NOTES[i];
+    const isKept=kept().some(k=>k.type==='note'&&k.text===NOTES[i]);
+    $('#noteKeep').textContent=isKept?'★ Kept':'☆ Keep it';$('#noteKeep').setAttribute('aria-pressed',String(isKept));
+    const now=Date.now();noteTimes=noteTimes.filter(t=>now-t<10*60*1000);noteTimes.push(now);
+    $('#noteHeavy').hidden=noteTimes.length<5;
+  }
+  function openNotes(){showNote();openDlg($('#noteDialog'));}
+  $('#noteAnother').addEventListener('click',showNote);
+  $('#noteDone').addEventListener('click',()=>$('#noteDialog').close());
+  $('#noteKeep').addEventListener('click',()=>{
+    const t=NOTES[noteIdx];let k=kept();const has=k.some(x=>x.type==='note'&&x.text===t);
+    k=has?k.filter(x=>!(x.type==='note'&&x.text===t)):k.concat({type:'note',text:t,at:new Date().toISOString()});
+    writeJSON(KEPT_KEY,k);$('#noteKeep').textContent=has?'☆ Keep it':'★ Kept';$('#noteKeep').setAttribute('aria-pressed',String(!has));
+    if(!has)notify('Kept in your locker.');
+  });
+  $('#noteHelp').addEventListener('click',()=>{$('#noteDialog').close();openHelp();});
+  $('#notePlan').addEventListener('click',()=>{$('#noteDialog').close();toPack('quick');});
+  // Permission slip
+  function openSlip(){
+    $('#slipName').value=((plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0]||'';
+    $('#slipWhat').value='';
+    $('#slipDate').textContent='Good for: '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+    const c=$('#slipIdeas');c.replaceChildren();
+    SLIP_IDEAS.forEach(s=>{const b=node('button',{type:'button'},s);b.addEventListener('click',()=>{$('#slipWhat').value=s;});c.append(b);});
+    openDlg($('#slipDialog'));
+  }
+  $('#slipCancel').addEventListener('click',()=>$('#slipDialog').close());
+  $('#slipKeep').addEventListener('click',()=>{
+    const what=$('#slipWhat').value.trim()||'being productive',who=$('#slipName').value.trim();
+    writeJSON(KEPT_KEY,kept().concat({type:'slip',text:'Angel excuses '+(who||'me')+' from '+what+' today. Rest is allowed.',at:new Date().toISOString()}));
+    $('#slipDialog').close();notify('Permission slip kept in your locker.');
+  });
+  function renderKept(){
+    const k=kept(),wrap=$('#keptWrap'),list=$('#keptList');list.replaceChildren();wrap.hidden=!k.length;
+    [...k].reverse().forEach(item=>{
+      const row=node('div',{class:'kept'}),t=node('div',{class:'t'});
+      t.append(document.createTextNode(item.text),node('small',{},item.type==='slip'?'Permission slip':'Note from Angel'));
+      const rm=node('button',{type:'button','aria-label':'Remove from locker'},'Remove');
+      rm.addEventListener('click',()=>{writeJSON(KEPT_KEY,kept().filter(x=>!(x.at===item.at&&x.text===item.text)));renderKept();});
+      row.append(t,rm);list.append(row);
+    });
+  }
   function runAction(a){
     if(PRACTICES[a]&&PRACTICES[a].steps)return openPractice(a);
     switch(a){
+      case 'notes':return openNotes();
+      case 'slip':return openSlip();
       case 'breathe':return openBreathe();
       case 'recess':return setRoom('recess');
       case 'stress':setRoom('homeroom');setTimeout(()=>$('#hrStressTitle').scrollIntoView({behavior:'smooth',block:'center'}),60);return;
