@@ -833,7 +833,9 @@
     .corner-art{aspect-ratio:5/4;height:auto!important;max-height:300px;padding:12px 12px 0;box-sizing:border-box}
     .tile .art{width:140px;height:140px}
     .tile b,.ctile b{display:block;font-size:.95rem;font-weight:600;margin-top:7px}
-    .tile small,.ctile small{display:block;font-size:.82rem;color:var(--muted)}
+    .tile small,.ctile small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.82rem;line-height:1.3;min-height:2.6em;color:var(--muted)}
+    .tile b,.ctile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cgrid{align-items:start}
     .glyph-ring{width:52px;height:52px;border-radius:50%;border:3px solid #FFFFFF;opacity:.92}
     .glyph-leaf{width:40px;height:58px;border-radius:40px 40px 4px 40px;background:#FFFFFF;opacity:.92;transform:rotate(45deg)}
     .glyph-cloud{width:66px;height:42px;border-radius:24px;background:#FFFFFF;opacity:.92}
@@ -958,6 +960,9 @@
     .snd-vol{display:flex;align-items:center;gap:12px;margin-top:14px}
     .snd-vol input{flex:1 1 auto;accent-color:var(--accent);min-height:auto;border:0!important;background:none!important;padding:0}
     .snd-status{margin:12px 0 0;font-size:.95rem;font-weight:600;color:var(--ink)!important;min-height:1.4em}
+    .chip-groups{display:flex;flex-direction:column;gap:10px}
+    .chip-group-label{margin:0 0 4px!important;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)!important}
+    .skill-actions button[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--accent);color:var(--ink)}
     .kept{display:flex;align-items:flex-start;gap:12px;padding:12px 16px}
     .kept+.kept{border-top:.5px solid var(--line)}
     .kept .t{flex:1 1 auto;min-width:0;font-size:.98rem;line-height:1.4}
@@ -2687,14 +2692,16 @@
     const t=node('button',{type:'button',class:'try'},'Try it');t.addEventListener('click',()=>{$('#skillsDialog').close();startSkill(s.name,null);});
     acts.append(t,node('span',{class:'lbl'},'Add to my plan:'));
     ZONES.forEach(z=>{
-      const has=inPlan(s.name,z.key),a=node('button',{type:'button','aria-label':'Add '+s.name+' to my '+z.name.toLowerCase()},(has?'✓ ':'＋ ')+z.name.replace(' zone',''));
-      a.disabled=has;
+      const zl=z.name.replace(' zone',''),a=node('button',{type:'button'});
+      const paint=()=>{const has=inPlan(s.name,z.key);a.textContent=(has?'✓ ':'＋ ')+zl;a.setAttribute('aria-pressed',String(has));
+        a.setAttribute('aria-label',(has?'Remove '+s.name+' from my ':'Add '+s.name+' to my ')+z.name.toLowerCase());a.title=has?'Tap to remove':'Tap to add';};
+      paint();
       a.addEventListener('click',()=>{
-        const before=plan.zones[z.key].safe;
-        plan.zones[z.key].safe=[before.trim(),s.name].filter(Boolean).join('\n');
+        const before=plan.zones[z.key].safe,has=inPlan(s.name,z.key);
+        plan.zones[z.key].safe=has?lines(before).filter(l=>skillKey(l)!==skillKey(s.name)).join('\n'):[before.trim(),s.name].filter(Boolean).join('\n');
         addLog({area:z.name+' · Things to do to stay safe',from:before,to:plan.zones[z.key].safe});
-        renderEditor();if(!$('#quickView').hidden)renderQuick();
-        a.textContent='✓ '+z.name.replace(' zone','');a.disabled=true;notify('Added "'+s.name+'" to your '+z.name.toLowerCase()+'.');
+        store();renderEditor();if(!$('#quickView').hidden)renderQuick();paint();
+        notify(has?'Removed "'+s.name+'" from your '+z.name.toLowerCase()+'.':'Added "'+s.name+'" to your '+z.name.toLowerCase()+'. Tap again to remove.');
       });
       acts.append(a);
     });
@@ -2849,12 +2856,12 @@
   // =====================================================================
   const EX={
     greenSigns:['Sleeping well','Patient','Laughing easily','Focused','Relaxed body','Wanting to be social','Eating regularly'],
-    greenSafe:['Sleep routine','Movement or exercise','Time outside','Music','Talking with a friend','Regular meals','Hobbies','Time with a pet','Journaling','Prayer or meditation'],
+    greenSafe:{'Skills':['Slow breathing','Prayer or meditation','Journaling'],'Activities':['Sleep routine','Movement or exercise','Time outside','Music','Regular meals','Hobbies','Time with a pet'],'Reach out':['Talking with a friend']},
     yellowSigns:['Irritable','Restless','Trouble sleeping','Withdrawing','Racing thoughts','Tense muscles','Snapping at people','Skipping meals','Pretending I\'m fine','Overthinking'],
-    yellowSafe:['Slow breathing','Take a break','Go for a walk','Text someone I trust','Drink water','Listen to music','Write it down','Stretch','Change the scene'],
+    yellowSafe:{'Skills':['Slow breathing','Grounding: 5 things I see, 4 I hear…','Take a break','Write it down','Stretch'],'Activities':['Go for a walk','Listen to music','Drink water','Change the scene'],'Reach out':['Text someone I trust']},
     yellowNoticed:['Quieter than usual','Short with people','Smiling but distant','Fidgeting','Canceling plans'],
     redSigns:['Rage','Shutting down','Can\'t think clearly','Chest tightness','Shaking','Yelling','Crying I can\'t stop','Wanting to escape','Thoughts of hurting myself'],
-    redSafe:['Slow breathing','Go to a safe, quiet place','Call my support person','Grounding: 5 things I see, 4 I hear…','Weighted blanket','Comforting music','Hold a pet','Step away from the situation','Call a crisis line'],
+    redSafe:{'Skills':['Slow breathing','Grounding: 5 things I see, 4 I hear…','Step away from the situation'],'Activities':['Go to a safe, quiet place','Weighted blanket','Comforting music','Hold a pet'],'Reach out':['Call my support person','Call a crisis line']},
     redAvoid:['Driving','Alcohol or drugs','Being alone','Social media','Making big decisions','Arguing'],
     redOthers:['Stay with me','Speak calmly and slowly','Give me some space','Bring me water','Breathe with me','Don\'t argue right now','Remind me of my plan'],
     redEnv:['Ask someone to hold onto medications','Remove or lock away firearms','Give my keys to someone','Comfort items nearby','A quiet, low-light space']
@@ -2864,16 +2871,21 @@
     const q=node('div',{class:'setup-q'},question);if(hint)q.append(node('small',{},hint));wrap.append(q);
     const ta=node('textarea',{rows:'4',placeholder:'Tap examples or type your own, one per line…','aria-label':question});
     ta.value=plan.zones[zone][field];
-    const chips=node('div',{class:'chips',style:'margin-top:8px'});
+    const grouped=!Array.isArray(examples),chips=node('div',{class:grouped?'chip-groups':'chips',style:'margin-top:8px'});
     const sync=()=>{const have=lines(ta.value).map(x=>x.toLowerCase());chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(have.includes(b.textContent.toLowerCase()))));};
-    examples.forEach(ex=>{
+    const groups=grouped?Object.entries(examples):[[null,examples]];
+    groups.forEach(([label,exs])=>{
+    let box=chips;
+    if(label){const g=node('div',{class:'chip-group'});g.append(node('p',{class:'chip-group-label'},label));box=node('div',{class:'chips'});g.append(box);chips.append(g);}
+    exs.forEach(ex=>{
       const b=node('button',{type:'button',class:'chip'},ex);
       b.addEventListener('click',()=>{
         const ls=lines(ta.value),i=ls.findIndex(x=>x.toLowerCase()===ex.toLowerCase());
         if(i>=0)ls.splice(i,1);else ls.push(ex);
         ta.value=ls.join('\n');ta.dispatchEvent(new Event('input'));
       });
-      chips.append(b);
+      box.append(b);
+    });
     });
     ta.addEventListener('input',()=>{plan.zones[zone][field]=ta.value;store();sync();});
     wrap.append(chips,ta);sync();return wrap;
