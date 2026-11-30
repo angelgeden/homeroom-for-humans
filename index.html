@@ -349,7 +349,7 @@
         /* dark (default) */
         --bg:#141311;--surface:#1b1a17;--surface2:#23211d;--input:#100f0d;
         --line:#2f2c28;--line2:#423e38;--ink:#f1ede3;--muted:#aaa497;--dim:#7d786e;
-        --accent:#bdb8ff;--accent-ink:#17162a;--accent-tint:rgba(189,184,255,.12);
+        --accent:#F2B33D;--accent-ink:#1F1D1A;--accent-tint:rgba(242,179,61,.12);
         --g:#52d18f;--y:#f4c84f;--r:#ff6f6b;--gt:#6fdca2;--yt:#f6d26e;--rt:#ff8a86;
         --g-tint:rgba(82,209,143,.09);--y-tint:rgba(244,200,79,.09);--r-tint:rgba(255,111,107,.09);
         --on-zone:#141311;--toast-bg:#f1ede3;--toast-ink:#141311;--grain:.035;
@@ -363,7 +363,7 @@
       :root[data-theme="light"]{
         --bg:#f5f2eb;--surface:#fffdf8;--surface2:#efebe2;--input:#fffdf8;
         --line:#e1dbcf;--line2:#cbc3b4;--ink:#1d1b17;--muted:#5d584e;--dim:#857f73;
-        --accent:#4b44b5;--accent-ink:#ffffff;--accent-tint:rgba(75,68,181,.08);
+        --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.16);
         --g:#2fae6b;--y:#e2ae1c;--r:#e5484d;--gt:#1c7a4b;--yt:#875b00;--rt:#bf2f37;
         --g-tint:rgba(47,174,107,.08);--y-tint:rgba(226,174,28,.10);--r-tint:rgba(229,72,77,.07);
         --on-zone:#ffffff;--toast-bg:#1d1b17;--toast-ink:#f5f2eb;--grain:0;
@@ -373,7 +373,7 @@
         :root:not([data-theme="dark"]){
           --bg:#f5f2eb;--surface:#fffdf8;--surface2:#efebe2;--input:#fffdf8;
           --line:#e1dbcf;--line2:#cbc3b4;--ink:#1d1b17;--muted:#5d584e;--dim:#857f73;
-          --accent:#4b44b5;--accent-ink:#ffffff;--accent-tint:rgba(75,68,181,.08);
+          --accent:#1F1D1A;--accent-ink:#F2B33D;--accent-tint:rgba(242,179,61,.16);
           --g:#2fae6b;--y:#e2ae1c;--r:#e5484d;--gt:#1c7a4b;--yt:#875b00;--rt:#bf2f37;
           --g-tint:rgba(47,174,107,.08);--y-tint:rgba(226,174,28,.10);--r-tint:rgba(229,72,77,.07);
           --on-zone:#ffffff;--toast-bg:#1d1b17;--toast-ink:#f5f2eb;--grain:0;
@@ -401,9 +401,8 @@
       header:after{display:none}
       .eyebrow{font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.2em;color:var(--muted)!important}
       h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;line-height:1.04;font-size:clamp(2.5rem,6.5vw,4.3rem);margin:0 0 12px;color:var(--ink)}
-      h1 .dots{display:flex;gap:4px;margin-top:12px}
-      h1 .dots i{display:block;width:30px;height:5px}
-      h1 .dots i:nth-child(1){background:var(--g)}h1 .dots i:nth-child(2){background:var(--y)}h1 .dots i:nth-child(3){background:var(--r)}
+      h1.brand-title{display:flex;align-items:center;gap:.32em}
+      .locker-mark{flex:0 0 auto;width:.9em;height:.9em;border-radius:.2em}
       header p.description{color:var(--muted);font-size:1.02rem}
       #planSub{font-family:var(--font-mono);color:var(--accent);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
       .privacy-pill{border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--muted);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
@@ -411,7 +410,7 @@
       .hdr-btn:hover{background:var(--surface2)}
       header .header-main{padding-right:58px}
       @media(min-width:900px){header .header-main{padding-right:64px}}
-      @media(max-width:650px){body.mode-quick header{padding:calc(14px + env(safe-area-inset-top)) 0 14px}body.mode-quick h1{font-size:1.75rem;margin:0}body.mode-quick h1 .dots{margin-top:7px}body.mode-quick h1 .dots i{width:18px;height:3px}body.mode-quick #planSub{margin-top:4px}}
+      @media(max-width:650px){body.mode-quick header{padding:calc(14px + env(safe-area-inset-top)) 0 14px}body.mode-quick h1{font-size:1.75rem;margin:0}body.mode-quick #planSub{margin-top:4px}}
 
       /* ---------- Panels, toolbar, tabs ---------- */
       .top-panel,.quick-top,.check-card,.zone,.quick-zone,.log-list,.overlay-card,dialog{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:none}
@@ -794,7 +793,7 @@
   <div class="shell header-main">
     <div>
       <p class="eyebrow" id="hdrEyebrow">Homeroom for Humans</p>
-      <h1><span id="hdrTitle">My Pocket Safety Plan</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></h1>
+      <h1 class="brand-title"><svg class="locker-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#F2B33D"/><rect x="20" y="7" width="24" height="50" rx="4" fill="#1F1D1A"/><polygon points="24,21 26.5,17 39.5,17 37,21" fill="#F2B33D"/><polygon points="24,28 26.5,24 39.5,24 37,28" fill="#F2B33D"/><polygon points="24,35 26.5,31 39.5,31 37,35" fill="#F2B33D"/><rect x="36" y="41" width="3" height="9" rx="1.5" fill="#FBF6EC"/></svg><span id="hdrTitle">My Safety Plan</span></h1>
       <p id="planSub" class="hidden"></p>
       <p class="description" id="hdrDesc">Notice your signals. Know what helps. Make your next step a little easier.</p>
     </div>
@@ -962,7 +961,7 @@
   </section>
   <section class="print-log" id="printLog" aria-hidden="true"></section>
   <p class="fine-print"><strong>Your privacy:</strong> Your answers are saved only in this browser on this device. They are never sent to a server, not even to whoever shared this app with you. Anyone who can use this device and browser could open them, so consider a passcode (Settings). Clearing browser data erases them, so tap <strong>Back up</strong> now and then and keep the file somewhere private. To move to another device, Back up here and Restore there.</p>
-  <div class="footer-row"><span>My Pocket Safety Plan · Works offline · No account · Your answers stay on your device</span><span>A planning tool, not an emergency service. Best used alongside a clinician and people you trust.</span></div>
+  <div class="footer-row"><span>My Safety Plan · Works offline · No account · Your answers stay on your device</span><span>A planning tool, not an emergency service. Best used alongside a clinician and people you trust.</span></div>
 </main>
 <div id="roomView" class="shell room-view" hidden>
   <section class="room" id="room-homeroom" aria-labelledby="hrGreet" hidden>
@@ -976,7 +975,7 @@
         <button type="button" class="stress-opt injured" data-hstress="injured"><i aria-hidden="true"></i><span><b>Hurting</b><small>It isn't passing. Hard to stay in control.</small></span></button>
         <button type="button" class="stress-opt ill" data-hstress="ill"><i aria-hidden="true"></i><span><b>Not okay</b><small>I'm struggling, or it's lasted for weeks.</small></span></button>
       </div>
-      <p class="room-note">Your answer opens the next step in your Pocket Safety Plan.</p>
+      <p class="room-note">Your answer opens the next step in your safety plan.</p>
     </div>
     <div class="room-grid">
       <div class="room-card">
@@ -1131,7 +1130,7 @@
 <div id="lock" class="overlay lock hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="overlay-card">
     <div class="lock-icon" aria-hidden="true">🔒</div>
-    <h2 id="lockTitle">My Pocket Safety Plan</h2>
+    <h2 id="lockTitle">My Safety Plan</h2>
     <form id="lockForm">
       <label class="field-label" for="lockInput">Enter your passcode</label>
       <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
@@ -1206,7 +1205,7 @@
     </section>
     <section class="set-sec">
       <h3>About</h3>
-      <p class="tiny">My Pocket Safety Plan is a personal planning tool, not an emergency service or medical advice. It works best alongside care from a clinician and the people you trust. If you are in danger, call your local emergency number.</p>
+      <p class="tiny">My Safety Plan is a personal planning tool, not an emergency service or medical advice. It works best alongside care from a clinician and the people you trust. If you are in danger, call your local emergency number.</p>
     </section>
     <div class="dialog-actions"><span></span><button type="submit" class="btn primary">Done</button></div>
   </form>
@@ -1670,7 +1669,7 @@
   }
   function backup(){
     const date=new Date().toISOString().slice(0,10);
-    syncBook();downloadBlob(JSON.stringify({...book,exportedAt:new Date().toISOString()},null,2),`pocket-safety-plan-${date}.json`,'application/json');
+    syncBook();downloadBlob(JSON.stringify({...book,exportedAt:new Date().toISOString()},null,2),`my-safety-plan-${date}.json`,'application/json');
     notify('Backup downloaded. Keep it somewhere private.');
   }
   function importBackup(file){
@@ -2585,7 +2584,7 @@
     sel.replaceChildren();Object.entries(COUNTRIES).forEach(([k,c])=>sel.append(node('option',{value:k},c.name)));sel.value=value;
   }
   const STEPS=[
-    {t:'Welcome to My Pocket Safety Plan',s:'A calm, private place for your plan: what helps you stay steady, your early warning signs, and what to do when things get hard.',b(){
+    {t:'Welcome to My Safety Plan',s:'A calm, private place for your plan: what helps you stay steady, your early warning signs, and what to do when things get hard.',b(){
       const w=node('div'),p=node('div',{class:'promise'});
       [['🔒','Your answers stay on this device. No account, no tracking. Nobody else can see them, including whoever shared this app with you.'],['🧭','Setup takes about 5 minutes. Tap examples or write your own. You can change anything later.'],['🤝','It works best alongside a clinician or people you trust. Consider filling it in together.']].forEach(([i,t])=>{const d=node('div');d.append(node('b',{'aria-hidden':'true'},i),node('span',{},t));p.append(d);});
       const n=node('div',{class:'note-box'});n.append(node('strong',{},'Need help right now? '),'You don\'t need to finish setup first.');n.append(buildCrisis(node('div',{class:'crisis'})));
@@ -3411,7 +3410,7 @@
     class:{eyebrow:'Homeroom for Humans',title:'Class',desc:'One idea at a time, with a small practice to try.'},
     corners:{eyebrow:'Homeroom for Humans',title:'Corners',desc:'Quiet places to practice. Stay as long as you like.'},
     locker:{eyebrow:'Homeroom for Humans',title:'My Locker',desc:'Your tools, ready when you need them.'},
-    backpack:{eyebrow:'Homeroom for Humans · My Backpack',title:'My Pocket Safety Plan',desc:'Notice your signals. Know what helps. Make your next step a little easier.'}
+    backpack:{eyebrow:'Homeroom for Humans · My Backpack',title:'My Safety Plan',desc:'Notice your signals. Know what helps. Make your next step a little easier.'}
   };
   const PRACTICES={
     bodyscan:{title:'Two-minute body scan',steps:[
@@ -3454,7 +3453,7 @@
       'Think of one thing that feels soft or comforting: a blanket, a hoodie, a plush, a warm drink.',
       'Think of one sound that soothes you: a song, rain sounds, a voice you trust.',
       'Think of one person or pet you could be near, or message.',
-      'Put these three in your Pocket Safety Plan under your green or yellow zone, so they\'re ready when you need them.'
+      'Put these three in your safety plan under your green or yellow zone, so they\'re ready when you need them.'
     ]},
     busyhands:{title:'Ten minutes of busy hands',steps:[
       'Pick one simple thing for your hands: painting, a puzzle, building blocks, folding laundry, doodling or kneading dough.',

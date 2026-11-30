@@ -14,16 +14,16 @@ Homeroom for Humans is emotional education for grown-ups: learn a skill, practic
 - **✏️ Class.** Short lessons, one idea at a time: the idea, what it looks like in real life, and a small practice to try.
 - **🌱 Corners.** Places to practice. Meditation (breathing, body scan), Garden (grounding), Soft (kind words, comfort plan) and Make (busy hands, reset one small space).
 - **🗂 My Locker.** Your tools: zones, feelings check-in, patterns, thought log, Cope ahead, What I'll say, feel-good week, relationship check and skills.
-- **🎒 My Backpack.** My Pocket Safety Plan, described below.
+- **🎒 My Backpack.** Your safety plan, described below.
 - **Need help now** stays on every screen and opens crisis lines and your own people.
 
 ---
 
-## My Backpack: My Pocket Safety Plan
+## My Backpack: My Safety Plan
 
 **Know your signs. Know what helps. Reach support fast.**
 
-My Pocket Safety Plan helps you build a personal safety plan in minutes, see your early warning signs, and reach support in one tap. Check in with your emotions, learn which coping skills help, and share how to support you. Private by design: no account, no tracking, answers stay on your own device. Free and works offline. Not an emergency service.
+My Safety Plan helps you build a personal safety plan in minutes, see your early warning signs, and reach support in one tap. Check in with your emotions, learn which coping skills help, and share how to support you. Private by design: no account, no tracking, answers stay on your own device. Free and works offline. Not an emergency service.
 
 
 ---
@@ -75,7 +75,7 @@ Built in for the 🇺🇸 United States, 🇨🇦 Canada, 🇬🇧 United Kingdo
 
 ## Important
 
-My Pocket Safety Plan is a personal planning tool. It is **not** an emergency service, medical device or substitute for professional care. It works best alongside a clinician and the people you trust. **If you are in immediate danger, call your local emergency number.**
+Homeroom for Humans is emotional education and a personal planning tool. It is **not** an emergency service, medical device or substitute for professional care. It works best alongside a clinician and the people you trust. **If you are in immediate danger, call your local emergency number.**
 
 ---
 
@@ -90,7 +90,7 @@ My Pocket Safety Plan is a personal planning tool. It is **not** an emergency se
 | `fonts/` | Playfair Display and Inter font files (see `ADD-FONTS-HERE.txt`) |
 | `HOW-TO-PUBLISH.txt` | Step-by-step publishing guide |
 
-**Publishing an update:** replace `index.html`, then change `VERSION` in `sw.js` (for example `pocket-v1` → `pocket-v2`) so installed copies pick up the new version. People's saved answers are not affected.
+**Publishing an update:** replace `index.html`, then change `VERSION` in `sw.js` (for example `homeroom-v2` → `homeroom-v3`) so installed copies pick up the new version. People's saved answers are not affected.
 
 **Fonts.** Headlines use *Playfair Display* and body text uses *Inter*, both free under the SIL Open Font License from Google Fonts. They're self-hosted from the `fonts/` folder, so the app never contacts Google and the fonts work offline. See `fonts/ADD-FONTS-HERE.txt` for the two files to add. Without them, similar built-in fonts are used.
 
