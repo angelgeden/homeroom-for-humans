@@ -825,10 +825,12 @@
     .lesson-card .txt{position:absolute;left:18px;right:18px;bottom:16px}
     .lesson-card small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
     .lesson-card b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
-    .tile{width:140px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+    .tile{width:140px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;align-self:flex-start}
     .tile .art,.corner-art{display:flex;align-items:flex-end;justify-content:center;border-radius:14px;overflow:hidden}
-    .tile .art img{width:118px;height:auto;margin-bottom:-4px}
-    .corner-art img{width:auto;height:112%;max-width:96%;object-fit:contain;object-position:bottom;margin-bottom:-6px}
+    /* Rule: a tile that holds an illustration is always at least as big as the illustration; images are never cropped */
+    .tile .art{padding:10px 8px 0;box-sizing:border-box}
+    .tile .art img,.corner-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0}
+    .corner-art{aspect-ratio:5/4;height:auto!important;max-height:300px;padding:12px 12px 0;box-sizing:border-box}
     .tile .art{width:140px;height:140px}
     .tile b,.ctile b{display:block;font-size:.95rem;font-weight:600;margin-top:7px}
     .tile small,.ctile small{display:block;font-size:.82rem;color:var(--muted)}
@@ -843,13 +845,13 @@
     .recess-card small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.88}
     .recess-card b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
     .recess-card .txt span.sub{display:block;font-size:.88rem;color:#FFFFFF;opacity:.9;margin-top:3px}
-    .recess-card .pose{position:relative;flex:0 0 auto;width:68px;height:auto;align-self:flex-end;margin:-6px 4px -20px 0}
+    .recess-card .pose{position:relative;flex:0 0 auto;width:68px;height:auto;align-self:flex-end;margin:0 4px -18px 0}
     .recess-card .pose{transform:scaleX(-1)}
     .recess-card::after{content:"";position:absolute;right:66px;top:14px;width:26px;height:26px;border-radius:50%;background:#F2B33D}
     .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     @media(min-width:700px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
-    .ctile .corner-art{height:124px}
+    .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .ctile .corner-art{width:100%}
     .group{background:var(--surface);border-radius:14px;overflow:hidden}
     .group-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px 16px}
     .row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 16px;min-height:54px;cursor:pointer}
@@ -918,7 +920,7 @@
     .player .help-in{height:34px;padding:0 13px;border-radius:999px;border:0;background:#D92D20;color:#FFFFFF;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
     .player .art{margin-top:20px;width:min(300px,72vw);aspect-ratio:1;border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
     .player .art .glow{position:absolute;left:14%;top:12%;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16)}
-    .player .art img{position:relative;width:auto;height:88%;max-width:92%;object-fit:contain;object-position:bottom;margin-bottom:-2%}
+    .player .art img{position:relative;width:92%;height:88%;object-fit:contain;object-position:center bottom;margin:0}
     .player .meta,.player .bar,.player .stepbox{align-self:stretch;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
     .player .meta{margin-top:24px}
     .player .meta b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
