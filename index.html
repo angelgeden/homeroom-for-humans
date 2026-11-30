@@ -949,6 +949,13 @@
     .slip-date{font-size:.8rem;color:#6B6458;margin-top:6px}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
     .chips button{border:1px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px}
+    .snd-sub{margin:0 0 6px;font-size:.92rem;line-height:1.45}
+    .snd-label{margin:14px 0 6px!important;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important}
+    .snd-note{margin:8px 0 0;font-size:.78rem;line-height:1.45;color:var(--muted)!important}
+    .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .snd-vol{display:flex;align-items:center;gap:12px;margin-top:14px}
+    .snd-vol input{flex:1 1 auto;accent-color:var(--accent);min-height:auto;border:0!important;background:none!important;padding:0}
+    .snd-status{margin:12px 0 0;font-size:.95rem;font-weight:600;color:var(--ink)!important;min-height:1.4em}
     .kept{display:flex;align-items:flex-start;gap:12px;padding:12px 16px}
     .kept+.kept{border-top:.5px solid var(--line)}
     .kept .t{flex:1 1 auto;min-width:0;font-size:.98rem;line-height:1.4}
@@ -1168,7 +1175,7 @@
       <div class="sec-head"><h2>Corners</h2><button type="button" data-room="corners">See All</button></div>
       <div class="shelf">
         <button type="button" class="tile" data-corner="meditation"><span class="art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Breath and body</small></button>
-        <button type="button" class="tile" data-corner="garden"><span class="art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to now</small></button>
+        <button type="button" class="tile" data-corner="garden"><span class="art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Nature, plants, animals</small></button>
         <button type="button" class="tile" data-corner="soft"><span class="art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Comfort and kindness</small></button>
         <button type="button" class="tile" data-corner="make"><span class="art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Color, build, doodle</small></button>
       </div>
@@ -1201,7 +1208,7 @@
       <div class="sec-head"><h2>Inside</h2></div>
       <div class="cgrid">
         <button type="button" class="ctile" data-corner="meditation"><span class="corner-art c-meditation"><img src="images/meditate.webp" alt=""></span><b>Meditation</b><small>Slow down and settle</small></button>
-        <button type="button" class="ctile" data-corner="garden"><span class="corner-art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Come back to right now</small></button>
+        <button type="button" class="ctile" data-corner="garden"><span class="corner-art c-garden"><img src="images/garden.webp" alt=""></span><b>Garden</b><small>Nature, plants, animals, fresh air</small></button>
         <button type="button" class="ctile" data-corner="soft"><span class="corner-art c-soft"><img src="images/tea.webp" alt=""></span><b>Soft</b><small>Comfort and kindness</small></button>
         <button type="button" class="ctile" data-corner="make"><span class="corner-art c-make"><img src="images/make.webp" alt=""></span><b>Make</b><small>Color, build, doodle, create</small></button>
       </div>
@@ -1311,6 +1318,26 @@
     <span class="tag">Try it</span>
     <div class="acts" id="lsActs"></div>
     <div class="dialog-actions" style="margin-top:16px"><span></span><button type="button" class="btn" id="lsNext">Next lesson</button><button type="button" class="btn primary" id="lsClose">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="soundDialog" aria-labelledby="soundHead">
+  <form method="dialog">
+    <h2 id="soundHead" style="margin:0 0 4px">Sound bath</h2>
+    <p class="snd-sub">Close your eyes or soften your gaze, and let the sound wash over you. Headphones help. Keep the volume low.</p>
+    <p class="snd-label">Sound</p>
+    <div class="chips" id="sndKinds"></div>
+    <div id="sndToneWrap" hidden>
+      <p class="snd-label">Tone</p>
+      <div class="chips" id="sndTones"></div>
+      <p class="snd-note">These are often called solfeggio frequencies. People use them to relax and focus. There isn't good evidence that a particular frequency heals the body, so pick the one that sounds nicest to you.</p>
+    </div>
+    <p class="snd-label">How long</p>
+    <div class="chips" id="sndTimes"></div>
+    <label class="snd-vol"><span class="snd-label" style="margin:0">Volume</span><input type="range" id="sndVol" min="0" max="100" value="40" aria-label="Volume"></label>
+    <p class="snd-status" id="sndStatus" aria-live="polite"></p>
+    <p class="snd-note">On iPhone, turn the ring/silent switch off to hear sound.</p>
+    <div class="dialog-actions" style="margin-top:14px"><button type="button" class="btn" id="sndClose">Close</button><span></span><button type="button" class="btn primary" id="sndPlay">Play</button></div>
   </form>
 </dialog>
 
@@ -3683,14 +3710,42 @@
     backpack:{eyebrow:'My Backpack',title:'My Safety Plan',desc:'Notice your signals. Know what helps. Make your next step a little easier.',tab:'backpack'}
   };
   const CORNERS={
-    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','bodyscan','notice']},
-    garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','growing']},
+    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
+    garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
     soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
     make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloring','build','doodle','yourproject','busyhands','sortreset']},
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
     breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
+    sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
+    restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
+      'Lie on your back on a bed, mat or rug. If lying down doesn\'t feel okay, sit back in a comfy chair instead.',
+      'Let your legs relax apart and your arms rest a little away from your sides, palms up or down.',
+      'A pillow under your knees or a blanket over you can make this more comfortable.',
+      'Let your body get heavy. You don\'t have to do anything right now.',
+      'Breathe naturally. If your mind wanders, notice where your body touches the floor.',
+      'When you\'re ready, wiggle your fingers and toes, roll to one side, and come up slowly.']},
+    childpose:{title:'Child\'s pose',sub:'Fold forward and rest',corner:'meditation',min:3,steps:[
+      'Kneel on a soft surface. Let your big toes touch and your knees spread as wide as feels comfortable.',
+      'Sit back toward your heels and fold forward. Rest your forehead on the floor, a pillow or your stacked hands.',
+      'Stretch your arms forward, or let them rest alongside your body.',
+      'Breathe into your back. Feel it rise and fall.',
+      'Stay for a few breaths, or as long as you like. If your knees complain, put a pillow between your heels and seat, or skip this one.',
+      'Walk your hands back and come up slowly.']},
+    heartopener:{title:'Supported heart opener',sub:'A pillow under your back',corner:'meditation',min:5,steps:[
+      'Roll up a blanket or grab a firm pillow. Place it on the floor or bed.',
+      'Lie back so the pillow sits under your shoulder blades. Your head can rest on another pillow.',
+      'Let your arms fall open to the sides, palms up. Your chest gently opens.',
+      'Breathe slowly into the front of your body.',
+      'If anything pinches or hurts, lower the pillow or skip this one.',
+      'Roll to your side and come up slowly when you\'re done.']},
+    chestopener:{title:'Seated chest opener',sub:'Chair friendly',corner:'meditation',min:2,steps:[
+      'Sit tall on a chair or the floor.',
+      'Clasp your hands behind your back, or hold the sides of the chair.',
+      'Gently draw your shoulders back and let your chest lift. Keep your neck long.',
+      'Take three slow breaths here.',
+      'Release and roll your shoulders a few times.']},
     bodyscan:{title:'Two-minute body scan',sub:'Notice, don\'t fix',corner:'meditation',min:2,steps:[
       'Sit or lie down in a way that feels okay. Let your eyes close, or rest your gaze on the floor.',
       'Notice the top of your head and your face. Is your jaw tight? You don\'t have to change anything. Just notice.',
@@ -3711,6 +3766,43 @@
       'Name 2 things you can smell, or 2 smells you like.',
       'Name 1 thing you can taste, or one kind thing you can say to yourself.',
       'Notice your breath. You\'re here, right now.']},
+    naturesounds:{title:'Nature sounds',sub:'Rain or ocean waves',corner:'garden',min:5},
+    plantcare:{title:'Care for a plant',sub:'Water, repot or wipe the leaves',corner:'garden',min:5,steps:[
+      'Pick one plant: a houseplant, a garden bed, herbs on a windowsill, even a plant at work.',
+      'Check the soil with a finger. If it\'s dry, give it a slow drink of water.',
+      'Wipe a few leaves with a damp cloth, or pick off any dry ones.',
+      'Notice the smell of the soil and the color of the leaves.',
+      'Taking care of something small is still taking care. Notice how that feels.']},
+    sunlight:{title:'Sit in the light',sub:'A sunny spot, a porch, an open window',corner:'garden',min:5,steps:[
+      'Find some daylight: step outside, sit on a porch, or sit by an open window.',
+      'Let the light land on your face or hands. Notice any warmth.',
+      'If there\'s fresh air, take three slow breaths of it.',
+      'Notice one sound from outside and one color you can see.',
+      'Stay as long as you like. Morning light can help your body find its rhythm.']},
+    skywatch:{title:'Watch the sky',sub:'Clouds, colors, stars',corner:'garden',min:3,steps:[
+      'Look up at the sky from outside or through a window.',
+      'Watch one cloud, or one patch of color, for a full minute. Notice how it slowly changes.',
+      'If it\'s night, look for the moon or one star.',
+      'Notice how big the sky is. Your worries can feel a little smaller next to it.',
+      'Take one slow breath before you look away.']},
+    birds:{title:'Bird watching',sub:'Look and listen',corner:'garden',min:5,steps:[
+      'Find a window, a porch, a park bench or a backyard.',
+      'Close your eyes for a moment and listen. Can you hear birds, even far away?',
+      'Open your eyes and look for movement in trees, on wires or on the ground.',
+      'When you spot one, watch what it does: hopping, pecking, flying, resting.',
+      'No birds today? Notice any living thing nearby instead, like a squirrel, a bug or a dog walking by.']},
+    pets:{title:'Time with an animal',sub:'A pet, a friend\'s pet, any gentle animal',corner:'garden',min:5,steps:[
+      'Sit with a pet or a gentle animal you know.',
+      'Notice its warmth, the feel of its fur or feathers, and the sound of its breathing.',
+      'Slow your breathing to match its breathing, if you can.',
+      'Let yourself just be together. Animals don\'t need you to talk.',
+      'No animal nearby? Look at photos of a pet you love, or watch animals outside.']},
+    barefoot:{title:'Feet on the ground',sub:'Grass, sand, soil or water',corner:'garden',min:3,steps:[
+      'If it\'s safe and comfortable, take your shoes off and stand on grass, sand or soil. Or put your hands in water or dirt.',
+      'Notice the temperature and the texture. Is it cool, rough, soft, damp?',
+      'Feel your weight sink down through your feet.',
+      'Take three slow breaths here.',
+      'Inside? Press your bare feet into the floor, or hold a smooth stone or a plant pot.']},
     growing:{title:'Find something growing',sub:'Slow, like a plant',corner:'garden',min:2,steps:[
       'Find something alive: a plant, a tree out the window, a weed in the sidewalk, even a photo of one.',
       'Look at it for a full minute. Notice its colors, shape and edges.',
@@ -4086,9 +4178,76 @@ $('#plText').textContent=pCur.steps[pIdx];
       row.append(t,rm);list.append(row);
     });
   }
+  // Sound bath: singing bowl or steady tone, made in the browser (works offline)
+  const SND_TONES=[396,417,528,639,741,852],SND_TIMES=[3,5,10];
+  let snd={kind:'bowl',kinds:['bowl','tone'],hz:528,min:5,ctx:null,master:null,nodes:[],timer:null,tick:null,end:0};
+  const SND_NAMES={bowl:'Singing bowl',tone:'Steady tone',rain:'Rain',ocean:'Ocean waves'};
+  function sndChips(box,items,cur,label,set){
+    box.replaceChildren();
+    items.forEach(v=>{const b=node('button',{type:'button','aria-pressed':String(v===cur)},label(v));b.addEventListener('click',()=>{set(v);renderSound();});box.append(b);});
+  }
+  function renderSound(){
+    sndChips($('#sndKinds'),snd.kinds,snd.kind,v=>SND_NAMES[v],v=>{snd.kind=v;if(snd.ctx)startSound();});
+    $('#sndToneWrap').hidden=snd.kind!=='tone';
+    sndChips($('#sndTones'),SND_TONES,snd.hz,v=>v+' Hz',v=>{snd.hz=v;if(snd.ctx)startSound();});
+    sndChips($('#sndTimes'),SND_TIMES,snd.min,v=>v+' min',v=>{snd.min=v;if(snd.ctx)snd.end=Date.now()+v*60000;});
+    $('#sndPlay').textContent=snd.ctx?'Stop':'Play';
+  }
+  const sndVol=()=>Math.pow(Number($('#sndVol').value)/100,2)*0.5;
+  function strikeBowl(){
+    if(!snd.ctx)return;const c=snd.ctx,t=c.currentTime,f=196;
+    [[1,1,9],[2.76,.45,6],[5.4,.22,4],[8.93,.1,2.5]].forEach(([r,a,d])=>{
+      [0,1.5].forEach(det=>{
+        const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r+det;
+        g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(a*0.5,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+        o.connect(g).connect(snd.master);o.start(t);o.stop(t+d+0.1);
+      });
+    });
+  }
+  function stopNodes(){snd.nodes.forEach(n=>{try{n.stop();}catch(e){}});snd.nodes=[];clearInterval(snd.timer);snd.timer=null;}
+  function startSound(){
+    try{
+      if(!snd.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('#sndStatus').textContent='Sound isn\'t supported on this device.';return;}
+        snd.ctx=new AC();snd.master=snd.ctx.createGain();snd.master.gain.value=0.0001;snd.master.connect(snd.ctx.destination);
+        snd.master.gain.exponentialRampToValueAtTime(Math.max(sndVol(),0.0002),snd.ctx.currentTime+2);snd.end=Date.now()+snd.min*60000;}
+      stopNodes();
+      if(snd.kind==='bowl'){strikeBowl();snd.timer=setInterval(strikeBowl,12000);}
+      else if(snd.kind==='rain'||snd.kind==='ocean'){
+        const c=snd.ctx,len=c.sampleRate*4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+        let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(snd.kind==='ocean'){last=(last+0.02*w)/1.02;d[i]=last*3.5;}else d[i]=w*0.5;}
+        const src=c.createBufferSource();src.buffer=buf;src.loop=true;
+        const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=snd.kind==='rain'?5200:700;
+        const g=c.createGain();
+        if(snd.kind==='ocean'){g.gain.value=0.55;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=0.09;lg.gain.value=0.45;lfo.connect(lg).connect(g.gain);lfo.start();snd.nodes.push(lfo);}
+        else{const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;f.connect(hp);g.gain.value=0.7;hp.connect(g);}
+        src.connect(f);if(snd.kind==='ocean')f.connect(g);g.connect(snd.master);src.start();snd.nodes.push(src);
+      }
+      else{const o=snd.ctx.createOscillator();o.type='sine';o.frequency.value=snd.hz;const g=snd.ctx.createGain();g.gain.value=0.6;o.connect(g).connect(snd.master);o.start();snd.nodes.push(o);}
+      clearInterval(snd.tick);snd.tick=setInterval(()=>{const left=Math.max(0,snd.end-Date.now());
+        $('#sndStatus').textContent=(snd.kind==='tone'?'Steady tone, '+snd.hz+' Hz':SND_NAMES[snd.kind])+' · '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')+' left';
+        if(!left)stopSound('Done. Take a moment before you move on.');},500);
+      renderSound();
+    }catch(e){$('#sndStatus').textContent='Sound couldn\'t start on this device.';}
+  }
+  function stopSound(msg){
+    clearInterval(snd.tick);snd.tick=null;
+    if(snd.ctx){const c=snd.ctx,m=snd.master;try{m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(Math.max(m.gain.value,0.0002),c.currentTime);m.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+1.5);}catch(e){}
+      stopNodes();setTimeout(()=>{try{c.close();}catch(e){}},1700);snd.ctx=null;snd.master=null;}
+    $('#sndStatus').textContent=msg||'';renderSound();
+  }
+  $('#sndVol').addEventListener('input',()=>{if(snd.ctx)snd.master.gain.setTargetAtTime(Math.max(sndVol(),0.0002),snd.ctx.currentTime,0.2);});
+  $('#sndPlay').addEventListener('click',()=>{if(snd.ctx)stopSound('Stopped.');else startSound();});
+  $('#sndClose').addEventListener('click',()=>{stopSound();$('#soundDialog').close();});
+  $('#soundDialog').addEventListener('close',()=>{if(snd.ctx)stopSound();});
+  function openSound(set){
+    const nature=set==='nature';snd.kinds=nature?['rain','ocean']:['bowl','tone'];if(!snd.kinds.includes(snd.kind))snd.kind=snd.kinds[0];
+    $('#soundHead').textContent=nature?'Nature sounds':'Sound bath';
+    $('#sndStatus').textContent='';renderSound();openDlg($('#soundDialog'));}
   function runAction(a){
     if(PRACTICES[a]&&PRACTICES[a].steps)return openPractice(a);
     switch(a){
+      case 'sound':return openSound('bath');
+      case 'naturesounds':return openSound('nature');
       case 'notes':return openNotes();
       case 'slip':return openSlip();
       case 'breathe':return openBreathe();
