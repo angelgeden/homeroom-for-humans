@@ -825,13 +825,13 @@
     .lesson-card .txt{position:absolute;left:18px;right:18px;bottom:16px}
     .lesson-card small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
     .lesson-card b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
-    .tile{width:140px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;align-self:flex-start}
+    .tile{width:176px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;align-self:flex-start}
     .tile .art,.corner-art{display:flex;align-items:flex-end;justify-content:center;border-radius:14px;overflow:hidden}
     /* Rule: a tile that holds an illustration is always at least as big as the illustration; images are never cropped */
     .tile .art{padding:10px 8px 0;box-sizing:border-box}
     .tile .art img,.corner-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0}
     .corner-art{aspect-ratio:5/4;height:auto!important;max-height:300px;padding:12px 12px 0;box-sizing:border-box}
-    .tile .art{width:140px;height:140px}
+    .tile .art{width:176px;height:auto;aspect-ratio:5/4}
     .tile b,.ctile b{display:block;font-size:.95rem;font-weight:600;margin-top:7px}
     .tile small,.ctile small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.82rem;line-height:1.3;min-height:2.6em;color:var(--muted)}
     .tile b,.ctile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -963,6 +963,24 @@
     .chip-groups{display:flex;flex-direction:column;gap:10px}
     .chip-group-label{margin:0 0 4px!important;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)!important}
     .skill-actions button[aria-pressed="true"]{background:var(--accent-tint);border-color:var(--accent);color:var(--ink)}
+    .coloring{position:fixed;inset:0;z-index:72;background:var(--bg);color:var(--ink);overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
+    .coloring[hidden]{display:none}
+    .cl-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:640px;margin:0 auto 8px}
+    .cl-top h2{margin:0;font-size:1.05rem;font-weight:700;text-align:center;grid-column:2}
+    .cl-back,.cl-done{background:none;border:0;color:var(--accent);font:inherit;font-size:1.02rem;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:0}
+    .cl-back{grid-column:1;justify-self:start}.cl-done{grid-column:3;justify-self:end;font-weight:700}
+    .cl-intro{max-width:640px;margin:4px auto 14px;font-size:.92rem;color:var(--muted2,var(--muted));line-height:1.45}
+    .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto}
+    @media(min-width:560px){.cg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .cg-item{border:0;background:none;padding:0;color:var(--ink);font:inherit;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;gap:5px;text-align:center}
+    .cg-item svg{width:100%;aspect-ratio:1;background:#FFFFFF;border-radius:12px;display:block}
+    .cl-canvas{max-width:520px;margin:0 auto}
+    .cl-canvas svg{width:100%;aspect-ratio:1;display:block;background:#FFFFFF;border-radius:16px;touch-action:manipulation}
+    .cl-canvas .cz{cursor:pointer}
+    .cl-pal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px;margin:16px auto 0}
+    .cl-pal .sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);cursor:pointer;padding:0}
+    .cl-pal .sw[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:3px}
+    .cl-acts{display:flex;justify-content:center;gap:10px;margin:16px auto 0}
     .kept{display:flex;align-items:flex-start;gap:12px;padding:12px 16px}
     .kept+.kept{border-top:.5px solid var(--line)}
     .kept .t{flex:1 1 auto;min-width:0;font-size:.98rem;line-height:1.4}
@@ -1371,6 +1389,23 @@
     <div class="dialog-actions" style="margin-top:16px"><button type="button" class="btn" id="slipCancel">Not now</button><span></span><button type="button" class="btn primary" id="slipKeep">Keep in my locker</button></div>
   </form>
 </dialog>
+
+<div class="coloring" id="coloring" hidden role="dialog" aria-modal="true" aria-labelledby="colorTitle">
+  <div class="cl-top">
+    <button type="button" class="cl-back" id="colorBack" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Pages</button>
+    <h2 id="colorTitle">Coloring pages</h2>
+    <button type="button" class="cl-done" id="colorClose">Done</button>
+  </div>
+  <div id="colorGallery">
+    <p class="cl-intro">Pick a page, pick a color, tap to fill. Your colors save on this device, so you can come back anytime.</p>
+    <div class="cg" id="colorGrid"></div>
+  </div>
+  <div id="colorEdit" hidden>
+    <div class="cl-canvas"><svg id="colorSvg" role="img" aria-label="Coloring page. Tap a shape to fill it with the chosen color."></svg></div>
+    <div class="cl-pal" id="colorPal" role="group" aria-label="Colors"></div>
+    <div class="cl-acts"><button type="button" class="btn" id="colorUndo">Undo</button><button type="button" class="btn" id="colorClear">Start over</button></div>
+  </div>
+</div>
 
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="plTitle">
   <span class="grab" aria-hidden="true"></span>
@@ -3727,7 +3762,7 @@
     meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
     soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
-    make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloring','build','doodle','yourproject','busyhands','sortreset']},
+    make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloringapp','coloring','build','doodle','yourproject','busyhands','sortreset']},
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
@@ -3860,7 +3895,8 @@
       'Think of one sound that soothes you: a song, rain sounds, a voice you trust.',
       'Think of one person or pet you could be near, or message.',
       'Put these three in your safety plan under your green or yellow zone, so they\'re ready when you need them.']},
-    coloring:{title:'Color for ten minutes',sub:'A coloring book or a printed page',corner:'make',min:10,steps:[
+    coloringapp:{title:'Coloring pages',sub:'30 pages to color right here',corner:'make',min:10},
+    coloring:{title:'Color on paper',sub:'A coloring book or a printed page',corner:'make',min:10,steps:[
       'Grab a coloring book, a printed coloring page, or any paper with shapes on it. Markers, pencils or crayons all work.',
       'Pick a small section to start. You don\'t have to finish the page.',
       'Choose colors you like right now. There\'s no right color for anything.',
@@ -4015,7 +4051,7 @@
   const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   let progress=readJSON(PROG_KEY,{seen:{}});
   let room='homeroom',energy='low';
-  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip');return keys[dayIndex(keys.length)];};
+  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip'&&k!=='coloringapp');return keys[dayIndex(keys.length)];};
   const todayRecess=()=>RECESS_ORDER[dayIndex(RECESS_ORDER.length)];
 
   function setRoom(r,{focusTop=true}={}){
@@ -4260,6 +4296,7 @@ $('#plText').textContent=pCur.steps[pIdx];
   function runAction(a){
     if(PRACTICES[a]&&PRACTICES[a].steps)return openPractice(a);
     switch(a){
+      case 'coloringapp':return openColoring();
       case 'sound':return openSound('bath');
       case 'naturesounds':return openSound('nature');
       case 'notes':return openNotes();
@@ -4298,6 +4335,111 @@ $('#plText').textContent=pCur.steps[pIdx];
     setRoom(ROOMS[start]?start:'homeroom',{focusTop:false});
     if(room==='backpack')maybeSetup();
   }
+  /* ================= Coloring pages (Make corner) ================= */
+  const COLOR_KEY='homeroom-coloring';
+  const PALETTE=[['Red','#E53935'],['Orange','#FB8C00'],['Yellow','#FDD835'],['Green','#43A047'],['Blue','#1E88E5'],['Indigo','#3949AB'],['Violet','#8E24AA'],['White','#FFFFFF'],['Black','#212121']];
+  // shape helpers: [tag, attrs, isLine]
+  const cC=(cx,cy,r)=>['circle',{cx,cy,r}],cE=(cx,cy,rx,ry,rot)=>['ellipse',rot?{cx,cy,rx,ry,transform:`rotate(${rot} ${cx} ${cy})`}:{cx,cy,rx,ry}],
+    cR=(x,y,w,h,rx,rot)=>['rect',Object.assign({x,y,width:w,height:h,rx:rx||0},rot?{transform:`rotate(${rot} ${x+w/2} ${y+h/2})`}:{})],
+    cP=pts=>['polygon',{points:pts.map(p=>p.map(n=>Math.round(n*10)/10).join(',')).join(' ')}],cD=(d,extra)=>['path',Object.assign({d},extra||{})],
+    cL=d=>['path',{d},true];
+  const polar=(cx,cy,r,deg)=>[cx+r*Math.cos((deg-90)*Math.PI/180),cy+r*Math.sin((deg-90)*Math.PI/180)];
+  const starPts=(cx,cy,R,r,n=5,rot=0)=>{const p=[];for(let i=0;i<n*2;i++)p.push(polar(cx,cy,i%2?r:R,rot+i*180/n));return p;};
+  const HEART='M150 255 C 40 180 30 110 80 80 C 115 60 145 80 150 105 C 155 80 185 60 220 80 C 270 110 260 180 150 255 Z';
+  function mandala(n,o){
+    const s=[cC(150,150,142)];
+    const pet=(r,w,h,a)=>['ellipse',{cx:150,cy:150-r,rx:w,ry:h,transform:`rotate(${a} 150 150)`}];
+    for(let i=0;i<n;i++)s.push(pet(o.r1,o.w1,o.h1,i*360/n));
+    s.push(cC(150,150,o.c1));
+    for(let i=0;i<n;i++)s.push(pet(o.r2,o.w2,o.h2,i*360/n+(o.off?180/n:0)));
+    s.push(cC(150,150,o.c2));
+    if(o.dots)for(let i=0;i<n;i++){const [x,y]=polar(150,150,o.c2+((o.c1-o.c2)/2)*0+o.dots,i*360/n+180/n);s.push(cC(x,y,5));}
+    s.push(cC(150,150,o.c3));
+    return s;
+  }
+  function wedges(n,r,rot,cx=150,cy=150){
+    const s=[];for(let i=0;i<n;i++){const [x1,y1]=polar(cx,cy,r,rot+i*360/n),[x2,y2]=polar(cx,cy,r,rot+(i+1)*360/n);
+      s.push(cD(`M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`));}
+    return s;
+  }
+  const COLOR_PAGES=[
+    {n:'Flower mandala',s:mandala(8,{r1:92,w1:22,h1:44,c1:70,r2:46,w2:13,h2:26,c2:26,c3:12,off:true})},
+    {n:'Heart',s:[cR(10,10,280,280,18),cD(HEART),cD(HEART,{transform:'translate(112 96) scale(.25)'}),cD(HEART,{transform:'translate(30 20) scale(.18)'}),cD(HEART,{transform:'translate(222 22) scale(.18)'}),cD(HEART,{transform:'translate(28 228) scale(.15)'}),cD(HEART,{transform:'translate(228 226) scale(.15)'})]},
+    {n:'Sunshine',s:[cR(10,10,280,280,18),...Array.from({length:12},(_,i)=>cP([polar(150,150,62,i*30-9),polar(150,150,128,i*30),polar(150,150,62,i*30+9)])),cC(150,150,62),cC(130,138,8),cC(170,138,8),cC(118,162,8),cC(182,162,8),cL('M128 168 Q150 190 172 168')]},
+    {n:'Pinwheel',s:[cR(10,10,280,280,18),...wedges(12,135,0),...wedges(8,70,22.5),cC(150,150,20)]},
+    {n:'Flower',s:[cR(10,10,280,280,18),cR(10,240,280,50),cR(144,150,12,95,4),cE(118,205,30,12,-30),cE(182,195,30,12,30),...Array.from({length:8},(_,i)=>['ellipse',{cx:150,cy:59,rx:16,ry:36,transform:`rotate(${i*45} 150 95)`}]),cC(150,95,22)]},
+    {n:'Target',s:[cR(10,10,280,280,18),cC(150,150,138),cC(150,150,114),cC(150,150,90),cC(150,150,66),cC(150,150,42),cC(150,150,18)]},
+    {n:'Shooting star',s:[cR(10,10,280,280,18),cD('M40 250 L120 170 L135 185 Z'),cD('M60 270 L130 200 L140 212 Z'),cP(starPts(180,120,95,40)),cP(starPts(180,120,40,17)),cP(starPts(55,60,22,9)),cP(starPts(250,250,20,8)),cP(starPts(255,45,14,6))]},
+    {n:'Honeycomb',s:(()=>{const s=[cR(10,10,280,280,18)];const r=30,w=Math.sqrt(3)*r;for(let row=0;row<6;row++)for(let col=0;col<6;col++){const cx=30+col*w+(row%2?w/2:0),cy=35+row*r*1.5;if(cx>285||cy>285)continue;s.push(cP(Array.from({length:6},(_,i)=>polar(cx,cy,r-2,i*60))));}return s;})()},
+    {n:'Cozy mug',s:[cR(10,10,280,280,18),cE(150,250,120,22),cC(212,165,34),cC(212,165,18),cR(70,110,140,130,22),cD(HEART,{transform:'translate(103 128) scale(.5)'}),cL('M110 95 Q100 75 115 60 Q130 45 118 28'),cL('M150 95 Q140 75 155 60 Q170 45 158 28'),cL('M190 95 Q180 75 195 60 Q210 45 198 28')]},
+    {n:'Triangles',s:(()=>{const s=[];const z=56;for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=10+c*z,y=10+r*z;if((r+c)%2){s.push(cP([[x,y],[x+z,y],[x,y+z]]),cP([[x+z,y],[x+z,y+z],[x,y+z]]));}else{s.push(cP([[x,y],[x+z,y],[x+z,y+z]]),cP([[x,y],[x+z,y+z],[x,y+z]]));}}return s;})()},
+    {n:'Rainbow',s:[cR(10,10,280,280,18),cE(70,70,34,20),cE(100,60,30,22),cE(225,80,36,20),...[130,112,94,76,58].map(r=>cC(150,240,r)),cR(10,240,280,50),cE(70,240,42,24),cE(230,240,42,24)]},
+    {n:'House',s:[cR(10,10,280,280,18),cC(245,55,26),cR(10,245,280,45),cR(190,70,24,50),cP([[50,140],[150,60],[250,140]]),cR(70,140,160,105),cR(130,180,40,65,4),cC(162,214,3),cR(84,158,34,34),cR(182,158,34,34),cL('M101 158 V192 M84 175 H118 M199 158 V192 M182 175 H216')]},
+    {n:'Sunflower spiral',s:(()=>{const s=[cR(10,10,280,280,18),cC(150,150,136)];s.push(cC(150,150,10));for(let i=1;i<=90;i++){const r=14*Math.sqrt(i),a=i*137.508;if(r>124)break;const [x,y]=polar(150,150,r,a);s.push(cC(x,y,Math.min(5+r/18,10)));}return s;})()},
+    {n:'Fish',s:[cR(10,10,280,280,18),cP([[60,150],[20,105],[20,195]]),cP([[140,95],[175,60],[195,105]]),cE(150,150,95,58),cP([[150,190],[170,225],[190,195]]),cC(205,135,14),cC(209,133,6),cL('M120 120 Q135 150 120 180 M150 112 Q165 150 150 188'),cC(250,90,10),cC(262,60,7),cC(240,40,5)]},
+    {n:'Waves',s:[cR(10,10,280,280,18),...[30,75,120,165,210,250].map(y=>cD(`M10 ${y} Q47 ${y-18} 85 ${y} T160 ${y} T235 ${y} T290 ${y-6} L290 290 L10 290 Z`))]},
+    {n:'Cat',s:[cR(10,10,280,280,18),cP([[75,130],[85,40],[140,90]]),cP([[225,130],[215,40],[160,90]]),cP([[92,112],[95,65],[124,92]]),cP([[208,112],[205,65],[176,92]]),cC(150,160,95),cE(115,145,16,22),cE(185,145,16,22),cE(118,148,6,12),cE(188,148,6,12),cP([[140,180],[160,180],[150,192]]),cL('M150 192 Q140 210 125 204 M150 192 Q160 210 175 204 M95 180 H40 M95 190 L45 205 M205 180 H260 M205 190 L255 205')]},
+    {n:'Petal ring',s:mandala(12,{r1:96,w1:16,h1:40,c1:68,r2:48,w2:10,h2:22,c2:28,c3:12})},
+    {n:'Butterfly',s:[cR(10,10,280,280,18),cE(100,105,58,48,-25),cE(200,105,58,48,25),cE(110,195,40,34,20),cE(190,195,40,34,-20),cC(95,100,16),cC(205,100,16),cC(112,198,11),cC(188,198,11),cE(150,150,11,70),cC(150,74,12),cL('M146 64 Q130 30 112 26 M154 64 Q170 30 188 26'),cC(110,26,6),cC(190,26,6)]},
+    {n:'Checkers & diamonds',s:(()=>{const s=[];const z=56;for(let r=0;r<5;r++)for(let c=0;c<5;c++)s.push(cR(10+c*z,10+r*z,z,z));for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=10+(c+1)*z,y=10+(r+1)*z;s.push(cP([[x,y-18],[x+18,y],[x,y+18],[x-18,y]]));}return s;})()},
+    {n:'Mushroom',s:[cR(10,10,280,280,18),cR(10,240,280,50),cD('M60 240 Q55 230 70 230 L75 240 Z'),cD('M220 240 Q228 222 238 238 Z'),cR(118,150,64,95,16),cD('M40 155 Q40 55 150 50 Q260 55 260 155 Q150 175 40 155 Z'),cC(105,100,16),cC(165,85,13),cC(210,125,14),cC(140,135,10),cC(75,135,9)]},
+    {n:'Starburst',s:[cR(10,10,280,280,18),...wedges(16,138,0),cP(starPts(150,150,96,48,8)),cP(starPts(150,150,46,22,8,22.5)),cC(150,150,14)]},
+    {n:'Cupcake',s:[cR(10,10,280,280,18),cP([[85,170],[215,170],[195,265],[105,265]]),cP([[110,170],[130,170],[133,265],[118,265]]),cP([[150,170],[170,170],[168,265],[152,265]]),cP([[190,170],[205,170],[192,265],[184,265]]),cE(150,165,75,22),cE(150,135,62,30),cE(150,105,44,26),cC(150,70,16),cR(118,128,14,5,2,30),cR(165,120,14,5,2,-25),cR(140,100,14,5,2,10),cR(105,150,14,5,2,-15),cR(182,150,14,5,2,20)]},
+    {n:'Square spiral',s:[cR(10,10,280,280,18),...Array.from({length:9},(_,i)=>{const w=250-i*26;return cR(150-w/2,150-w/2,w,w,4,i*10);})]},
+    {n:'Lockers',s:[cR(10,10,280,280,18),cR(10,262,280,28),...[22,112,202].flatMap((x,k)=>[cR(x,40,76,222,8),cR(x+8,48,60,22,4),...[0,1,2].map(j=>cP([[x+14,108+j*20],[x+20,98+j*20],[x+62,98+j*20],[x+56,108+j*20]])),cR(x+56,180,8,28,4),cC(x+38,236,7)])]},
+    {n:'Potted plant',s:[cR(10,10,280,280,18),...[-62,-32,0,32,62].map(a=>['ellipse',{cx:150,cy:122,rx:20,ry:58,transform:`rotate(${a} 150 190)`}]),cP([[95,195],[205,195],[190,275],[110,275]]),cR(88,185,124,22,6),cL('M120 230 H180 M125 250 H175')]},
+    {n:'Night sky',s:[cR(10,10,280,280,18),cD('M120 40 A80 80 0 1 0 200 160 A64 64 0 1 1 120 40 Z'),cP(starPts(225,60,26,11)),cP(starPts(250,200,18,8)),cP(starPts(60,230,22,9)),cP(starPts(55,60,14,6)),cP(starPts(170,250,12,5)),cE(200,250,40,16),cE(230,240,30,16)]},
+    {n:'Tree',s:[cR(10,10,280,280,18),cR(10,250,280,40),cR(132,170,36,85,6),cC(150,110,70),cC(95,140,45),cC(205,140,45),cC(120,95,12),cC(185,95,12),cC(150,140,12),cC(95,150,10),cC(210,150,10),cC(160,70,10)]},
+    {n:'Leaf mandala',s:mandala(10,{r1:90,w1:20,h1:46,c1:62,r2:44,w2:12,h2:24,c2:24,c3:10,off:true,dots:0})},
+    {n:'Hot air balloon',s:[cR(10,10,280,280,18),cE(60,230,36,16),cE(240,70,36,16),cD('M150 30 C 70 30 65 130 125 185 L175 185 C 235 130 230 30 150 30 Z'),cD('M150 30 C 120 50 115 130 135 185 L165 185 C 185 130 180 50 150 30 Z'),cL('M128 185 L135 220 M172 185 L165 220'),cR(130,220,40,30,4)]},
+    {n:'Big star',s:[cR(10,10,280,280,18),cP(starPts(150,155,135,58)),cP(starPts(150,155,58,25,5,36)),...Array.from({length:5},(_,i)=>{const [x,y]=polar(150,155,92,i*72);return cC(x,y,10);})]}
+  ];
+  let colorState=readJSON(COLOR_KEY,{}),colorPage=0,colorPick=PALETTE[0][1],colorHist=[];
+  const SVGNS='http://www.w3.org/2000/svg';
+  function drawPage(i,svg,interactive){
+    svg.replaceChildren();svg.setAttribute('viewBox','0 0 300 300');
+    const fills=colorState[i]||{};
+    COLOR_PAGES[i].s.forEach(([tag,attrs,line],k)=>{
+      const el=document.createElementNS(SVGNS,tag);Object.entries(attrs).forEach(([a,v])=>el.setAttribute(a,v));
+      el.setAttribute('stroke','#1F1D1A');el.setAttribute('stroke-width',line?'3':'2.4');el.setAttribute('stroke-linejoin','round');el.setAttribute('stroke-linecap','round');
+      if(line){el.setAttribute('fill','none');el.style.pointerEvents='none';}
+      else{el.setAttribute('fill',fills[k]||'#FFFFFF');if(interactive){el.dataset.k=k;el.classList.add('cz');}}
+      svg.append(el);
+    });
+  }
+  function renderColorGallery(){
+    const g=$('#colorGrid');g.replaceChildren();
+    COLOR_PAGES.forEach((p,i)=>{
+      const b=node('button',{type:'button',class:'cg-item','aria-label':'Color '+p.n});
+      const svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('aria-hidden','true');drawPage(i,svg,false);
+      b.append(svg,node('span',{},p.n));b.addEventListener('click',()=>openColorPage(i));g.append(b);
+    });
+  }
+  function renderPalette(){
+    const pal=$('#colorPal');pal.replaceChildren();
+    PALETTE.forEach(([name,hex])=>{const b=node('button',{type:'button',class:'sw','aria-label':name,'aria-pressed':String(hex===colorPick),title:name});b.style.background=hex;
+      b.addEventListener('click',()=>{colorPick=hex;renderPalette();});pal.append(b);});
+  }
+  function openColorPage(i){
+    colorPage=i;colorHist=[];$('#colorTitle').textContent=COLOR_PAGES[i].n;
+    $('#colorGallery').hidden=true;$('#colorEdit').hidden=false;$('#colorBack').hidden=false;
+    drawPage(i,$('#colorSvg'),true);renderPalette();
+  }
+  function showColorGallery(){$('#colorEdit').hidden=true;$('#colorGallery').hidden=false;$('#colorBack').hidden=true;$('#colorTitle').textContent='Coloring pages';renderColorGallery();}
+  $('#colorSvg').addEventListener('click',e=>{
+    const el=e.target.closest('.cz');if(!el)return;const k=el.dataset.k;
+    const fills=colorState[colorPage]||(colorState[colorPage]={});
+    colorHist.push([k,fills[k]]);fills[k]=colorPick;el.setAttribute('fill',colorPick);writeJSON(COLOR_KEY,colorState);
+  });
+  $('#colorUndo').addEventListener('click',()=>{const h=colorHist.pop();if(!h)return;const f=colorState[colorPage]||{};if(h[1])f[h[0]]=h[1];else delete f[h[0]];writeJSON(COLOR_KEY,colorState);drawPage(colorPage,$('#colorSvg'),true);});
+  $('#colorClear').addEventListener('click',()=>{if(!confirmClear())return;delete colorState[colorPage];colorHist=[];writeJSON(COLOR_KEY,colorState);drawPage(colorPage,$('#colorSvg'),true);});
+  function confirmClear(){const b=$('#colorClear');if(b.dataset.armed){delete b.dataset.armed;b.textContent='Start over';return true;}b.dataset.armed='1';b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.armed;b.textContent='Start over';},3000);return false;}
+  $('#colorBack').addEventListener('click',showColorGallery);
+  let colorFocus=null;
+  function openColoring(){colorFocus=document.activeElement;$('#coloring').hidden=false;document.body.style.overflow='hidden';showColorGallery();$('#colorClose').focus();}
+  function closeColoring(){$('#coloring').hidden=true;document.body.style.overflow='';if(colorFocus&&colorFocus.focus)colorFocus.focus();}
+  $('#colorClose').addEventListener('click',closeColoring);
+  $('#coloring').addEventListener('keydown',e=>{if(e.key==='Escape')closeColoring();});
 
   load();syncBook();renderEditor();renderPerson();renderCrisisAll();renderPlans();setView(prefs.view);renderPending();
   /* Homeroom: guided setup opens the first time someone opens My Backpack */
