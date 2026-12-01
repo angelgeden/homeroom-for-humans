@@ -874,6 +874,7 @@
     .class-hero small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.78;position:relative}
     .class-hero h2{position:relative;margin:4px 0 2px;font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:#1F1D1A}
     .class-hero p{position:relative;margin:0;font-size:.95rem;line-height:1.4}
+    .class-hero p.from-angel{margin-top:8px;font-size:.88rem;font-weight:600;color:#1F1D1A}
     .hero-actions{display:flex;gap:10px}
     .play-btn{flex:1 1 auto;height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
     .ep{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}
@@ -1221,7 +1222,8 @@
       <img class="teacher" src="images/teacher.webp" alt="Angel holding up the Homeroom locker" width="140" height="174">
       <small>Season 1 · <span id="clCount">9</span> lessons</small>
       <h2>Feelings 101</h2>
-      <p>The emotional skills nobody taught us in school. One idea at a time.</p>
+      <p>The emotional skills nobody taught us in school. One idea at a time. No pop quizzes.</p>
+      <p class="from-angel">Hi, I'm Angel, your homeroom teacher. Come as you are. All are welcome.</p>
     </div>
     <div class="hero-actions">
       <button type="button" class="play-btn" id="clContinue"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span id="clContinueLabel">Start Lesson 1</span></button>
@@ -3497,7 +3499,7 @@
     const r=node('div',{class:'stress-res'}),lv=stressNow.level,btns=node('div',{class:'row-btns'});
     if(lv==='ready'){
       r.append(node('p',{class:'lead'},'You\'re coping well. This is a good time to grow your strengths.'));
-      r.append(node('p',{},'Practice a skill while it\'s easy, notice what\'s working, or check on someone else.'));
+      r.append(node('p',{},'Practice a skill while things feel steady, notice what\'s working, or check on someone else.'));
       btns.append(stressBtn('🟢 My green zone plan',()=>openZone('green'),'btn primary'),stressBtn('🌿 My feel-good week',()=>openFeel()),stressBtn('🧰 Practice a skill',()=>openSkills()));
       r.append(btns);
     }else if(lv==='reacting'){
@@ -4167,7 +4169,7 @@
   document.querySelectorAll('[data-feel]').forEach(b=>b.addEventListener('click',()=>{
     const log=readJSON(RECESS_KEY,[]);log.push({at:new Date().toISOString(),feel:b.dataset.feel});writeJSON(RECESS_KEY,log.slice(-200));
     if(b.dataset.feel==='harder')notify('Thanks for checking in. If things feel heavy, your safety plan and Need help are one tap away.');
-    else notify(b.dataset.feel==='lighter'?'Nice. Movement helped today.':'Thanks for checking in. Showing up still counts.');
+    else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
   // practice player
   let pCur=null,pKey='',pIdx=0,pFocus=null;
@@ -4186,7 +4188,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     $('#plStep').textContent='Step '+(pIdx+1)+' of '+n;$('#plLeft').textContent='About '+pCur.min+' min';
     $('#plBack').disabled=pIdx===0;$('#plNext').textContent=pIdx===n-1?'Done':'Next';
   }
-  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Small practices add up.');if(pCur.corner==='recess')setRoom('recess');}}
+  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Gold star, no homework.');if(pCur.corner==='recess')setRoom('recess');}}
   $('#plNext').addEventListener('click',stepNext);
   $('#plSkip').addEventListener('click',stepNext);
   $('#plBack').addEventListener('click',()=>{if(pIdx>0){pIdx--;renderPractice();}});
