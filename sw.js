@@ -2,7 +2,7 @@
 // Bump VERSION whenever you upload a new index.html so phones pick up the update.
 // This app shares a web address with My Pocket Safety Plan, so it only ever
 // clears its own caches (names starting with "homeroom-").
-const VERSION = 'homeroom-v14';
+const VERSION = 'homeroom-v15';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './images/tea.webp', './images/teacher.webp', './images/meditate.webp', './images/garden.webp', './images/make.webp', './images/recess.webp'];
 
 self.addEventListener('install', e => {
