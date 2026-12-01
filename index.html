@@ -874,6 +874,7 @@
     .class-hero small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.78;position:relative}
     .class-hero h2{position:relative;margin:4px 0 2px;font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:#1F1D1A}
     .class-hero p{position:relative;margin:0;font-size:.95rem;line-height:1.4}
+    .class-hero p.from-angel{margin-top:8px;font-size:.88rem;font-weight:600;color:#1F1D1A}
     .hero-actions{display:flex;gap:10px}
     .play-btn{flex:1 1 auto;height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
     .ep{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}
@@ -941,6 +942,17 @@
     .note-paper{position:relative;background:#FFF8E1;color:#1F1D1A;border-radius:6px;padding:20px 22px 34px;transform:rotate(-1.2deg);box-shadow:0 10px 28px rgba(0,0,0,.28);background-image:repeating-linear-gradient(180deg,transparent 0 31px,#EADCB4 31px 32px);background-position:0 12px}
     .note-paper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#E9A3A3}
     .note-paper p{margin:0 0 0 22px;font-size:1.3rem;line-height:32px;font-weight:600;color:#1F1D1A!important;min-height:96px}
+    .announce .an-setup{font-size:1.15rem;font-weight:600;line-height:1.35;margin:6px 0 0}
+    .announce .an-punch{font-size:1.05rem;line-height:1.35;margin:6px 0 0;color:var(--muted)}
+    .announce .an-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .joke-punch{margin-top:6px!important;font-weight:500!important;min-height:0!important}
+    #jokeSetup{min-height:64px!important}
+    .joke-add{margin-top:14px}.joke-add summary{cursor:pointer;font-weight:600;color:var(--accent)}
+    .joke-add label{display:block;margin-top:10px}.joke-add input{width:100%}
+    .joke-err{color:var(--rt);font-size:.9rem;margin:6px 0 0}
+    #anTell[hidden],#jokeTell[hidden],#anPunch[hidden],#jokePunch[hidden],#jokeErr[hidden]{display:none!important}
+    .my-joke{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-top:.5px solid var(--line)}
+    .my-joke small{display:block;color:var(--muted)}
     .note-sign{position:absolute;right:20px;bottom:10px;font-size:.95rem;font-style:italic;color:#6B6458}
     .note-heavy{margin:16px 0 0;font-size:.9rem;color:var(--muted2,var(--muted))!important;line-height:1.5}
     .linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
@@ -1191,6 +1203,13 @@
       <p class="note">Your answer opens the next step in your safety plan.</p>
     </div>
 
+    <div class="card announce" aria-labelledby="anTitle">
+      <p class="kicker" id="anTitle">Morning announcements</p>
+      <p class="an-setup" id="anSetup"></p>
+      <p class="an-punch" id="anPunch" hidden></p>
+      <div class="an-actions"><button type="button" class="btn primary" id="anTell">Tell me</button><button type="button" class="btn" id="anJar">Joke jar</button></div>
+    </div>
+
     <button type="button" class="recess-card c-recess" data-go="recess">
       <span class="hill" aria-hidden="true"></span>
       <span class="txt"><small id="hrRecessMeta">Recess</small><b id="hrRecessTitle">Walk and notice five things</b><span class="sub">Step out, then come back and check in</span></span>
@@ -1221,7 +1240,8 @@
       <img class="teacher" src="images/teacher.webp" alt="Angel holding up the Homeroom locker" width="140" height="174">
       <small>Season 1 · <span id="clCount">9</span> lessons</small>
       <h2>Feelings 101</h2>
-      <p>The emotional skills nobody taught us in school. One idea at a time.</p>
+      <p>The emotional skills nobody taught us in school. One idea at a time. No pop quizzes.</p>
+      <p class="from-angel">Hi, I'm Angel, your homeroom teacher. Come as you are. All are welcome.</p>
     </div>
     <div class="hero-actions">
       <button type="button" class="play-btn" id="clContinue"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span id="clContinueLabel">Start Lesson 1</span></button>
@@ -1369,6 +1389,24 @@
     <p class="snd-status" id="sndStatus" aria-live="polite"></p>
     <p class="snd-note">On iPhone, turn the ring/silent switch off to hear sound.</p>
     <div class="dialog-actions" style="margin-top:14px"><button type="button" class="btn" id="sndClose">Close</button><span></span><button type="button" class="btn primary" id="sndPlay">Play</button></div>
+  </form>
+</dialog>
+
+<dialog id="jokeDialog" aria-labelledby="jokeHead">
+  <form method="dialog" id="jokeForm">
+    <h2 id="jokeHead" style="margin:0 0 14px">Joke jar</h2>
+    <div class="note-paper"><p id="jokeSetup"></p><p id="jokePunch" class="joke-punch" hidden aria-live="polite"></p><span class="note-sign" id="jokeBy">From the jar</span></div>
+    <div class="dialog-actions" style="margin-top:16px;flex-wrap:wrap;gap:8px"><button type="button" class="btn" id="jokeKeep" aria-pressed="false">☆ Keep it</button><span></span><button type="button" class="btn primary" id="jokeTell">Tell me</button><button type="button" class="btn" id="jokeAnother">Another joke</button></div>
+    <details class="joke-add" id="jokeAddBox">
+      <summary>Add your own joke</summary>
+      <label><span class="field-label">The setup</span><input type="text" id="jokeNewSetup" maxlength="140" placeholder="Why did the notebook feel lucky?"></label>
+      <label><span class="field-label">The punch line</span><input type="text" id="jokeNewPunch" maxlength="140" placeholder="It had a lot of good lines."></label>
+      <p class="joke-err" id="jokeErr" hidden>Add both a setup and a punch line.</p>
+      <div class="row-btns"><button type="button" class="btn" id="jokeAdd">Add to my jar</button></div>
+      <p class="fine">Your jokes stay on this device, like everything else in Homeroom.</p>
+      <div id="myJokes"></div>
+    </details>
+    <div class="dialog-actions" style="margin-top:12px"><span></span><button type="button" class="btn primary" id="jokeDone">Done</button></div>
   </form>
 </dialog>
 
@@ -3497,7 +3535,7 @@
     const r=node('div',{class:'stress-res'}),lv=stressNow.level,btns=node('div',{class:'row-btns'});
     if(lv==='ready'){
       r.append(node('p',{class:'lead'},'You\'re coping well. This is a good time to grow your strengths.'));
-      r.append(node('p',{},'Practice a skill while it\'s easy, notice what\'s working, or check on someone else.'));
+      r.append(node('p',{},'Practice a skill while things feel steady, notice what\'s working, or check on someone else.'));
       btns.append(stressBtn('🟢 My green zone plan',()=>openZone('green'),'btn primary'),stressBtn('🌿 My feel-good week',()=>openFeel()),stressBtn('🧰 Practice a skill',()=>openSkills()));
       r.append(btns);
     }else if(lv==='reacting'){
@@ -3773,7 +3811,7 @@
   const CORNERS={
     meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
-    soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
+    soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','jokes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
     make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloringapp','coloring','build','doodle','yourproject','busyhands','sortreset']},
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
@@ -3870,6 +3908,7 @@
       'Notice that it grows slowly, without rushing.',
       'Take one slow breath. You can grow slowly too.']},
     notes:{title:'Notes from Angel',sub:'Kind words when you need them',corner:'soft',min:1},
+    jokes:{title:'Joke jar',sub:'Dad jokes, plus your own',corner:'soft',min:1},
     slip:{title:'Permission slip',sub:'Excuse yourself from something today',corner:'soft',min:2},
     findsoft:{title:'Find something soft',sub:'A blanket, a plush, a hoodie',corner:'soft',min:2,steps:[
       'Find something soft nearby: a blanket, a plush, a hoodie, a pillow.',
@@ -4101,6 +4140,7 @@
     m.onclick=()=>runAction(k);
   }
   function renderHomeroom(){
+    renderAnnouncements();
     const h=new Date().getHours(),name=((plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
     $('#hrGreet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(name?', '+name:'');
     const rk=todayRecess();$('#hrRecessTitle').textContent=PRACTICES[rk].title;$('#hrRecessMeta').textContent='Recess · '+PRACTICES[rk].min+' min';
@@ -4167,7 +4207,7 @@
   document.querySelectorAll('[data-feel]').forEach(b=>b.addEventListener('click',()=>{
     const log=readJSON(RECESS_KEY,[]);log.push({at:new Date().toISOString(),feel:b.dataset.feel});writeJSON(RECESS_KEY,log.slice(-200));
     if(b.dataset.feel==='harder')notify('Thanks for checking in. If things feel heavy, your safety plan and Need help are one tap away.');
-    else notify(b.dataset.feel==='lighter'?'Nice. Movement helped today.':'Thanks for checking in. Showing up still counts.');
+    else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
   // practice player
   let pCur=null,pKey='',pIdx=0,pFocus=null;
@@ -4186,13 +4226,63 @@ $('#plText').textContent=pCur.steps[pIdx];
     $('#plStep').textContent='Step '+(pIdx+1)+' of '+n;$('#plLeft').textContent='About '+pCur.min+' min';
     $('#plBack').disabled=pIdx===0;$('#plNext').textContent=pIdx===n-1?'Done':'Next';
   }
-  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Small practices add up.');if(pCur.corner==='recess')setRoom('recess');}}
+  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Gold star, no homework.');if(pCur.corner==='recess')setRoom('recess');}}
   $('#plNext').addEventListener('click',stepNext);
   $('#plSkip').addEventListener('click',stepNext);
   $('#plBack').addEventListener('click',()=>{if(pIdx>0){pIdx--;renderPractice();}});
   $('#plClose').addEventListener('click',closePractice);
   $('#plHelp').addEventListener('click',()=>{closePractice();openHelp();});
   $('#player').addEventListener('keydown',e=>{if(e.key==='Escape')closePractice();});
+  // Joke jar and morning announcements
+  const JOKES=[["Why did the student eat their homework?", "The teacher said it was a piece of cake."], ["Why did the scarecrow win an award?", "It was outstanding in its field."], ["How do you organize a space party?", "You planet."], ["What do you call a sleeping bull?", "A bulldozer."], ["Why was the math book sad?", "It had too many problems."], ["What did one pencil say to the other?", "You're looking sharp today."], ["Why did the music teacher need a ladder?", "To reach the high notes."], ["What do you call a fake noodle?", "An impasta."], ["Why don't eggs tell jokes?", "They'd crack each other up."], ["What did the plant say after a long week?", "I'm rooting for myself."], ["Why did the cookie go to the nurse's office?", "It was feeling crummy."], ["Why did the bicycle fall over?", "It was two tired."], ["What kind of tree fits in your hand?", "A palm tree."], ["How does a penguin build its house?", "Igloos it together."], ["Why did the teddy bear skip dessert?", "It was already stuffed."], ["What do you call a dinosaur with a big vocabulary?", "A thesaurus."], ["Why are elevator jokes so good?", "They work on so many levels."], ["What did the ocean say to the beach?", "Nothing. It just waved."], ["Why can't you trust stairs?", "They're always up to something."], ["What do you call cheese that isn't yours?", "Nacho cheese."], ["Why did the gardener plant a light bulb?", "To grow a power plant."], ["Why does the crayon get invited to every party?", "It always adds color."], ["What's a cat's favorite color?", "Purr-ple."], ["How do trees get online?", "They log in."], ["Why was the broom late for homeroom?", "It over-swept."], ["What do you call a fish wearing a bow tie?", "Sofishticated."], ["What do you call a group of musical whales?", "An orca-stra."], ["What do you call a bear in the rain?", "A drizzly bear."], ["Why didn't the sun go to college?", "It already had a million degrees."], ["What do you call a pile of kittens?", "A meowntain."]];
+  const MYJOKE_KEY='homeroom-myjokes';
+  const myJokes=()=>readJSON(MYJOKE_KEY,[]).filter(j=>Array.isArray(j)&&j.length>=2);
+  const allJokes=()=>JOKES.map(j=>({s:j[0],p:j[1],mine:false})).concat(myJokes().map(j=>({s:j[0],p:j[1],mine:true})));
+  let jokeCur=null;
+  function jokeText(j){return j.s+' '+j.p;}
+  function showJoke(){
+    const all=allJokes();let j;
+    do{j=all[Math.floor(Math.random()*all.length)];}while(all.length>1&&jokeCur&&j.s===jokeCur.s);
+    jokeCur=j;$('#jokeSetup').textContent=j.s;$('#jokePunch').textContent=j.p;$('#jokePunch').hidden=true;
+    $('#jokeTell').hidden=false;$('#jokeBy').textContent=j.mine?'From your jar':'From the jar';
+    const isKept=kept().some(k=>k.type==='joke'&&k.text===jokeText(j));
+    $('#jokeKeep').textContent=isKept?'★ Kept':'☆ Keep it';$('#jokeKeep').setAttribute('aria-pressed',String(isKept));
+  }
+  function renderMyJokes(){
+    const box=$('#myJokes');box.replaceChildren();const mj=myJokes();
+    if(!mj.length)return;
+    box.append(node('p',{class:'group-label',style:'margin:12px 0 0'},'My jokes'));
+    mj.forEach((j,i)=>{const r=node('div',{class:'my-joke'}),t=node('div');t.append(document.createTextNode(j[0]),node('small',{},j[1]));
+      const rm=node('button',{type:'button',class:'btn link','aria-label':'Remove this joke'},'Remove');
+      rm.addEventListener('click',()=>{const a=myJokes();a.splice(i,1);writeJSON(MYJOKE_KEY,a);renderMyJokes();});
+      r.append(t,rm);box.append(r);});
+  }
+  function openJokes(){showJoke();renderMyJokes();$('#jokeErr').hidden=true;openDlg($('#jokeDialog'));}
+  $('#jokeTell').addEventListener('click',()=>{$('#jokePunch').hidden=false;$('#jokeTell').hidden=true;});
+  $('#jokeAnother').addEventListener('click',showJoke);
+  $('#jokeDone').addEventListener('click',()=>$('#jokeDialog').close());
+  $('#jokeKeep').addEventListener('click',()=>{
+    if(!jokeCur)return;const t=jokeText(jokeCur);let k=kept();const has=k.some(x=>x.type==='joke'&&x.text===t);
+    k=has?k.filter(x=>!(x.type==='joke'&&x.text===t)):k.concat({type:'joke',text:t,at:new Date().toISOString()});
+    writeJSON(KEPT_KEY,k);$('#jokeKeep').textContent=has?'☆ Keep it':'★ Kept';$('#jokeKeep').setAttribute('aria-pressed',String(!has));
+    if(!has)notify('Kept in your locker.');
+  });
+  ['#jokeNewSetup','#jokeNewPunch'].forEach(id=>$(id).addEventListener('input',()=>{$('#jokeErr').hidden=true;}));
+  ['#jokeNewSetup','#jokeNewPunch'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#jokeAdd').click();}}));
+  $('#jokeAdd').addEventListener('click',()=>{
+    const su=$('#jokeNewSetup').value.trim(),pu=$('#jokeNewPunch').value.trim();
+    if(!su||!pu){$('#jokeErr').hidden=false;(su?$('#jokeNewPunch'):$('#jokeNewSetup')).focus();return;}
+    const a=myJokes();a.push([su.slice(0,140),pu.slice(0,140)]);writeJSON(MYJOKE_KEY,a.slice(-200));
+    $('#jokeNewSetup').value='';$('#jokeNewPunch').value='';renderMyJokes();notify('Added to your joke jar.');
+  });
+  function renderAnnouncements(){
+    const h=new Date().getHours();
+    $('#anTitle').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+' announcements';
+    const j=JOKES[dayIndex(JOKES.length)];
+    $('#anSetup').textContent=j[0];$('#anPunch').textContent=j[1];$('#anPunch').hidden=true;$('#anTell').hidden=false;
+  }
+  $('#anTell').addEventListener('click',()=>{$('#anPunch').hidden=false;$('#anTell').hidden=true;});
+  $('#anJar').addEventListener('click',openJokes);
   // Notes from Angel
   let noteIdx=-1,noteTimes=[];
   const kept=()=>readJSON(KEPT_KEY,[]);
@@ -4234,7 +4324,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     const k=kept(),wrap=$('#keptWrap'),list=$('#keptList');list.replaceChildren();wrap.hidden=!k.length;
     [...k].reverse().forEach(item=>{
       const row=node('div',{class:'kept'}),t=node('div',{class:'t'});
-      t.append(document.createTextNode(item.text),node('small',{},item.type==='slip'?'Permission slip':'Note from Angel'));
+      t.append(document.createTextNode(item.text),node('small',{},item.type==='slip'?'Permission slip':item.type==='joke'?'Joke':'Note from Angel'));
       const rm=node('button',{type:'button','aria-label':'Remove from locker'},'Remove');
       rm.addEventListener('click',()=>{writeJSON(KEPT_KEY,kept().filter(x=>!(x.at===item.at&&x.text===item.text)));renderKept();});
       row.append(t,rm);list.append(row);
@@ -4312,6 +4402,7 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'sound':return openSound('bath');
       case 'naturesounds':return openSound('nature');
       case 'notes':return openNotes();
+      case 'jokes':return openJokes();
       case 'slip':return openSlip();
       case 'breathe':return openBreathe();
       case 'recess':return setRoom('recess');
