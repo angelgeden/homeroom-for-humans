@@ -2897,9 +2897,28 @@
     OTHER:{name:'Somewhere else',emergency:'112',lines:[]}
   };
   const FIND_HELPLINE='https://findahelpline.com';
+  // Best guess at where someone is, from the device alone: no permission, no network.
+  // The time zone says where the phone is; the language region is the fallback.
+  const TZ_CA=/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Swift_Current|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Creston|Fort_Nelson|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Atikokan|Thunder_Bay|Nipigon|Rainy_River|Blanc-Sablon|Pangnirtung)$/;
+  const TZ_US=/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Boise|Detroit|Menominee|Indianapolis|Fort_Wayne|Knox_IN|Louisville|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+|Puerto_Rico)|Pacific\/Honolulu|US\/.+)$/;
+  function countryFromTimeZone(){
+    let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return '';}
+    if(!tz||tz==='UTC'||tz==='Etc/UTC'||/^Etc\//.test(tz))return '';
+    if(TZ_US.test(tz))return 'US';
+    if(TZ_CA.test(tz))return 'CA';
+    if(/^Europe\/(London|Belfast)$/.test(tz))return 'GB';
+    if(tz==='Europe/Dublin')return 'IE';
+    if(/^Australia\//.test(tz))return 'AU';
+    if(/^Pacific\/(Auckland|Chatham)$/.test(tz)||tz==='NZ')return 'NZ';
+    return 'OTHER';
+  }
   function guessCountry(){
-    try{const r=(new Intl.Locale(navigator.language||'en-US').maximize().region||'').toUpperCase();if(COUNTRIES[r])return r;if(r==='UK')return 'GB';}catch(e){}
-    return 'US';
+    let r='';
+    try{r=(new Intl.Locale(navigator.language||'en-US').maximize().region||'').toUpperCase();if(r==='UK')r='GB';}catch(e){}
+    const t=countryFromTimeZone();
+    if(t&&t!=='OTHER')return t;
+    if(t==='OTHER')return 'OTHER';
+    return COUNTRIES[r]?r:'US';
   }
   const crisisDefaults=code=>{const c=COUNTRIES[code]||COUNTRIES.OTHER;return {country:code,emergency:c.emergency,chat:c.chat||'',lines:c.lines.map(l=>({...l}))};};
   const crisis=()=>plan.crisis&&plan.crisis.country?plan.crisis:crisisDefaults(guessCountry());
