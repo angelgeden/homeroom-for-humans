@@ -831,7 +831,8 @@
     .tile .art{padding:10px 8px 0;box-sizing:border-box}
     .tile .art img,.corner-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;margin:0}
     .corner-art{aspect-ratio:5/4;height:auto!important;max-height:300px;padding:12px 12px 0;box-sizing:border-box}
-    .tile .art{width:176px;height:auto;aspect-ratio:5/4}
+    .tile{width:min(300px,78vw)}
+    .tile .art{width:100%;height:170px;aspect-ratio:auto;border-radius:16px}
     .tile b,.ctile b{display:block;font-size:.95rem;font-weight:600;margin-top:7px}
     .tile small,.ctile small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.82rem;line-height:1.3;min-height:2.6em;color:var(--muted)}
     .tile b,.ctile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -849,7 +850,8 @@
     .recess-card .txt span.sub{display:block;font-size:.88rem;color:#FFFFFF;opacity:.9;margin-top:3px}
     .recess-card .pose{position:relative;flex:0 0 auto;width:68px;height:auto;align-self:flex-end;margin:0 4px -18px 0}
     .recess-card .pose{transform:scaleX(-1)}
-    .recess-card::after{content:"";position:absolute;right:66px;top:14px;width:26px;height:26px;border-radius:50%;background:#F2B33D}
+    .recess-card{overflow:visible;clip-path:inset(-200px 0 0 0 round 18px);margin-top:34px;padding-right:118px}
+    .recess-card .pose{position:absolute;right:26px;bottom:0;width:84px;margin:0}
     .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     @media(min-width:700px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
