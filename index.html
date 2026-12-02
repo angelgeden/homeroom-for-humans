@@ -857,6 +857,8 @@
     .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
     .ctile .corner-art{width:100%}
     .group{background:var(--surface);border-radius:14px;overflow:hidden}
+    .cd-label{margin:22px 4px 6px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.cd-sections>.cd-label:first-child{margin-top:0}
+    .cd-note{margin:0 4px 10px;font-size:.86rem;line-height:1.45;color:var(--muted)}
     .group-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px 16px}
     .row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 16px;min-height:54px;cursor:pointer}
     .row+.row{border-top:.5px solid var(--line)}
@@ -3843,7 +3845,12 @@
   };
   const CORNER_ICON={make:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="34" width="10" height="32" rx="2"/><path d="M20 34 L25 21 L30 34"/><path d="M20 42 H30 M20 58 H30"/><rect x="35" y="28" width="10" height="38" rx="2"/><path d="M35 28 L40 15 L45 28"/><path d="M35 36 H45 M35 58 H45"/><rect x="50" y="36" width="10" height="30" rx="2"/><path d="M50 36 L55 23 L60 36"/><path d="M50 44 H60 M50 58 H60"/></svg>',meditation:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 Q29 44 40 24 Q51 44 40 60 Z"/><path d="M40 60 Q22 56 17 38 Q34 40 40 60"/><path d="M40 60 Q58 56 63 38 Q46 40 40 60"/><path d="M20 64 Q40 70 60 64"/></svg>',soft:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="30" width="48" height="12" rx="6"/><rect x="14" y="44" width="52" height="12" rx="6"/><rect x="12" y="58" width="56" height="10" rx="5"/><path d="M40 26 C34 20 30 14 36 12 C38 11 40 13 40 15 C40 13 42 11 44 12 C50 14 46 20 40 26 Z"/></svg>',garden:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 H56 L51 68 H29 Z"/><path d="M40 50 V30"/><path d="M40 38 Q28 36 26 24 Q38 26 40 38"/><path d="M40 33 Q52 31 54 21 Q42 21 40 33"/></svg>'};
   const CORNERS={
-    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
+    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',groups:[
+      {title:'Settle',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
+      {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
+      {title:'Wake up: hand shapes',note:'Mudras are hand shapes you hold while you breathe. Sit for these.',list:['ly_brahma','ly_calm','ly_upright','ly_ganesha','ly_hasta','ly_kali']},
+      {title:'Wake-up flow',note:'Do one, or go top to bottom. Adapted from LifeForce Yoga\'s Yoga for Your Mood card deck.',list:['ly_center','ly_warm','ly_star','ly_goddess','ly_warrior','ly_bridge','ly_rock','ly_baby','restpose','ly_return']}
+    ]},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
     soft:{name:'Soft corner',color:'#D9628E',deep:'#5E2238',img:'tea',alt:'Angel sitting on a cushion with a warm drink',list:['notes','jokes','findsoft','burrito','warmdrink','senses','kind','slip','comfort']},
     make:{name:'Make corner',color:'#B27A0E',deep:'#4A3306',img:'make',alt:'Angel weaving on a small loom, with beads and thread nearby',list:['coloringapp','coloring','build','doodle','yourproject','busyhands','sortreset']},
@@ -3892,6 +3899,162 @@
       'Ask: where do I feel it in my body?',
       'Say it to yourself kindly: "I\'m noticing I feel ___." Naming a feeling can make it a little easier to hold.',
       'If you want, log it in My Locker so you can see your patterns later.']},
+    ly_stair1:{title:'Stair-step breath',sub:'Viloma · ride up, step down',corner:'meditation',min:2,steps:[
+      'Sit or lie down. This one is for heavy, low-energy moments.',
+      'Breathe in slowly through your nose. Picture a glass elevator carrying you up to a mountaintop.',
+      'At the top, picture something beautiful. No picture? Quietly say a word like "peace" or "love."',
+      'Breathe out through your nose in small sips, little steps down the mountain, until you\'re empty. Your belly pulls in a little with each step.',
+      'Do that two more times, three rounds in all.',
+      'Notice your face, hands and fingertips. Has your energy shifted? If not, try Stair-step breath II next.']},
+    ly_stair2:{title:'Stair-step breath II',sub:'Analoma & viloma · steps up and down',corner:'meditation',min:3,steps:[
+      'Sit or lie down.',
+      'Breathe in through your nose in short sips, three to six of them, like climbing steps, until your lungs feel full.',
+      'At the top, picture something beautiful, or use a word like "peace."',
+      'Breathe out in small steps through your nose. Feel your belly draw in with each one.',
+      'Repeat for three rounds.',
+      'Notice your face, hands and fingertips. Then ground yourself: breathe in from your seat to the top of your head, thinking "I am." Breathe out back down, thinking "here."']},
+    ly_sun:{title:'Right-nostril sun breath',sub:'Surya bhedana · to brighten',corner:'meditation',min:3,steps:[
+      'Sit up tall. If you\'re already feeling wired or anxious, choose a calming practice instead.',
+      'Make the hand shape: on your right hand, fold your index and middle fingers into your palm. Your thumb, ring and little fingers stay out.',
+      'Close your left nostril with your ring and little fingers. Breathe in slowly through the right nostril for a count of four.',
+      'Close the right nostril with your thumb, open the left, and breathe out slowly for four.',
+      'That\'s one round. Open the right side again and repeat. Start with five rounds.',
+      'Right side stuffy? Press gently with your thumb just under your right cheekbone until air moves more easily.',
+      'Notice: do you feel a little brighter? You can do more rounds if you like.']},
+    ly_bellows:{title:'Bellows breath',sub:'Bhastrika · arms pump, breath follows',corner:'meditation',min:2,steps:[
+      'Go easy with this one. Skip it if you\'re pregnant, or have high blood pressure, a heart condition, seizures or a recent surgery. If you feel dizzy or panicky, stop and breathe normally.',
+      'Sit up. Make fists and bring them in front of your shoulders, elbows tucked in at your waist.',
+      'Breathe in through your nose as you shoot your arms up overhead and spread your fingers wide.',
+      'Breathe out through your nose as you pull your fists back down to your shoulders.',
+      'Keep a steady pace, about one breath a second. Do 5 to 25.',
+      'Rest your hands. Feel your face, then the tingle in each arm and palm.',
+      'Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_joy:{title:'Breath of joy',sub:'Three sips in, swing out with "lum"',corner:'meditation',min:2,steps:[
+      'Stand with your feet about hip-width apart, knees soft.',
+      'Sip in a third of a breath through your nose as you lift your arms forward to chest height.',
+      'Sip in another third as you open your arms out to the sides.',
+      'Sip in the last third as you lift your arms overhead.',
+      'Breathe out as you bend your knees, like sitting back into a chair, and swing your arms down and behind you. Let the sound "lum" (luhm) come out.',
+      'Repeat 3 to 10 times. If you get lightheaded, slow down or stop.',
+      'Stand still. Feel your face, arms and palms. Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_pull:{title:'Pulling energy',sub:'Reach up, pull down',corner:'meditation',min:2,steps:[
+      'Stand with your feet hip-width apart, knees soft.',
+      'Breathe in through your nose and reach your arms overhead, palms facing behind you.',
+      'Breathe out through your nose as you pull your hands down into fists in front of your chest.',
+      'Repeat 3 to 20 times.',
+      'Want a change? Reach forward instead of up, then pull back. Or take turns, one arm reaching while the other pulls.',
+      'Pause. Feel the tingle in your arms and palms. Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_power:{title:'Power breath',sub:'Twist and "ha"',corner:'meditation',min:2,steps:[
+      'Stand with your feet hip-width apart. Bring your hands to your shoulders, elbows out wide.',
+      'Twist left and breathe in halfway. Twist right and fill up the rest.',
+      'Twist left as you breathe out with a "ha," reaching your right arm across your body. Your left hand stays at your shoulder.',
+      'Twist right with another "ha," reaching your left arm across. Let your eyes follow the twist.',
+      'Repeat 3 to 8 times. After three, you can swap "ha" for "ram" (rahm), which you\'ll feel in your belly.',
+      'Be still. Feel your arms and palms. Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_buzz:{title:'Notice the buzz',sub:'After any wake-up practice',corner:'meditation',min:1,steps:[
+      'Use this after any wake-up practice.',
+      'Let your eyes go soft or close. Notice your face. Any warmth or glow? What about your lips?',
+      'Notice your palms, left and then right. Any tingling? Do your fingertips feel fizzy?',
+      'Notice whether your energy feels like it reaches a little past your skin.',
+      'Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_brahma:{title:'Energy mudra',sub:'Brahma · fists at your middle',corner:'meditation',min:2,steps:[
+      'Sit up tall.',
+      'Tuck each thumb into its palm and wrap your fingers around it.',
+      'Rest your fists together, knuckles touching, at the top of your belly just below your ribs.',
+      'Breathe through your nose. Your breath may get fuller on its own.',
+      'If you like, picture something that means strength to you and think, "Strength breathes through me now."',
+      'After 5 to 20 breaths, notice: are you sitting taller? Do you feel a bit stronger?']},
+    ly_calm:{title:'Calm strength',sub:'Reach out, draw in, "ma-ha-ra"',corner:'meditation',min:2,steps:[
+      'Sit comfortably. Choose an image of calm strength: a mountain, an old tree, a time you felt steady. Or choose a word like "courage."',
+      'Breathe in through your nose as you reach your arms forward in front of your belly. Pause and see your image or word.',
+      'Breathe out as you draw your hands back to your belly, chanting "ma-ha-ra."',
+      'Repeat 3 to 5 times.',
+      'Pause at the end. Your image or word is yours to keep and come back to any time.']},
+    ly_upright:{title:'Upright mudra',sub:'Shiva linga · balance and strength',corner:'meditation',min:2,steps:[
+      'Sit comfortably.',
+      'Cup your left hand like a bowl in front of your belly.',
+      'Make a fist with your right hand, thumb pointing up, and rest it in the bowl.',
+      'Take 5 to 20 breaths through your nose, breathing strength into your middle.',
+      'If you like, picture something strong and think, "Strength breathes through me now."']},
+    ly_ganesha:{title:'Mudra for self-confidence',sub:'Ganesha · a gentle pull at your heart',corner:'meditation',min:2,steps:[
+      'Sit tall. Hold your left hand in front of your chest, palm facing out, elbow out to the side.',
+      'Hook your right fingers into your left fingers so your hands lock together.',
+      'Pull gently outward without letting go. Keep the pull steady.',
+      'Take 5 to 20 breaths through your nose, breathing courage into your chest.',
+      'If you like, picture courage and think, "Confidence breathes through me now."']},
+    ly_hasta:{title:'Grounding mudra',sub:'Hasta · little fingers linked',corner:'meditation',min:2,steps:[
+      'Sit comfortably with your hands low in your lap.',
+      'Hook your little fingers together and pull gently without letting go.',
+      'Take 5 to 20 breaths through your nose. Picture something that feels steady to you.',
+      'If you like, say "I am here," or hum a low "lam" (lahm), letting the "l" stretch out.']},
+    ly_kali:{title:'Goddess mudra',sub:'Kali · break through stuck thoughts',corner:'meditation',min:2,steps:[
+      'Sit tall. Lace your fingers together and point your index fingers straight up.',
+      'Hold your hands at your heart and take 5 to 20 breaths.',
+      'If you like, think, "Fearlessness breathes through me now."',
+      'Another way: hold the hand shape in front of your forehead and picture light there as you breathe through your nose.']},
+    ly_center:{title:'Power centering',sub:'Start here: set an intention',corner:'meditation',min:5,steps:[
+      'Stand with your feet parallel and planted.',
+      'Warm up with Pulling energy, then Notice the buzz. Both are in this corner.',
+      'Let your breath come however it comes. Let it carry you underneath the story and the mood, back to who you are.',
+      'Let an intention come up. What would make this time you\'ve given yourself feel worth it? If nothing comes, that\'s okay. Leave the door open.',
+      'If it feels right, hum a long "om."']},
+    ly_warm:{title:'Warm-up: cat-cow and side stretch',sub:'Wake up your spine',corner:'meditation',min:4,steps:[
+      'Come onto your hands and knees.',
+      'Breathe in through your nose. Tip your tailbone up, lift your chest and slide your shoulders away from your ears (cow).',
+      'Breathe out and round your back up like a startled cat. Do 5 to 10 rounds.',
+      'Now stand, or sit on the floor or a chair. Reach your arms up and lace your fingers, index fingers pointing up. Or keep your right hand at your waist.',
+      'Breathe in and lean to the right, left arm arcing overhead. Take three breaths and feel your whole left side open.',
+      'Breathe in to come back to center, then do the other side.',
+      'Follow with Power breath, then Notice the buzz.']},
+    ly_star:{title:'Five-pointed star',sub:'Stand big',corner:'meditation',min:1,steps:[
+      'Step your feet wider than your hips, toes turned out a little.',
+      'Let your shoulders drop back and down, and stretch your arms out to the sides.',
+      'Take four slow breaths through your nose, or gently pause your breath for a count of four.',
+      'If you like, picture something strong, or think the word "strong."']},
+    ly_goddess:{title:'Victory goddess',sub:'Drop down with a "ha"',corner:'meditation',min:2,steps:[
+      'Start in Five-pointed star.',
+      'Breathe out through your mouth with a "ha" as you bend your knees over your ankles and bend your elbows up, hands high, like a cactus.',
+      'Breathe in and rise back up to the star.',
+      'Repeat 5 to 10 times. Keep your own image of strength in mind.',
+      'Stand still. Feel the power in your arms and legs, and let your image of strength fill your body.',
+      'Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_warrior:{title:'Warrior II',sub:'Virabhadrasana II · steady and strong',corner:'meditation',min:2,steps:[
+      'From standing, step your feet about a leg\'s length apart.',
+      'Turn your right foot out and bend your right knee. Angle your left foot in a little. Looking down, you should see your right big toe just inside the knee.',
+      'Press down through your feet. A long "lam" (lahm) can help you feel rooted.',
+      'When you feel steady, lift your arms out to the sides at shoulder height, palms down. Look past your right fingertips.',
+      'For extra power, repeat "ram" (rahm) and feel it pulse in your belly. Hold for 10 to 30 seconds.',
+      'Switch sides.',
+      'Stand and feel your arms and legs. Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
+    ly_bridge:{title:'Dynamic bridge',sub:'Setu bandhasana · lift and lower',corner:'meditation',min:3,steps:[
+      'Lie on your back with your knees bent, feet flat and hip-width apart, close to your seat.',
+      'Breathe in and sweep your arms overhead to the floor behind you.',
+      'Breathe out, saying "ram" (rahm) a few times, as you bring your arms down by your sides and lift your hips.',
+      'Lower your hips and sweep your arms overhead again.',
+      'Repeat 5 to 10 times. On the last one, use one long "ram." Then lower down and straighten your legs.',
+      'Pause. Notice your thighs, your shoulders, your feet and your middle. This energy was already yours. You just cleared the way to it.']},
+    ly_rock:{title:'Rock and roll',sub:'Roll on your back with "vam" and "ham"',corner:'meditation',min:2,steps:[
+      'Do this on a soft surface. Skip it if your neck or back is hurting.',
+      'Lie on your back. Hug your knees to your chest, wrap your arms around your shins and tuck your chin.',
+      'Roll forward with the sound "vam" (vahm). Roll back with the sound "ham" (hahm).',
+      'Repeat 5 to 10 times.',
+      'Let go and feel the whole back of your body resting on the floor.',
+      'Breathe in from your feet to the top of your head, thinking "I am." Breathe out into your whole back, thinking "here."']},
+    ly_baby:{title:'Happy baby',sub:'Ananda balasana · playful and grounding',corner:'meditation',min:2,steps:[
+      'Lie on your back and bring your knees to your chest.',
+      'Let your knees open wide toward your armpits. Hold the outsides of your feet, or your calves if that\'s easier.',
+      'If you like, repeat "lam" (lahm), leaning into the "l."',
+      'Stay for 10 to 30 seconds. Rocking side to side is allowed.',
+      'To finish, let go, slide your hands under your seat with palms down, and slowly lower your legs to the floor with one long "lam." Bent knees are fine.',
+      'Notice how far your energy seems to reach past your body.']},
+    ly_return:{title:'Returning to center',sub:'Come back gently',corner:'meditation',min:3,steps:[
+      'Still lying down, let your breath get a little deeper through your nose.',
+      'Breathe your intention, maybe the one from Power centering, into your heart. Let your chest widen with it for a few breaths.',
+      'Breathe it in from your feet to the top of your head. Breathe it out back down to your feet.',
+      'Start to stretch. Reach your arms overhead and notice your strength. Then hug your knees in and rock side to side to rub your lower back.',
+      'Roll onto one side.',
+      'Before you get up, say something kind to yourself, the way you\'d talk to a small child or a pet you love.',
+      'Sit up slowly and notice the energy you woke up.']},
     grounding:{title:'5-4-3-2-1 grounding',sub:'Use your senses',corner:'garden',min:3,steps:[
       'Look around. Name 5 things you can see.',
       'Name 4 things you can feel: your feet, your clothes, the chair, the air.',
@@ -4224,10 +4387,19 @@
   function showCorner(k){
     const C=CORNERS[k];$('#cornerDetail').hidden=false;$('#cdTitle').textContent=C.name;
     const g=$('#cdList');g.replaceChildren();
-    C.list.forEach(pk=>{const P=PRACTICES[pk],b=node('button',{type:'button',class:'row'});
-      const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=C.color;if(CORNER_ICON[k])ico.innerHTML=CORNER_ICON[k];
-      const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.sub+' · '+P.min+' min'));
-      b.append(ico,t,node('span',{class:'chev','aria-hidden':'true'},'›'));b.addEventListener('click',()=>runAction(pk));g.append(b);});
+    const sections=C.groups||[{list:C.list}];g.className=C.groups?'cd-sections':'group';
+    sections.forEach(sec=>{
+      let box=g;
+      if(C.groups){
+        g.append(node('h3',{class:'cd-label'},sec.title));
+        if(sec.note)g.append(node('p',{class:'cd-note'},sec.note));
+        box=node('div',{class:'group'});g.append(box);
+      }
+      sec.list.forEach(pk=>{const P=PRACTICES[pk],b=node('button',{type:'button',class:'row'});
+        const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=C.color;if(CORNER_ICON[k])ico.innerHTML=CORNER_ICON[k];
+        const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.sub+' · '+P.min+' min'));
+        b.append(ico,t,node('span',{class:'chev','aria-hidden':'true'},'›'));b.addEventListener('click',()=>runAction(pk));box.append(b);});
+    });
     setTimeout(()=>$('#cornerDetail').scrollIntoView({behavior:'smooth',block:'start'}),60);
   }
   function renderRecess(){
