@@ -866,11 +866,12 @@
     .row .t small{display:block;font-size:.82rem;color:var(--muted)}
     .row .chev{color:var(--dim);flex:0 0 auto}
     .row[hidden]{display:none}
-    .class-hero{background:#F2B33D;color:#1F1D1A;border-radius:20px;position:relative;overflow:hidden;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+    .class-hero{background:#F2B33D;color:#1F1D1A;border-radius:20px;position:relative;overflow:visible;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+    .class-hero .ring-clip{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
     .class-hero .ring{position:absolute;right:-60px;top:-40px;width:240px;height:240px;border-radius:50%;border:32px solid #1F1D1A;opacity:.1}
-    .class-hero .teacher{position:absolute;right:8px;bottom:0;width:140px;height:auto}
+    .class-hero .teacher{position:absolute;right:10px;bottom:0;width:132px;height:auto}
     .class-hero small,.class-hero h2,.class-hero>p{max-width:calc(100% - 135px)!important}
-    @media(min-width:560px){.class-hero{min-height:268px}.class-hero .teacher{width:190px;right:20px}.class-hero small,.class-hero h2,.class-hero>p{max-width:calc(100% - 230px)!important}}
+    @media(min-width:560px){.class-hero{min-height:190px;margin-top:48px}.class-hero .teacher{top:-48px;bottom:0;height:calc(100% + 48px);width:auto;right:56px}.class-hero small,.class-hero h2,.class-hero>p{max-width:calc(100% - 300px)!important}}
     .class-hero small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.78;position:relative}
     .class-hero h2{position:relative;margin:4px 0 2px;font-size:1.85rem;font-weight:800;letter-spacing:-.03em;color:#1F1D1A}
     .class-hero p{position:relative;margin:0;font-size:.95rem;line-height:1.4}
@@ -882,6 +883,8 @@
     .ep .thumb span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:800;color:#FFFFFF;opacity:.9}
     .ep .thumb.light span{color:#1F1D1A}
     .ep .thumb i{position:absolute;left:0;bottom:0;height:4px;background:#FFFFFF}
+    .ep .thumb svg.lk{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:50px;width:auto}
+    .lesson-card svg.lk{position:absolute;right:18px;top:16px;height:64px;width:auto}
     .ep .thumb.light i{background:#1F1D1A}
     .ep b{display:block;font-size:1rem;font-weight:600;line-height:1.25}
     .ep small{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
@@ -1237,7 +1240,7 @@
   <!-- ============ CLASS ============ -->
   <section class="room" id="room-class" aria-label="Class" hidden>
     <div class="class-hero">
-      <span class="ring" aria-hidden="true"></span>
+      <span class="ring-clip" aria-hidden="true"><span class="ring"></span></span>
       <img class="teacher" src="images/teacher.webp" alt="Angel holding up the Homeroom locker" width="140" height="174">
       <small>Season 1 · <span id="clCount">9</span> lessons</small>
       <h2>Feelings 101</h2>
@@ -4168,11 +4171,13 @@
     const start=nextLesson();
     for(let n=0;n<4;n++){const i=(start+n)%LESSONS.length;shelf.append(lessonCard(i));}
   }
+  function lockerSVG(L){const door=L.light?'#1F1D1A':'#FFFFFF',cut=L.c;
+    return '<svg class="lk" viewBox="18 5 28 54" aria-hidden="true" focusable="false"><rect x="20" y="7" width="24" height="50" rx="4" fill="'+door+'" opacity=".92"/><polygon points="24,21 26.5,17 39.5,17 37,21" fill="'+cut+'"/><polygon points="24,28 26.5,24 39.5,24 37,28" fill="'+cut+'"/><polygon points="24,35 26.5,31 39.5,31 37,35" fill="'+cut+'"/><rect x="36" y="41" width="3" height="9" rx="1.5" fill="'+cut+'"/></svg>';}
   function lessonCard(i){
     const L=LESSONS[i],b=node('button',{type:'button',class:'lesson-card'+(L.light?' light':'')});
     b.style.background=L.c;
     const tx=node('span',{class:'txt'});tx.append(node('small',{},'Lesson '+(i+1)+' · '+L.min+' min'),node('b',{},L.t));
-    b.append(node('span',{class:'ring','aria-hidden':'true'}),tx);
+    b.append(node('span',{class:'ring','aria-hidden':'true'}),tx);b.insertAdjacentHTML('beforeend',lockerSVG(L));
     b.addEventListener('click',()=>openLesson(i));return b;
   }
   function nextLesson(){for(let i=0;i<LESSONS.length;i++)if(!progress.seen[i])return i;return dayIndex(LESSONS.length);}
@@ -4185,7 +4190,7 @@
     LESSONS.forEach((L,i)=>{
       const b=node('button',{type:'button',class:'ep'});
       const th=node('span',{class:'thumb'+(L.light?' light':'')});th.style.background=L.c;
-      th.append(node('span',{},String(i+1)));
+      th.append(node('span',{},String(i+1)));th.insertAdjacentHTML('beforeend',lockerSVG(L));
       if(progress.seen[i]){const bar=node('i');bar.style.width='100%';th.append(bar);}
       const t=node('span');t.append(node('b',{},L.t),node('small',{},L.min+' min'+(progress.seen[i]?' · Done':'')));
       b.append(th,t);b.addEventListener('click',()=>openLesson(i));list.append(b);
