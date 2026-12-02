@@ -857,7 +857,8 @@
     .ctile{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
     .ctile .corner-art{width:100%}
     .group{background:var(--surface);border-radius:14px;overflow:hidden}
-    .cd-label{margin:22px 4px 6px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.cd-sections>.cd-label:first-child{margin-top:0}
+    .cd-label{margin:22px 4px 6px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.cd-sections>.cd-label:first-child,.cd-back+.cd-label{margin-top:4px}
+    .cd-back{background:none;border:0;color:var(--accent);font:inherit;font-size:.95rem;padding:4px 4px 8px;cursor:pointer}
     .cd-note{margin:0 4px 10px;font-size:.86rem;line-height:1.45;color:var(--muted)}
     .group-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px 16px}
     .row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 16px;min-height:54px;cursor:pointer}
@@ -3845,8 +3846,8 @@
   };
   const CORNER_ICON={make:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="34" width="10" height="32" rx="2"/><path d="M20 34 L25 21 L30 34"/><path d="M20 42 H30 M20 58 H30"/><rect x="35" y="28" width="10" height="38" rx="2"/><path d="M35 28 L40 15 L45 28"/><path d="M35 36 H45 M35 58 H45"/><rect x="50" y="36" width="10" height="30" rx="2"/><path d="M50 36 L55 23 L60 36"/><path d="M50 44 H60 M50 58 H60"/></svg>',meditation:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 Q29 44 40 24 Q51 44 40 60 Z"/><path d="M40 60 Q22 56 17 38 Q34 40 40 60"/><path d="M40 60 Q58 56 63 38 Q46 40 40 60"/><path d="M20 64 Q40 70 60 64"/></svg>',soft:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="30" width="48" height="12" rx="6"/><rect x="14" y="44" width="52" height="12" rx="6"/><rect x="12" y="58" width="56" height="10" rx="5"/><path d="M40 26 C34 20 30 14 36 12 C38 11 40 13 40 15 C40 13 42 11 44 12 C50 14 46 20 40 26 Z"/></svg>',garden:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 H56 L51 68 H29 Z"/><path d="M40 50 V30"/><path d="M40 38 Q28 36 26 24 Q38 26 40 38"/><path d="M40 33 Q52 31 54 21 Q42 21 40 33"/></svg>'};
   const CORNERS={
-    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',groups:[
-      {title:'Settle',list:['breathe','sound','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
+    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','yoga','restpose','childpose','heartopener','chestopener','bodyscan','notice']},
+    yoga:{name:'Wake-up yoga',parent:'meditation',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',groups:[
       {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
       {title:'Wake up: hand shapes',note:'Mudras are hand shapes you hold while you breathe. Sit for these.',list:['ly_brahma','ly_calm','ly_upright','ly_ganesha','ly_hasta','ly_kali']},
       {title:'Wake-up flow',note:'Do one, or go top to bottom. Adapted from LifeForce Yoga\'s Yoga for Your Mood card deck.',list:['ly_center','ly_warm','ly_star','ly_goddess','ly_warrior','ly_bridge','ly_rock','ly_baby','restpose','ly_return']}
@@ -3857,6 +3858,7 @@
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
+    yoga:{title:'Yoga',sub:'Breath and poses to wake up',corner:'meditation',min:24,count:23},
     breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
@@ -4299,7 +4301,7 @@
   const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   let progress=readJSON(PROG_KEY,{seen:{}});
   let room='homeroom',energy='low';
-  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip'&&k!=='coloringapp');return keys[dayIndex(keys.length)];};
+  const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip'&&k!=='coloringapp'&&k!=='yoga');return keys[dayIndex(keys.length)];};
   const todayRecess=()=>RECESS_ORDER[dayIndex(RECESS_ORDER.length)];
 
   function setRoom(r,{focusTop=true}={}){
@@ -4388,6 +4390,7 @@
     const C=CORNERS[k];$('#cornerDetail').hidden=false;$('#cdTitle').textContent=C.name;
     const g=$('#cdList');g.replaceChildren();
     const sections=C.groups||[{list:C.list}];g.className=C.groups?'cd-sections':'group';
+    if(C.parent){const bk=node('button',{type:'button',class:'cd-back'},'‹ '+CORNERS[C.parent].name);bk.addEventListener('click',()=>showCorner(C.parent));g.append(bk);}
     sections.forEach(sec=>{
       let box=g;
       if(C.groups){
@@ -4396,8 +4399,8 @@
         box=node('div',{class:'group'});g.append(box);
       }
       sec.list.forEach(pk=>{const P=PRACTICES[pk],b=node('button',{type:'button',class:'row'});
-        const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=C.color;if(CORNER_ICON[k])ico.innerHTML=CORNER_ICON[k];
-        const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.sub+' · '+P.min+' min'));
+        const ico=node('span',{class:'ico','aria-hidden':'true'});ico.style.background=C.color;if(CORNER_ICON[C.parent||k])ico.innerHTML=CORNER_ICON[C.parent||k];
+        const t=node('span',{class:'t'});t.append(node('b',{},P.title),node('small',{},P.sub+' · '+(P.count?P.count+' practices':P.min+' min')));
         b.append(ico,t,node('span',{class:'chev','aria-hidden':'true'},'›'));b.addEventListener('click',()=>runAction(pk));box.append(b);});
     });
     setTimeout(()=>$('#cornerDetail').scrollIntoView({behavior:'smooth',block:'start'}),60);
@@ -4614,6 +4617,7 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'jokes':return openJokes();
       case 'slip':return openSlip();
       case 'breathe':return openBreathe();
+      case 'yoga':return showCorner('yoga');
       case 'recess':return setRoom('recess');
       case 'stress':setRoom('homeroom');setTimeout(()=>$('#hrStressTitle').scrollIntoView({behavior:'smooth',block:'center'}),60);return;
       case 'zones':return toPack('quick','#quickGrid');
