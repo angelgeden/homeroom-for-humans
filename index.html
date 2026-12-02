@@ -918,6 +918,10 @@
     #lessonDialog .tag{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
     #lessonDialog p{color:var(--ink);line-height:1.5;margin:0}
     #lessonDialog .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    #lessonDialog .ls-row{display:flex;flex-wrap:nowrap;gap:8px;margin-top:14px;align-items:stretch}
+    #lessonDialog .ls-row .btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.2;padding:10px 8px;font-size:.92rem;text-align:center;margin:0}
+    #lessonDialog .ls-row .btn[hidden]{display:none!important}
+    #lessonDialog #lsClose{flex:0.7 1 0}
     #lessonDialog.lesson-color{background:var(--lbg)!important;color:var(--lt)!important;border:0!important}
     #lessonDialog.lesson-color h2,#lessonDialog.lesson-color p,#lessonDialog.lesson-color #lsKicker{color:var(--lt)!important}
     #lessonDialog.lesson-color .tag,#lessonDialog.lesson-color #lsKicker{color:var(--lt)!important;opacity:.78}
@@ -1377,8 +1381,7 @@
     <span class="tag">The idea</span><p id="lsIdea"></p>
     <span class="tag">In real life</span><p id="lsLife"></p>
     <span class="tag">Try it</span>
-    <div class="acts" id="lsActs"></div>
-    <div class="dialog-actions" style="margin-top:16px"><span></span><button type="button" class="btn" id="lsNext">Next lesson</button><button type="button" class="btn primary" id="lsClose">Done</button></div>
+    <div class="ls-row"><div id="lsActs" style="display:contents"></div><button type="button" class="btn" id="lsNext">Next lesson</button><button type="button" class="btn" id="lsClose">Exit</button></div>
   </form>
 </dialog>
 
