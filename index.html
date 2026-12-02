@@ -943,6 +943,10 @@
     .player .art{margin-top:20px;width:min(300px,72vw);aspect-ratio:1;border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
     .player .art .glow{position:absolute;left:14%;top:12%;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16)}
     .player .art img{position:relative;width:92%;height:88%;object-fit:contain;object-position:center bottom;margin:0}
+    .player .art.has-fig{align-items:center}.player .art.has-fig .glow{display:none}
+    .player .art .fig{position:relative;width:84%;height:84%;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+    .player .art .fig .t{stroke:rgba(255,255,255,.7);stroke-width:3.5}.player .art .fig .g{stroke:rgba(255,255,255,.45);stroke-width:3}.player .art .fig .d{stroke-dasharray:6 8}
+    .player .art [hidden]{display:none}
     .player .meta,.player .bar,.player .stepbox{align-self:stretch;max-width:520px;width:100%;margin-left:auto;margin-right:auto}
     .player .meta{margin-top:24px}
     .player .meta b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
@@ -1481,7 +1485,7 @@
     <span class="where" id="plWhere"></span>
     <button type="button" class="help-in" id="plHelp">Need help</button>
   </div>
-  <div class="art" id="plArt"><div class="glow" aria-hidden="true"></div><img id="plImg" src="images/meditate.webp" alt=""></div>
+  <div class="art" id="plArt"><div class="glow" aria-hidden="true"></div><img id="plImg" src="images/meditate.webp" alt=""><svg id="plFig" class="fig" viewBox="0 0 200 180" role="img" hidden></svg></div>
   <div class="meta"><b id="plTitle"></b><small id="plSub"></small></div>
   <div class="bar"><div class="track"><div class="fill" id="plFill"></div></div><div class="lbl"><span id="plStep"></span><span id="plLeft"></span></div></div>
   <p class="stepbox" id="plText" aria-live="polite"></p>
@@ -4422,12 +4426,43 @@
     if(b.dataset.feel==='harder')notify('Thanks for checking in. If things feel heavy, your safety plan and Need help are one tap away.');
     else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
+  const FIGS={
+    ly_stair1:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M146 118 h12 v-12 h12 v-12 h12 v-12"/>',
+    ly_stair2:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M136 118 h9 v-12 h9 v-12 h9 v12 h9 v12 h9"/>',
+    ly_sun:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L128 92 L108 56"/><circle class="t" cx="160" cy="34" r="9"/><path class="t" d="M160 16 v6 M160 46 v6 M142 34 h6 M172 34 h6 M147 21 l4 4 M169 43 l4 4 M147 47 l4 -4 M169 25 l4 -4"/>',
+    ly_bellows:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L72 46 L66 14 M100 72 L128 46 L134 14"/><path class="t" d="M58 12 l-6 -6 M66 6 v-6 M74 12 l6 -6 M126 12 l-6 -6 M134 6 v-6 M142 12 l6 -6"/>',
+    ly_buzz:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L76 100 M100 56 L124 100"/><path class="t" d="M64 104 l-6 2 M68 114 l-4 6 M136 104 l6 2 M132 114 l4 6 M84 12 l-6 -4 M116 12 l6 -4"/>',
+    ly_joy:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V100 M100 100 L84 128 L90 164 M100 100 L116 128 L110 164"/><path d="M100 56 L72 16 M100 56 L128 16"/><path class="t" d="M58 96 Q34 56 64 18 M142 96 Q166 56 136 18"/>',
+    ly_pull:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L86 10 M100 56 L114 10"/><path class="t" d="M50 40 V104 M42 94 L50 104 L58 94 M150 40 V104 M142 94 L150 104 L158 94"/>',
+    ly_power:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L80 66 L88 54 M100 56 L48 70"/><path class="t" d="M36 60 l-8 -4 M36 72 h-10 M36 82 l-8 4"/>',
+    ly_brahma:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 96 L92 98 M100 72 L124 96 L108 98"/><rect x="87" y="91" width="12" height="13" rx="4"/><rect x="101" y="91" width="12" height="13" rx="4"/>',
+    ly_calm:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L74 96 L94 108 M100 72 L126 96 L106 108"/><path class="t" d="M56 112 Q36 100 44 80 M38 88 L44 80 L52 86 M144 112 Q164 100 156 80 M162 88 L156 80 L148 86"/>',
+    ly_upright:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 100 L86 108 M100 72 L122 100 L112 100"/><path d="M84 108 Q100 124 116 108"/><rect x="94" y="96" width="13" height="12" rx="4"/><path d="M100 96 V84"/>',
+    ly_ganesha:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L64 84 L92 80 M100 72 L136 84 L108 80"/><path d="M92 80 Q100 72 108 80 Q100 88 92 80"/>',
+    ly_hasta:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 104 L94 118 M100 72 L122 104 L106 118"/><path d="M94 118 Q100 112 106 118 Q100 124 94 118"/>',
+    ly_kali:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 96 L96 90 M100 72 L122 96 L104 90"/><path d="M100 92 V62"/><path class="t" d="M84 26 l-8 -6 M116 26 l8 -6 M100 18 v-8"/>',
+    ly_center:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L74 100 M100 56 L126 100"/><ellipse class="t d" cx="100" cy="90" rx="62" ry="84"/>',
+    ly_warm:'<circle cx="34" cy="84" r="12"/><path d="M46 88 Q100 58 150 88"/><path d="M58 88 V146 M150 88 L150 146 L178 146"/><path class="g" d="M14 148 H186"/>',
+    ly_star:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L66 164 M100 104 L134 164"/><path d="M28 60 H172"/><path d="M58 164 H72 M128 164 H142"/>',
+    ly_goddess:'<circle cx="100" cy="36" r="13"/><path d="M100 50 V108"/><path d="M100 108 L64 124 L62 164 M100 108 L136 124 L138 164"/><path d="M100 62 L66 64 L64 30 M100 62 L134 64 L136 30"/><path d="M50 164 H66 M134 164 H150"/>',
+    ly_warrior:'<circle cx="100" cy="42" r="13"/><path d="M100 56 V108"/><path d="M28 72 H172"/><path d="M100 108 L58 130 L56 162 M100 108 L146 136 L162 162"/><path d="M44 162 H68 M150 162 H176"/><path class="g" d="M14 168 H186"/>',
+    ly_bridge:'<circle cx="28" cy="146" r="11"/><path d="M40 148 L96 116 L124 108 M124 108 L150 148 L172 150 M40 152 H8"/><path class="g" d="M14 160 H186"/>',
+    ly_rock:'<circle cx="66" cy="96" r="12"/><path d="M76 108 Q106 146 140 110 M140 110 L124 76 L152 72 M86 102 L126 80"/><path class="t" d="M46 70 Q60 40 96 40 M88 34 L96 40 L88 46 M168 120 Q160 150 126 154 M134 148 L126 154 L134 160"/>',
+    ly_baby:'<circle cx="34" cy="146" r="11"/><path d="M46 148 H110 M110 148 L98 108 L130 76 M64 146 L124 80"/><path class="g" d="M14 160 H186"/>',
+    restpose:'<circle cx="28" cy="146" r="11"/><path d="M40 148 H128 L182 150 M128 148 L182 140 M62 150 L84 158"/><path class="g" d="M14 162 H186"/>',
+    childpose:'<circle cx="50" cy="148" r="11"/><path d="M62 144 Q100 100 144 132 L134 154 L170 154 M66 150 L18 156"/><path class="g" d="M14 162 H186"/>',
+    heartopener:'<ellipse cx="88" cy="150" rx="22" ry="9"/><circle cx="34" cy="152" r="10"/><path d="M44 150 Q88 120 130 150 H182 M74 136 L62 110"/><path class="g" d="M14 162 H186"/>',
+    chestopener:'<circle cx="90" cy="42" r="12"/><path d="M90 56 L96 112 H142 V160 M92 68 L72 96 L82 112"/><path class="t" d="M86 118 H150 M90 118 V164 M146 118 V164"/><path class="t" d="M108 70 Q118 62 114 52"/>',
+    ly_return:'<circle cx="48" cy="144" r="11"/><path d="M60 146 H142 L186 148 M58 140 L12 128 M58 146 L14 140"/><path class="t" d="M120 120 Q130 110 140 120"/><path class="g" d="M14 160 H186"/>'
+  };
   // practice player
   let pCur=null,pKey='',pIdx=0,pFocus=null;
   function openPractice(k){
     pKey=k;pCur=PRACTICES[k];pIdx=0;const C=CORNERS[pCur.corner];
     const pl=$('#player');pl.style.background=C.deep;$('#plArt').style.background=C.color;
     const im=$('#plImg');im.src='images/'+C.img+'.webp';im.alt=C.alt;
+    const fg=$('#plFig'),hasFig=!!FIGS[k];fg.toggleAttribute('hidden',!hasFig);im.hidden=hasFig;fg.innerHTML=hasFig?FIGS[k]:'';
+    fg.setAttribute('aria-label',hasFig?'Line drawing: '+pCur.title:'');$('#plArt').classList.toggle('has-fig',hasFig);
     $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;
     pFocus=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';renderPractice();$('#plNext').focus();
   }
