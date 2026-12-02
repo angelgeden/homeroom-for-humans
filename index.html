@@ -1188,6 +1188,13 @@
 <div id="roomView" class="shell room-view" hidden>
   <!-- ============ HOMEROOM ============ -->
   <section class="room" id="room-homeroom" aria-label="Homeroom" hidden>
+    <div class="card announce" aria-labelledby="anTitle">
+      <p class="kicker" id="anTitle">Morning announcements</p>
+      <p class="an-setup" id="anSetup"></p>
+      <p class="an-punch" id="anPunch" hidden></p>
+      <div class="an-actions"><button type="button" class="btn primary" id="anTell">Tell me</button><button type="button" class="btn" id="anJar">Joke jar</button></div>
+    </div>
+
     <div class="card">
       <div class="hello">
         <div><p class="kicker" id="hrGreet">Welcome</p>
@@ -1203,12 +1210,6 @@
       <p class="note">Your answer opens the next step in your safety plan.</p>
     </div>
 
-    <div class="card announce" aria-labelledby="anTitle">
-      <p class="kicker" id="anTitle">Morning announcements</p>
-      <p class="an-setup" id="anSetup"></p>
-      <p class="an-punch" id="anPunch" hidden></p>
-      <div class="an-actions"><button type="button" class="btn primary" id="anTell">Tell me</button><button type="button" class="btn" id="anJar">Joke jar</button></div>
-    </div>
 
     <button type="button" class="recess-card c-recess" data-go="recess">
       <span class="hill" aria-hidden="true"></span>
