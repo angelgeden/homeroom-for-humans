@@ -340,6 +340,11 @@
        similar built-in fonts are used. */
     @font-face{font-family:'Playfair Display';src:local('Playfair Display'),local('PlayfairDisplay-Regular'),url('fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');font-weight:400 900;font-style:normal;font-display:swap}
     @font-face{font-family:'Inter';src:local('Inter'),local('Inter Variable'),url('fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+    /* Angel Hand: Angel's own handwriting font, used only for personal, note-like touches */
+    @font-face{font-family:'Angel Hand';src:url('fonts/AngelHand-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:'Angel Hand';src:url('fonts/AngelHand-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+    @font-face{font-family:'Angel Hand';src:url('fonts/AngelHand-Italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+    @font-face{font-family:'Angel Hand';src:url('fonts/AngelHand-BoldItalic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}
     @media screen{
       :root{
         --font-display:'Playfair Display','Playfair',Georgia,'Times New Roman','DejaVu Serif',serif;
@@ -1027,6 +1032,15 @@
     .kept .t small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
     .kept button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;padding:0 4px}
     @media print{.room-nav,.help-pill,.room-view,.beta-bar,.mini,.player{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
+    /* Angel Hand handwriting: notes from Angel, the joke jar and morning announcements.
+       Safety plan, forms, buttons and help text stay in the regular fonts so they're easy to read. */
+    :root{--font-hand:'Angel Hand','Bradley Hand','Segoe Print',cursive}
+    .note-paper p{font-family:var(--font-hand);font-weight:400;font-size:1.35rem;letter-spacing:.02em}
+    .note-paper p.joke-punch{font-weight:700!important}
+    .note-sign{font-family:var(--font-hand);font-style:normal;font-size:1.05rem}
+    .announce .an-setup,.announce .an-punch{font-family:var(--font-hand);letter-spacing:.02em}
+    .announce .an-setup{font-weight:400;font-size:1.25rem}
+    .announce .an-punch{font-size:1.15rem}
   </style>
 </head>
 <body>
