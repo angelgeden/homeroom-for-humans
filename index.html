@@ -972,6 +972,12 @@
     .announce .an-setup{font-size:1.15rem;font-weight:600;line-height:1.35;margin:6px 0 0}
     .announce .an-punch{font-size:1.05rem;line-height:1.35;margin:6px 0 0;color:var(--muted)}
     .announce .an-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .announce .an-hello{font-family:var(--font-hand,cursive);font-size:1.5rem;font-weight:700;line-height:1.2;margin:4px 0 2px;color:var(--ink)}
+    .announce .an-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px;padding-bottom:10px;border-bottom:.5px solid var(--line);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .announce .an-wx{border:0;background:none;padding:2px 0;font:inherit;font-size:.85rem;color:var(--muted);cursor:pointer;min-height:28px}
+    .announce .an-wx.add{color:var(--accent);font-weight:600}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .announce .an-wx.add{color:var(--accent-ink,#F2B33D)}}
+    :root[data-theme="dark"] .announce .an-wx.add{color:var(--accent-ink,#F2B33D)}
     .joke-punch{margin-top:6px!important;font-weight:500!important;min-height:0!important}
     #jokeSetup{min-height:64px!important}
     .joke-add{margin-top:14px}.joke-add summary{cursor:pointer;font-weight:600;color:var(--accent)}
@@ -1041,6 +1047,38 @@
     .announce .an-setup,.announce .an-punch{font-family:var(--font-hand);letter-spacing:.02em}
     .announce .an-setup{font-weight:400;font-size:1.25rem}
     .announce .an-punch{font-size:1.15rem}
+    /* Your avatar: a profile row at the top of My Locker and a small avatar by the Homeroom greeting. Saved only on this device. */
+    .me-row{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--surface);border-radius:18px;padding:14px 16px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+    .me-row .av{width:60px;height:60px;font-size:60px}
+    .me-row .t{flex:1 1 auto;min-width:0}.me-row b{display:block;font-size:1.1rem;font-weight:700}.me-row small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+    .me-row .chev{color:var(--dim,var(--muted));font-size:1.4rem}
+    .hr-me{display:flex;align-items:center;gap:8px}
+    .hr-me .av{width:28px;height:28px;font-size:28px;border:0;padding:0;cursor:pointer}
+    .hr-me button{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+    .av{display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--surface2,#3A3A3C);color:var(--muted,#8E8E93);font-weight:700;line-height:1;flex:0 0 auto;background-size:cover;background-position:center;user-select:none}
+    .av svg{width:62%;height:62%}
+    .av .em{font-size:.56em}
+    .av .in{font-size:.42em;letter-spacing:.01em}
+    .me-preview{display:flex;justify-content:center;margin:6px 0 14px}
+    .me-preview .av{width:120px;height:120px;font-size:120px;box-shadow:0 0 0 4px var(--surface,#1C1C1E),0 0 0 5px var(--line2,#48484A)}
+    .me-seg{display:flex;background:var(--surface2,#2C2C2E);border-radius:10px;padding:3px;gap:3px;margin:0 0 14px}
+    .me-seg button{flex:1;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;min-height:36px;cursor:pointer}
+    .me-seg button[aria-pressed="true"]{background:var(--surface,#1C1C1E);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    .me-pane[hidden]{display:none!important}
+    .me-emoji{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 14px}
+    .me-emoji button{aspect-ratio:1;border:0;border-radius:12px;background:var(--surface2,#2C2C2E);font-size:1.55rem;cursor:pointer;padding:0;min-height:44px}
+    .me-emoji button[aria-pressed="true"]{outline:3px solid var(--accent-ink,#F2B33D);outline-offset:1px}
+    .me-colors{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+    .me-colors button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line2,#48484A);padding:0;cursor:pointer}
+    .me-colors button[aria-pressed="true"]{outline:3px solid var(--accent-ink,#F2B33D);outline-offset:2px}
+    .me-crop{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 12px}
+    .me-crop canvas{width:240px;height:240px;border-radius:16px;touch-action:none;cursor:grab;background:#000}
+    .me-crop label{display:flex;align-items:center;gap:10px;width:240px;font-size:.85rem;color:var(--muted)}
+    .me-crop input[type=range]{flex:1}
+    .me-sub{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+    .me-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+    .set-me{display:flex;align-items:center;gap:14px}
+    .set-me .av{width:56px;height:56px;font-size:56px}
   </style>
 </head>
 <body>
@@ -1226,6 +1264,8 @@
   <section class="room" id="room-homeroom" aria-label="Homeroom" hidden>
     <div class="card announce" aria-labelledby="anTitle">
       <p class="kicker" id="anTitle">Morning announcements</p>
+      <p class="an-hello" id="anHello"></p>
+      <p class="an-info"><span id="anWhen"></span><button type="button" class="an-wx" id="anWx"></button></p>
       <p class="an-setup" id="anSetup"></p>
       <p class="an-punch" id="anPunch" hidden></p>
       <div class="an-actions"><button type="button" class="btn primary" id="anTell">Tell me</button><button type="button" class="btn" id="anJar">Joke jar</button></div>
@@ -1233,7 +1273,7 @@
 
     <div class="card">
       <div class="hello">
-        <div><p class="kicker" id="hrGreet">Welcome</p>
+        <div><div class="hr-me"><button type="button" id="hrMe" aria-label="Your avatar"></button><p class="kicker" id="hrGreet">Welcome</p></div>
         <h2 id="hrStressTitle">How's your stress right now?</h2></div>
         <img src="images/tea.webp" alt="Angel sitting on a cushion with a warm drink" width="96" height="113">
       </div>
@@ -1347,6 +1387,7 @@
   <!-- ============ MY LOCKER ============ -->
   <section class="room" id="room-locker" aria-label="My Locker" hidden>
     <p class="room-intro">Your tools, ready when you need them. Everything here is saved only on this device.</p>
+    <button type="button" class="me-row" id="meRow"><span id="meRowAv"></span><span class="t"><b id="meRowName">Add your avatar</b><small id="meRowSub">A photo, emoji or initials, just for you</small></span><span class="chev" aria-hidden="true">›</span></button>
     <div id="keptWrap" hidden>
       <p class="group-label">Kept in my locker</p>
       <div class="group" id="keptList"></div>
@@ -1573,6 +1614,10 @@
   <form method="dialog" id="settingsForm">
     <h2 id="settingsTitle">Settings</h2>
     <section class="set-sec">
+      <h3>You</h3>
+      <div class="set-me"><span id="setMeAv"></span><div><p id="setMeName" style="margin:0 0 6px"></p><button type="button" class="btn" id="setMeEdit">Edit avatar</button></div></div>
+    </section>
+    <section class="set-sec">
       <h3>Crisis lines</h3>
       <p>These power the call and text buttons. Pick your country, or edit them to match your local services.</p>
       <label><span class="field-label">Country or region</span><select id="setCountry"></select></label>
@@ -1631,6 +1676,50 @@
       <p class="tiny">My Safety Plan is a personal planning tool, not an emergency service or medical advice. It works best alongside care from a clinician and the people you trust. If you are in danger, call your local emergency number.</p>
     </section>
     <div class="dialog-actions"><span></span><button type="submit" class="btn primary">Done</button></div>
+  </form>
+</dialog>
+<dialog id="meDialog" aria-labelledby="meTitle">
+  <form method="dialog" id="meForm">
+    <h2 id="meTitle">Your avatar</h2>
+    <div class="me-preview" id="mePreview"></div>
+    <div class="me-seg" role="group" aria-label="Avatar style">
+      <button type="button" data-mekind="photo">Photo</button>
+      <button type="button" data-mekind="emoji">Emoji</button>
+      <button type="button" data-mekind="initial">Initials</button>
+    </div>
+    <div class="me-pane" data-mepane="photo">
+      <div class="me-crop" id="meCrop" hidden>
+        <canvas id="meCanvas" width="480" height="480" aria-label="Drag to move your photo inside the circle"></canvas>
+        <label>Zoom <input type="range" id="meZoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"></label>
+      </div>
+      <p class="me-sub" id="mePhotoHint">Use a photo of you, your pet, or anything that feels like you.</p>
+      <div class="me-actions"><button type="button" class="btn" id="mePick">Choose a photo</button><button type="button" class="btn danger" id="meRemove" hidden>Remove photo</button></div>
+      <input type="file" id="meFile" accept="image/*" hidden>
+    </div>
+    <div class="me-pane" data-mepane="emoji" hidden>
+      <div class="me-emoji" id="meEmoji" role="group" aria-label="Pick an emoji"></div>
+    </div>
+    <div class="me-pane" data-mepane="initial" hidden>
+      <p class="me-sub">Your initials come from the name below.</p>
+    </div>
+    <div id="meColorWrap">
+      <p class="me-sub" style="margin-bottom:4px">Background</p>
+      <div class="me-colors" id="meColors" role="group" aria-label="Background color"></div>
+    </div>
+    <label><span class="field-label">What should Angel call you?</span><input id="meName" type="text" maxlength="30" autocomplete="given-name" placeholder="Optional"></label>
+    <p class="tiny" style="margin-top:10px">Your avatar stays on this device. It isn't part of your safety plan, backups or anything you share.</p>
+    <div class="dialog-actions"><button type="button" class="btn" id="meCancel">Cancel</button><button type="button" class="btn primary" id="meSave">Save</button></div>
+  </form>
+</dialog>
+<dialog id="wxDialog" aria-labelledby="wxTitle">
+  <form method="dialog" id="wxForm">
+    <h2 id="wxTitle">Weather in your announcements</h2>
+    <p>Type your town or city. Homeroom never asks for your exact location.</p>
+    <label><span class="field-label">Town or city</span><input id="wxCity" type="text" maxlength="60" autocomplete="address-level2" placeholder="e.g. San Jose"></label>
+    <p class="form-error hidden" id="wxErr"></p>
+    <label class="toggle-row" style="margin-top:10px"><input type="checkbox" id="wxF"> <span>Show °F (off shows °C)</span></label>
+    <p class="tiny" style="margin-top:10px">Weather comes from Open-Meteo, a free weather service. Only the city name you type is sent to it, and it's saved on this device.</p>
+    <div class="dialog-actions"><button type="button" class="btn danger" id="wxOff" hidden>Turn off weather</button><span></span><button type="button" class="btn" id="wxCancel">Cancel</button><button type="button" class="btn primary" id="wxSave">Save</button></div>
   </form>
 </dialog>
 <dialog id="shareDialog" aria-labelledby="shareTitle" class="wide">
@@ -4359,8 +4448,8 @@
   }
   function renderHomeroom(){
     renderAnnouncements();
-    const h=new Date().getHours(),name=((plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
-    $('#hrGreet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(name?', '+name:'');
+    const h=new Date().getHours(),name=(readMe().name||(plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
+    $('#hrGreet').textContent='Check in';void h;void name;
     const rk=todayRecess();$('#hrRecessTitle').textContent=PRACTICES[rk].title;$('#hrRecessMeta').textContent='Recess · '+PRACTICES[rk].min+' min';
     const shelf=$('#hrLessons');shelf.replaceChildren();
     const start=nextLesson();
@@ -4537,9 +4626,56 @@ $('#plText').textContent=pCur.steps[pIdx];
     const a=myJokes();a.push([su.slice(0,140),pu.slice(0,140)]);writeJSON(MYJOKE_KEY,a.slice(-200));
     $('#jokeNewSetup').value='';$('#jokeNewPunch').value='';renderMyJokes();notify('Added to your joke jar.');
   });
+  /* Announcements: a personal hello from Angel, the date and time, and optional weather for a city the person types */
+  const WX_KEY='homeroom-weather';
+  const WX_CODES=[[0,'☀️','Clear','🌙'],[1,'🌤️','Mostly clear','🌙'],[2,'⛅','Partly cloudy','☁️'],[3,'☁️','Cloudy'],[45,'🌫️','Foggy'],[48,'🌫️','Foggy'],[51,'🌦️','Drizzle'],[53,'🌦️','Drizzle'],[55,'🌧️','Drizzle'],[56,'🌧️','Freezing drizzle'],[57,'🌧️','Freezing drizzle'],[61,'🌧️','Light rain'],[63,'🌧️','Rain'],[65,'🌧️','Heavy rain'],[66,'🌧️','Freezing rain'],[67,'🌧️','Freezing rain'],[71,'🌨️','Light snow'],[73,'🌨️','Snow'],[75,'❄️','Heavy snow'],[77,'🌨️','Snow grains'],[80,'🌦️','Showers'],[81,'🌧️','Showers'],[82,'⛈️','Heavy showers'],[85,'🌨️','Snow showers'],[86,'❄️','Snow showers'],[95,'⛈️','Thunderstorms'],[96,'⛈️','Thunderstorms'],[99,'⛈️','Thunderstorms']];
+  const wxCfg=()=>readJSON(WX_KEY,null);
+  function wxText(c){const w=c.now;if(!w)return '';const r=WX_CODES.find(x=>x[0]===w.code)||[0,'🌡️',''];
+    const icon=(!w.day&&r[3])?r[3]:r[1];return icon+' '+Math.round(w.temp)+'°'+(c.f?'F':'C')+(r[2]?' '+r[2].toLowerCase():'')+' in '+c.name;}
+  function paintWx(){const b=$('#anWx'),c=wxCfg();
+    if(!c){b.textContent='＋ Add your weather';b.classList.add('add');b.setAttribute('aria-label','Add weather for your city');b.hidden=false;return;}
+    b.classList.remove('add');const t=c.now&&(Date.now()-c.now.at<3*3600e3)?wxText(c):'';
+    b.textContent=t||('Weather in '+c.name);b.setAttribute('aria-label',(t||'Weather in '+c.name)+'. Change city');}
+  let wxBusy=false;
+  async function refreshWx(force){const c=wxCfg();if(!c||wxBusy)return;
+    if(!force&&c.now&&Date.now()-c.now.at<30*60e3){paintWx();return;}
+    wxBusy=true;
+    try{const u='https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,weather_code,is_day&temperature_unit='+(c.f?'fahrenheit':'celsius')+'&timezone=auto';
+      const r=await fetch(u);if(!r.ok)throw 0;const d=await r.json(),cu=d.current;
+      if(cu&&typeof cu.temperature_2m==='number'){const n=wxCfg();if(n&&n.lat===c.lat&&n.f===c.f){n.now={temp:cu.temperature_2m,code:cu.weather_code,day:cu.is_day!==0,at:Date.now()};writeJSON(WX_KEY,n);}}
+    }catch(e){/* offline or the service is down: keep the last reading, or just show the city */}
+    wxBusy=false;paintWx();}
+  function paintWhen(){const d=new Date();
+    $('#anWhen').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
+  function openWx(){const c=wxCfg();$('#wxCity').value=c?c.name:'';$('#wxErr').classList.add('hidden');
+    let f=c?!!c.f:false;if(!c){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';f=/^America\/(?!Argentina|Sao_Paulo|Bogota|Lima|Santiago|Mexico_City|Toronto|Vancouver|Montreal|Halifax|Winnipeg|Edmonton|Regina|St_Johns|Caracas|La_Paz|Montevideo|Asuncion|Guatemala|Panama)/.test(tz)||/^Pacific\/Honolulu|^US\//.test(tz);}catch(e){}}
+    $('#wxF').checked=f;$('#wxOff').hidden=!c;
+    const d=$('#wxDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');$('#wxCity').focus();}
+  const closeWx=()=>{const d=$('#wxDialog');if(d.close)d.close();else d.removeAttribute('open');};
+  $('#anWx').addEventListener('click',openWx);
+  $('#wxCancel').addEventListener('click',closeWx);
+  $('#wxOff').addEventListener('click',()=>{try{localStorage.removeItem(WX_KEY);}catch(e){}closeWx();paintWx();notify('Weather is off.');});
+  $('#wxCity').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wxSave').click();}});
+  $('#wxSave').addEventListener('click',async()=>{
+    const q=$('#wxCity').value.trim(),err=$('#wxErr'),f=$('#wxF').checked,old=wxCfg();
+    const showErr=m=>{err.textContent=m;err.classList.remove('hidden');};
+    if(!q){showErr('Type a town or city.');return;}
+    if(old&&old.name.toLowerCase()===q.toLowerCase()){if(old.f!==f){old.f=f;old.now=null;writeJSON(WX_KEY,old);}closeWx();refreshWx(true);return;}
+    const btn=$('#wxSave');btn.disabled=true;btn.textContent='Finding…';
+    try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(q.split(',')[0].trim()));
+      const d=r.ok?await r.json():null,g=d&&d.results&&d.results[0];
+      if(!g){showErr('Couldn\'t find that place. Check the spelling or try a nearby city.');}
+      else{writeJSON(WX_KEY,{name:g.name,lat:+g.latitude.toFixed(2),lon:+g.longitude.toFixed(2),f,now:null});closeWx();await refreshWx(true);notify('Weather added for '+g.name+'.');}
+    }catch(e){showErr('Couldn\'t reach the weather service. Check your connection and try again.');}
+    btn.disabled=false;btn.textContent='Save';});
+  setInterval(()=>{if(room==='homeroom'&&!document.hidden){paintWhen();refreshWx(false);}},20000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&room==='homeroom'){paintWhen();refreshWx(false);}});
   function renderAnnouncements(){
     const h=new Date().getHours();
     $('#anTitle').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+' announcements';
+    const nm=(readMe().name||(plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
+    $('#anHello').textContent=(h<5?'Hi':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:'')+'!';
+    paintWhen();paintWx();refreshWx(false);
     const j=JOKES[dayIndex(JOKES.length)];
     $('#anSetup').textContent=j[0];$('#anPunch').textContent=j[1];$('#anPunch').hidden=true;$('#anTell').hidden=false;
   }
@@ -4897,6 +5033,100 @@ $('#plText').textContent=pCur.steps[pIdx];
   function closeColoring(){$('#coloring').hidden=true;document.body.style.overflow='';if(colorFocus&&colorFocus.focus)colorFocus.focus();}
   $('#colorClose').addEventListener('click',closeColoring);
   $('#coloring').addEventListener('keydown',e=>{if(e.key==='Escape')closeColoring();});
+
+  /* ---------- Your avatar (saved only on this device; not in backups) ---------- */
+  const ME_KEY='homeroom-me';
+  const ME_EMOJI=['🌻','🌱','🌙','⭐','🌈','🌊','🍂','🔥','🐢','🦊','🐻','🐙','🦋','🐝','🐸','🦉','🐳','🍓','☕','📚','✏️','🎒','🎨','🧶'];
+  const ME_COLORS=['#F2B33D','#1F1D1A','#D9628E','#2F6FA8','#30A14E','#5E5CE6','#B27A0E','#4C8C6A','#FF9F0A','#8E8E93'];
+  const ME_PERSON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.8 21c.9-4.2 4.2-6.6 8.2-6.6s7.3 2.4 8.2 6.6z"/></svg>';
+  function readMe(){let m={};try{m=JSON.parse(localStorage.getItem(ME_KEY)||'{}')||{};}catch(e){}
+    if(!['photo','emoji','initial'].includes(m.kind))m.kind='';
+    if(typeof m.name!=='string')m.name='';if(typeof m.photo!=='string'||!m.photo.startsWith('data:image/'))m.photo='';
+    if(!ME_EMOJI.includes(m.emoji))m.emoji=ME_EMOJI[0];if(!ME_COLORS.includes(m.color))m.color=ME_COLORS[0];
+    return m;}
+  function writeMe(m){try{localStorage.setItem(ME_KEY,JSON.stringify(m));return true;}catch(e){notify('Could not save your avatar. Your device may be out of space.');return false;}}
+  const inkOn=c=>['#F2B33D','#FF9F0A'].includes(c)?'#1F1D1A':'#FFFFFF';
+  function initialsOf(n){const w=(n||'').trim().split(/\s+/).filter(Boolean);return w.length?((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase():'';}
+  function avatarEl(m){
+    const a=node('span',{class:'av','aria-hidden':'true'});
+    if(m.kind==='photo'&&m.photo){a.style.backgroundImage='url("'+m.photo+'")';}
+    else if(m.kind==='emoji'){a.style.background=m.color;a.append(node('span',{class:'em'},m.emoji));}
+    else if(m.kind==='initial'&&initialsOf(m.name)){a.style.background=m.color;a.style.color=inkOn(m.color);a.append(node('span',{class:'in'},initialsOf(m.name)));}
+    else a.innerHTML=ME_PERSON;
+    return a;}
+  function renderMe(again){const m=readMe();
+    $('#meRowAv').replaceChildren(avatarEl(m));
+    $('#meRowName').textContent=m.name||(m.kind?'You':'Add your avatar');
+    $('#meRowSub').textContent=m.kind?'Edit your avatar':'A photo, emoji or initials, just for you';
+    $('#hrMe').replaceChildren(avatarEl(m));$('#hrMe').hidden=!m.kind;
+    $('#setMeAv').replaceChildren(avatarEl(m));
+    $('#setMeName').textContent=m.name?('Angel calls you '+m.name.trim()):'Add a name and an avatar to make Homeroom yours.';
+    if(again&&room==='homeroom')renderHomeroom();}
+  // editor
+  let draft=null,img=null,crop={zoom:1,x:0,y:0},meFocus=null;
+  const cv=$('#meCanvas'),cx=cv.getContext('2d');
+  function cropBase(){const s=Math.max(cv.width/img.width,cv.height/img.height);return s*crop.zoom;}
+  function clampCrop(){const s=cropBase(),w=img.width*s,h=img.height*s;
+    crop.x=Math.min(0,Math.max(cv.width-w,crop.x));crop.y=Math.min(0,Math.max(cv.height-h,crop.y));}
+  function drawCrop(){if(!img)return;clampCrop();const s=cropBase(),W=cv.width;
+    cx.clearRect(0,0,W,W);cx.drawImage(img,crop.x,crop.y,img.width*s,img.height*s);
+    cx.save();cx.fillStyle='rgba(0,0,0,.5)';cx.beginPath();cx.rect(0,0,W,W);cx.arc(W/2,W/2,W/2-6,0,Math.PI*2,true);cx.fill('evenodd');
+    cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3;cx.beginPath();cx.arc(W/2,W/2,W/2-6,0,Math.PI*2);cx.stroke();cx.restore();}
+  function setZoomTo(z){if(!img)return;const W=cv.width,old=cropBase();
+    const fx=(W/2-crop.x)/old,fy=(W/2-crop.y)/old;crop.zoom=z;const s=cropBase();crop.x=W/2-fx*s;crop.y=W/2-fy*s;drawCrop();}
+  function bakePhoto(){if(!img)return draft.photo;const out=document.createElement('canvas');out.width=out.height=256;
+    const o=out.getContext('2d'),k=256/(cv.width-12),s=cropBase();
+    o.fillStyle='#FFFFFF';o.fillRect(0,0,256,256);
+    o.drawImage(img,(crop.x-6)*k,(crop.y-6)*k,img.width*s*k,img.height*s*k);
+    return out.toDataURL('image/jpeg',.86);}
+  function paintEditor(){
+    document.querySelectorAll('[data-mekind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mekind===draft.kind)));
+    document.querySelectorAll('[data-mepane]').forEach(p=>p.hidden=p.dataset.mepane!==draft.kind);
+    $('#meColorWrap').hidden=draft.kind==='photo';
+    $('#meEmoji').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===draft.emoji)));
+    $('#meColors').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===draft.color)));
+    const editing=draft.kind==='photo'&&!!img;
+    $('#meCrop').hidden=!editing;$('#mePreview').hidden=editing;
+    $('#mePick').textContent=(img||draft.photo)?'Choose a different photo':'Choose a photo';
+    $('#meRemove').hidden=!(img||draft.photo);
+    $('#mePhotoHint').textContent=editing?'Drag to move. Use the slider to zoom.':'Use a photo of you, your pet, or anything that feels like you.';
+    const show={...draft};if(show.kind==='photo'&&!show.photo)show.kind='';
+    $('#mePreview').replaceChildren(avatarEl(show));
+    if(editing)drawCrop();}
+  ME_EMOJI.forEach(e=>{const b=node('button',{type:'button','aria-label':e},e);b.addEventListener('click',()=>{draft.emoji=e;paintEditor();});$('#meEmoji').append(b);});
+  ME_COLORS.forEach(c=>{const b=node('button',{type:'button','aria-label':'Color '+c,dataset:{c}});b.style.background=c;b.addEventListener('click',()=>{draft.color=c;paintEditor();});$('#meColors').append(b);});
+  document.querySelectorAll('[data-mekind]').forEach(b=>b.addEventListener('click',()=>{draft.kind=b.dataset.mekind;paintEditor();if(draft.kind==='photo'&&!img&&!draft.photo)$('#meFile').click();}));
+  $('#meName').addEventListener('input',e=>{draft.name=e.target.value;paintEditor();});
+  $('#mePick').addEventListener('click',()=>$('#meFile').click());
+  $('#meRemove').addEventListener('click',()=>{img=null;draft.photo='';draft.kind=draft.name.trim()?'initial':'emoji';paintEditor();});
+  $('#meFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+    if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|gif|webp|heic|heif)$/i.test(f.name)){notify('That file isn\'t a photo.');return;}
+    const url=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{img=im;crop={zoom:1,x:0,y:0};const s=cropBase();crop.x=(cv.width-im.width*s)/2;crop.y=(cv.height-im.height*s)/2;$('#meZoom').value=1;draft.kind='photo';paintEditor();};
+    im.onerror=()=>{URL.revokeObjectURL(url);notify('Couldn\'t open that photo. Try a JPEG or PNG.');};
+    im.src=url;});
+  $('#meZoom').addEventListener('input',e=>setZoomTo(+e.target.value));
+  let drag=null;
+  cv.addEventListener('pointerdown',e=>{if(!img)return;cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();drag={px:e.clientX,py:e.clientY,x:crop.x,y:crop.y,k:cv.width/r.width};cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;crop.x=drag.x+(e.clientX-drag.px)*drag.k;crop.y=drag.y+(e.clientY-drag.py)*drag.k;drawCrop();});
+  const endDrag=()=>{drag=null;cv.style.cursor='';};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+  cv.addEventListener('wheel',e=>{if(!img)return;e.preventDefault();const z=Math.max(1,Math.min(3,crop.zoom-e.deltaY*.002));$('#meZoom').value=z;setZoomTo(z);},{passive:false});
+  cv.addEventListener('keydown',e=>{if(!img)return;const d={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d){e.preventDefault();crop.x+=d[0];crop.y+=d[1];drawCrop();}});
+  cv.tabIndex=0;
+  function openMe(){meFocus=document.activeElement;draft=readMe();img=null;
+    if(!draft.kind)draft.kind=draft.photo?'photo':'emoji';
+    $('#meName').value=draft.name;paintEditor();
+    const d=$('#meDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+  function closeMe(){const d=$('#meDialog');if(d.close)d.close();else d.removeAttribute('open');img=null;if(meFocus&&meFocus.focus)meFocus.focus();}
+  $('#meCancel').addEventListener('click',closeMe);
+  $('#meSave').addEventListener('click',()=>{
+    const m={...draft,name:(draft.name||'').trim().slice(0,30)};
+    if(m.kind==='photo'){m.photo=bakePhoto();if(!m.photo){m.kind='emoji';}}
+    if(m.kind==='initial'&&!initialsOf(m.name)){notify('Add a name to use initials.');$('#meName').focus();return;}
+    if(writeMe(m)){closeMe();renderMe(true);notify('Avatar saved on this device.');}});
+  $('#meRow').addEventListener('click',openMe);$('#hrMe').addEventListener('click',openMe);
+  $('#setMeEdit').addEventListener('click',()=>{$('#settingsDialog').close();openMe();});
+  renderMe();
 
   load();syncBook();renderEditor();renderPerson();renderCrisisAll();renderPlans();setView(prefs.view);renderPending();
   /* Homeroom: guided setup opens the first time someone opens My Backpack */
