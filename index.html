@@ -899,6 +899,8 @@
     .ep b{display:block;font-size:1rem;font-weight:600;line-height:1.25}
     .ep small{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
     .eplist{display:flex;flex-direction:column;gap:14px}
+    .eplist .unit-head{margin:10px 0 -4px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .eplist .unit-head:first-child{margin-top:0}
     .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-radius:10px;padding:3px;gap:3px}
     .seg button{height:36px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
     .seg button[aria-pressed="true"]{background:var(--surface2)}
@@ -1315,7 +1317,7 @@
     <div class="class-hero">
       <span class="ring-clip" aria-hidden="true"><span class="ring"></span></span>
       <img class="teacher" src="images/teacher.webp" alt="Angel holding up the Homeroom locker" width="140" height="174">
-      <small>Season 1 · <span id="clCount">9</span> lessons</small>
+      <small>Season 1 · <span id="clCount">10</span> lessons</small>
       <h2>Feelings 101</h2>
       <p>The emotional skills nobody taught us in school. One idea at a time. No pop quizzes.</p>
       <p class="from-angel">Hi, I'm Angel, your homeroom teacher. Come as you are. All are welcome.</p>
@@ -4361,53 +4363,63 @@
   const KEPT_KEY='homeroom-kept';
   const SLIP_IDEAS=['being productive','answering every text','having it all figured out','being "on" today','finishing the whole list','fixing everything at once'];
   const RECESS_ORDER=['shoulders','sky','stretch','shake','walk','dance','brisk'];
+  /* Season 1 follows the Content Office plan: units Notice, Settle, Shift, Plan. Bonus lessons sit after the season and aren't numbered. */
   const LESSONS=[
-    {t:'What stress feels like in your body',s:'Your body often knows before your mind does.',c:'#0E6B5C',min:3,
+    {id:'body',u:'Notice',t:'What stress feels like in your body',s:'Your body often knows before your mind does.',c:'#0E6B5C',min:3,
      idea:'Stress shows up in the body first: a tight jaw, shallow breath, a busy stomach, restless legs. Learning your own signs gives you an early warning.',
      life:'You snap at someone and then notice your shoulders have been up by your ears all afternoon.',
      go:[['Try the body scan','bodyscan'],['Check my stress','stress']]},
-    {t:'Green, yellow, red: knowing your zones',s:'Three zones, and what helps in each.',c:'#2B4C7E',min:4,
-     idea:'Green is steady. Yellow is early warning, when small actions help most. Red is overwhelmed, when you reach for support and your plan.',
-     life:'You notice you stopped texting friends back. That\'s a yellow sign, and a good moment to use a yellow-zone skill.',
-     go:[['Open my zones','zones']]},
-    {t:'Burnout has stages',s:'It builds slowly, so you can catch it early.',c:'#A24D2C',min:3,
-     idea:'Burnout usually creeps in. It starts with pushing harder, then neglecting your own needs, then pulling away, then feeling empty.',
-     life:'You skip lunch to keep working, then skip the gym, then skip the call with your friend. Each one makes sense alone.',
-     go:[['Do a feelings check-in','check']]},
-    {t:'Catching a thought before it runs',s:'A thought is something you have, not a fact about you.',c:'#5E5CE6',min:3,
-     idea:'When we\'re stressed, thoughts jump to the worst case. Writing a thought down and looking at the evidence can slow it down.',
-     life:'"They didn\'t reply, so they must be upset with me." Or they might just be busy.',
-     go:[['Open my thought log','thought']]},
-    {t:'Slowing down your breath',s:'A longer breath out tells your body it\'s okay to settle.',c:'#24225E',min:2,
+    {id:'feeling',u:'Notice',t:'What a feeling is, and how to name it',s:'"Fine" is usually a few feelings at once.',c:'#6B4FA3',min:3,
+     idea:'A feeling is a message from your body and brain about what\'s happening and what you need. Fear says "be careful." Sadness says "something mattered." Anger says "something isn\'t fair." Putting a feeling into words can turn the alarm down a little. Name it to tame it.',
+     life:'Someone asks how you are and you say "fine." Underneath, you\'re nervous about tomorrow and a little hurt about a text. Naming both makes them easier to handle.',
+     go:[['Do a feelings check-in','check'],['Open the Emotion guide','guide']]},
+    {id:'zones',u:'Notice',t:'Ready, reacting, hurting, not okay: knowing your zones',s:'Stress moves along a range, and each zone needs a different tool.',c:'#2B4C7E',min:4,
+     idea:'Stress isn\'t on or off. Ready: keep your basics going. Reacting: use a skill. Hurting: basics first, and pull your people in. Not okay: use your safety plan and reach out right away. In My Safety Plan these line up with your green, yellow and red zones, so you can use whichever words fit you.',
+     life:'You notice you stopped texting friends back. That\'s Reacting, your yellow zone, and a good moment to use a skill before it builds.',
+     go:[['Check my stress','stress'],['Open my zones','zones']]},
+    {id:'breath',u:'Settle',t:'Slowing down your breath',s:'A longer breath out tells your body it\'s okay to settle.',c:'#24225E',min:2,
      idea:'Breathing out more slowly than you breathe in can help calm your nervous system. It\'s a skill, so it gets easier with practice.',
      life:'Before a hard conversation, three slow breaths can help you start steadier.',
      go:[['Breathe with me','breathe']]},
-    {t:'Grounding with your senses',s:'Your senses can bring you back to right now.',c:'#1E7A35',min:3,
+    {id:'grounding',u:'Settle',t:'Grounding with your senses',s:'Your senses can bring you back to right now.',c:'#1E7A35',min:3,
      idea:'When your mind is racing or far away, noticing what you can see, hear and feel helps you come back to the present.',
      life:'In a busy store you feel overwhelmed, so you name five things you can see.',
      go:[['Try 5-4-3-2-1','grounding']]},
-    {t:'Being soft with yourself',s:'Kindness works better than criticism.',c:'#B0446C',min:3,
-     idea:'Being harsh with ourselves rarely helps us change. Speaking to yourself like you would to a friend makes it easier to try again.',
-     life:'Instead of "I always mess this up," a friend would say "That was a rough day. You\'ll figure it out."',
-     go:[['Try kind words for a hard moment','kind']]},
-    {t:'Busy hands, quieter mind',s:'A small task for your hands can calm a busy head.',c:'#8A6410',min:2,
+    {id:'busyhands',u:'Settle',t:'Busy hands, quieter mind',s:'A small task for your hands can calm a busy head.',c:'#8A6410',min:2,
      idea:'Simple, repetitive things like painting, building or sorting give your attention somewhere to rest. That can help big feelings settle.',
      life:'After a long day, ten minutes with a puzzle or a paintbrush helps more than scrolling.',
      go:[['Try ten minutes of busy hands','busyhands']]},
-    {t:'Movement that leaves the room',s:'Moving your body can shift how you feel.',c:'#2F6FA8',min:2,
+    {id:'movement',u:'Settle',t:'Movement that leaves the room',s:'Moving your body can shift how you feel.',c:'#2F6FA8',min:2,
      idea:'Movement doesn\'t have to be exercise. A short walk, a stretch or one song to dance to can change your mood and help stress move through.',
      life:'You\'ve been stuck at your desk all afternoon. Five minutes outside and things feel a little lighter.',
      go:[['Go to Recess','recess']]},
-    {t:'Plan for hard days on an easier day',s:'A safety plan is easier to write when you feel steady.',c:'#1F1D1A',min:4,
+    {id:'thought',u:'Shift',t:'Catching a thought before it runs',s:'A thought is something you have, not a fact about you.',c:'#5E5CE6',min:3,
+     idea:'When we\'re stressed, thoughts jump to the worst case. Writing a thought down and looking at the evidence can slow it down.',
+     life:'"They didn\'t reply, so they must be upset with me." Or they might just be busy.',
+     go:[['Open my thought log','thought']]},
+    {id:'soft',u:'Shift',t:'Being soft with yourself',s:'Kindness works better than criticism.',c:'#B0446C',min:3,
+     idea:'Being harsh with ourselves rarely helps us change. Speaking to yourself like you would to a friend makes it easier to try again.',
+     life:'Instead of "I always mess this up," a friend would say "That was a rough day. You\'ll figure it out."',
+     go:[['Try kind words for a hard moment','kind']]},
+    {id:'plan',u:'Plan',t:'Plan for hard days on an easier day',s:'A safety plan is easier to write when you feel steady.',c:'#1F1D1A',min:4,
      idea:'Thinking clearly is hardest when things are hardest. A plan written on a steadier day is ready when you need it. It works best filled in with someone you trust, like a counselor or a close friend.',
      life:'Your plan lists your early signs, what helps, and who to call, so you don\'t have to figure it out in the moment.',
-     go:[['Open My Backpack','plan']]}
+     go:[['Open My Backpack','plan']]},
+    {id:'burnout',u:'Bonus',t:'Burnout has stages',s:'It builds slowly, so you can catch it early.',c:'#A24D2C',min:3,
+     idea:'Burnout usually creeps in. It starts with pushing harder, then neglecting your own needs, then pulling away, then feeling empty.',
+     life:'You skip lunch to keep working, then skip the gym, then skip the call with your friend. Each one makes sense alone.',
+     go:[['Do a feelings check-in','check']]}
   ];
+  const UNIT_NO={Notice:1,Settle:2,Shift:3,Plan:4};
+  const SEASON_COUNT=LESSONS.filter(L=>L.u!=='Bonus').length;
+  const lessonLabel=i=>LESSONS[i].u==='Bonus'?'Bonus':'Lesson '+(i+1);
   const dayIndex=n=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%n;};
   const openDlg=d=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');};
   const readJSON=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||f;}catch(e){return f;}};
   const writeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   let progress=readJSON(PROG_KEY,{seen:{}});
+  if(progress.v!==2){const OLD=['body','zones','burnout','thought','breath','grounding','soft','busyhands','movement','plan'],seen={};Object.keys(progress.seen||{}).forEach(k=>{if(OLD[k])seen[OLD[k]]=true;});progress={v:2,seen};writeJSON(PROG_KEY,progress);}
+  const isSeen=i=>!!progress.seen[LESSONS[i].id];
   let room='homeroom',energy='low';
   const todayPractice=()=>{const keys=Object.keys(PRACTICES).filter(k=>PRACTICES[k].corner!=='recess'&&k!=='slip'&&k!=='coloringapp'&&k!=='yoga');return keys[dayIndex(keys.length)];};
   const todayRecess=()=>RECESS_ORDER[dayIndex(RECESS_ORDER.length)];
@@ -4460,23 +4472,25 @@
   function lessonCard(i){
     const L=LESSONS[i],b=node('button',{type:'button',class:'lesson-card'+(L.light?' light':'')});
     b.style.background=L.c;
-    const tx=node('span',{class:'txt'});tx.append(node('small',{},'Lesson '+(i+1)+' · '+L.min+' min'),node('b',{},L.t));
+    const tx=node('span',{class:'txt'});tx.append(node('small',{},lessonLabel(i)+' · '+L.min+' min'),node('b',{},L.t));
     b.append(node('span',{class:'ring','aria-hidden':'true'}),tx);b.insertAdjacentHTML('beforeend',lockerSVG(L));
     b.addEventListener('click',()=>openLesson(i));return b;
   }
-  function nextLesson(){for(let i=0;i<LESSONS.length;i++)if(!progress.seen[i])return i;return dayIndex(LESSONS.length);}
+  function nextLesson(){for(let i=0;i<LESSONS.length;i++)if(!isSeen(i))return i;return dayIndex(SEASON_COUNT);}
   function renderClass(){
-    $('#clCount').textContent=LESSONS.length;
-    const n=nextLesson(),done=Object.keys(progress.seen).length;
-    $('#clContinueLabel').textContent=(done&&done<LESSONS.length?'Continue: Lesson ':done>=LESSONS.length?'Revisit Lesson ':'Start Lesson ')+(n+1);
+    $('#clCount').textContent=SEASON_COUNT;
+    const n=nextLesson(),done=LESSONS.filter((L,i)=>isSeen(i)).length;
+    $('#clContinueLabel').textContent=(done&&done<LESSONS.length?'Continue: ':done>=LESSONS.length?'Revisit ':'Start ')+lessonLabel(n);
     $('#clContinue').onclick=()=>openLesson(n);
     const list=$('#lessonList');list.replaceChildren();
+    let unit='';
     LESSONS.forEach((L,i)=>{
+      if(L.u!==unit){unit=L.u;list.append(node('h3',{class:'unit-head'},L.u==='Bonus'?'Bonus':'Unit '+UNIT_NO[L.u]+' · '+L.u));}
       const b=node('button',{type:'button',class:'ep'});
       const th=node('span',{class:'thumb'+(L.light?' light':'')});th.style.background=L.c;
-      th.append(node('span',{},String(i+1)));th.insertAdjacentHTML('beforeend',lockerSVG(L));
-      if(progress.seen[i]){const bar=node('i');bar.style.width='100%';th.append(bar);}
-      const t=node('span');t.append(node('b',{},L.t),node('small',{},L.min+' min'+(progress.seen[i]?' · Done':'')));
+      th.append(node('span',{},L.u==='Bonus'?'+':String(i+1)));th.insertAdjacentHTML('beforeend',lockerSVG(L));
+      if(isSeen(i)){const bar=node('i');bar.style.width='100%';th.append(bar);}
+      const t=node('span');t.append(node('b',{},L.t),node('small',{},L.u+' · '+L.min+' min'+(isSeen(i)?' · Done':'')));
       b.append(th,t);b.addEventListener('click',()=>openLesson(i));list.append(b);
     });
   }
@@ -4484,12 +4498,12 @@
   function openLesson(i){
     curLesson=i;const L=LESSONS[i];
     const dlg=$('#lessonDialog'),txt=L.light?'#1F1D1A':'#FFFFFF';dlg.classList.add('lesson-color');dlg.style.setProperty('--lbg',L.c);dlg.style.setProperty('--lt',txt);
-    $('#lsKicker').textContent='Lesson '+(i+1)+' · '+L.min+' min';$('#lsTitle').textContent=L.t;
+    $('#lsKicker').textContent=lessonLabel(i)+(L.u!=='Bonus'?' · '+L.u:'')+' · '+L.min+' min';$('#lsTitle').textContent=L.t;
     $('#lsIdea').textContent=L.idea;$('#lsLife').textContent=L.life;
     const a=$('#lsActs');a.replaceChildren();
     L.go.forEach(([label,act],j)=>{const b=node('button',{type:'button',class:j?'btn':'btn primary'},label);b.addEventListener('click',()=>{$('#lessonDialog').close();runAction(act);});a.append(b);});
     $('#lsNext').hidden=i>=LESSONS.length-1;
-    progress.seen[i]=true;writeJSON(PROG_KEY,progress);
+    progress.seen[L.id]=true;writeJSON(PROG_KEY,progress);
     openDlg($('#lessonDialog'));
   }
   $('#lsClose').addEventListener('click',()=>{$('#lessonDialog').close();if(room==='class')renderClass();if(room==='homeroom')renderHomeroom();});
@@ -4808,6 +4822,7 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'stress':setRoom('homeroom');setTimeout(()=>$('#hrStressTitle').scrollIntoView({behavior:'smooth',block:'center'}),60);return;
       case 'zones':return toPack('quick','#quickGrid');
       case 'check':return toPack('check');
+      case 'guide':return openGuide();
       case 'patterns':return toPack('check','#patterns');
       case 'plan':return toPack('edit');
       case 'thought':return openThoughts();

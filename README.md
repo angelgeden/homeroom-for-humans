@@ -11,7 +11,7 @@ Homeroom for Humans is emotional education for grown-ups: learn a skill, practic
 ## The rooms
 
 - **Homeroom.** A daily stress check-in, today's Recess, today's lessons and the Corners, with today's practice ready in the bar above the tabs.
-- **Class.** Season 1: Feelings 101. Ten short lessons, each with the idea, what it looks like in real life, and a small practice to try. Your progress is saved on the device.
+- **Class.** Season 1: Feelings 101. Ten short lessons in four units (Notice, Settle, Shift and Plan), plus a bonus lesson on burnout. Each one has the idea, what it looks like in real life, and a small practice to try. Your progress is saved on the device.
 - **Corners.** Places to practice. Inside: Meditation, Garden, Soft and Make. The Meditation corner has a Settle section plus wake-up breathwork, hand shapes (mudras) and a short flow for low-energy days, adapted from LifeForce Yoga's *Yoga for Your Mood* card deck. Step outside: **Recess**, movement that leaves the room, sorted by low, some or lots of energy, with a "how do you feel now?" check-in when you come back. No steps, goals or streaks.
 - **My Locker.** Your tools: zones, feelings check-in, patterns, thought log, Cope ahead, What I'll say, feel-good week, relationship check and skills.
 - **My Backpack.** My Safety Plan, described below.
