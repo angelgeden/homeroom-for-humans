@@ -2546,7 +2546,10 @@
     if(!pleasantFirst&&cores.length)groups.reverse();
     groups.forEach(([label,list,color])=>{box.append(node('div',{class:'feel-group'},label));list.forEach(x=>box.append(chip(x,ci.sens,null,color)));});
   }
-  const URGES_POS=['Smile or laugh','Connect with someone','Share it','Get moving','Take action','Make something','Savor it'];
+  // Positive urges. The emotion each one belongs to matches its "Common urge" in the emotion guide (FAM);
+  // urges for the emotions picked in step 1 move to the front.
+  const URGES_POS_FAM={'Smile or laugh':'Joy','Share it':'Joy','Savor it':'Joy','Get close':'Love','Show affection':'Love','Protect':'Love'};
+  const URGES_POS=['Smile or laugh','Share it','Savor it','Get close','Show affection','Protect','Connect with someone','Get moving','Take action','Make something'];
   const URGES_NEG=['Yell or argue','Swear','Say every thought','Shut down','Leave / escape','Isolate','Cry','Drink','Drive','Hurt myself'];
   const URGES_POS_SET=new Set(URGES_POS);
   const ci={cores:new Set(),feelings:new Set(),body:new Set(),sens:new Set(),urges:new Set(),touched:false,primary:'',fits:'',effective:''};
@@ -2599,7 +2602,8 @@
     };
     // Same order as the body sensations: positive first unless a hard feeling is picked.
     const cores=[...ci.cores],pleasantFirst=!cores.length||cores.every(k=>PLEASANT.has(k));
-    const groups=[['Positive',URGES_POS,'#2f8a6b'],['Difficult',URGES_NEG,null]];
+    const pos=[...URGES_POS].sort((a,b)=>Number(!ci.cores.has(URGES_POS_FAM[a]))-Number(!ci.cores.has(URGES_POS_FAM[b])));
+    const groups=[['Positive',pos,'#2f8a6b'],['Difficult',URGES_NEG,null]];
     if(!pleasantFirst)groups.reverse();
     groups.forEach(([label,list,color])=>{box.append(node('div',{class:'feel-group'},label));list.forEach(u=>box.append(chip(u,ci.urges,onToggle,color)));});
     box.append(node('div',{class:'feel-group'},'Or'));
