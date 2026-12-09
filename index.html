@@ -1172,14 +1172,14 @@
       <div class="check-card">
         <h2><span class="step">3</span> How strong is it?</h2>
         <div class="intensity">
-          <input type="range" id="intensity" min="0" max="10" step="1" value="5" aria-label="Intensity from 0 to 10">
+          <input type="range" id="intensity" min="0" max="10" step="1" value="0" aria-label="Intensity from 0 to 10">
           <output id="intensityOut" class="unset" for="intensity">Slide to rate</output>
         </div>
         <div class="scale-labels"><span>0 · barely there</span><span>5</span><span>10 · the most ever</span></div>
       </div>
       <div class="check-card">
         <h2><span class="step">4</span> Any urges?</h2>
-        <p class="sub">Noticing an urge isn't acting on it. Naming it gives you a choice.</p>
+        <p class="sub">Noticing an urge isn't acting on it. Naming it gives you a choice. Good feelings come with urges too.</p>
         <p class="learn-hint hidden" id="urgeHint"></p>
         <div class="chips" id="urgeChips" role="group" aria-label="Urges"></div>
         <label class="note"><span class="field-label">Anything else? (optional)</span><textarea id="checkNote" rows="2" placeholder="What happened, what I'm telling myself…"></textarea></label>
@@ -2546,7 +2546,9 @@
     if(!pleasantFirst&&cores.length)groups.reverse();
     groups.forEach(([label,list,color])=>{box.append(node('div',{class:'feel-group'},label));list.forEach(x=>box.append(chip(x,ci.sens,null,color)));});
   }
-  const URGES=['Yell or argue','Swear','Say every thought','Shut down','Leave / escape','Isolate','Cry','Drink','Drive','Hurt myself','None right now'];
+  const URGES_POS=['Smile or laugh','Connect with someone','Share it','Get moving','Take action','Make something','Savor it'];
+  const URGES_NEG=['Yell or argue','Swear','Say every thought','Shut down','Leave / escape','Isolate','Cry','Drink','Drive','Hurt myself'];
+  const URGES_POS_SET=new Set(URGES_POS);
   const ci={cores:new Set(),feelings:new Set(),body:new Set(),sens:new Set(),urges:new Set(),touched:false,primary:'',fits:'',effective:''};
 
   function chip(label,set,onToggle,color){
@@ -2557,7 +2559,7 @@
   }
   function renderCores(){
     const box=$('#coreChips');box.replaceChildren();
-    CORES.forEach(c=>box.append(chip(c.k,ci.cores,()=>{renderFeelings();renderSens();renderLearn();},c.c)));
+    CORES.forEach(c=>box.append(chip(c.k,ci.cores,()=>{renderFeelings();renderSens();renderUrges();renderLearn();},c.c)));
   }
   function renderFeelings(){
     const box=$('#feelingChips');box.replaceChildren();
@@ -2589,17 +2591,27 @@
   });
   function renderUrges(){
     const box=$('#urgeChips');box.replaceChildren();
-    URGES.forEach(u=>box.append(chip(u,ci.urges,label=>{
+    const onToggle=label=>{
       if(label==='None right now'&&ci.urges.has(label)){ci.urges.clear();ci.urges.add(label);}
       else if(label!=='None right now')ci.urges.delete('None right now');
       box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(ci.urges.has(b.textContent))));
       renderLearn();
-    })));
+    };
+    // Same order as the body sensations: positive first unless a hard feeling is picked.
+    const cores=[...ci.cores],pleasantFirst=!cores.length||cores.every(k=>PLEASANT.has(k));
+    const groups=[['Positive',URGES_POS,'#2f8a6b'],['Difficult',URGES_NEG,null]];
+    if(!pleasantFirst)groups.reverse();
+    groups.forEach(([label,list,color])=>{box.append(node('div',{class:'feel-group'},label));list.forEach(u=>box.append(chip(u,ci.urges,onToggle,color)));});
+    box.append(node('div',{class:'feel-group'},'Or'));
+    box.append(chip('None right now',ci.urges,onToggle));
   }
-  $('#intensity').addEventListener('input',e=>{ci.touched=true;const o=$('#intensityOut');o.textContent=e.target.value;o.classList.remove('unset');$('#checkMsg').classList.add('hidden');});
+  // The slider starts at 0. Any touch counts as a rating, so tapping it at 0 saves a 0.
+  const rateIntensity=()=>{ci.touched=true;const o=$('#intensityOut');o.textContent=$('#intensity').value;o.classList.remove('unset');$('#checkMsg').classList.add('hidden');};
+  ['input','change','pointerdown'].forEach(ev=>$('#intensity').addEventListener(ev,rateIntensity));
+  $('#intensity').addEventListener('keydown',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key))rateIntensity();});
   function resetCheckForm(){
     ['cores','feelings','body','sens','urges'].forEach(k=>ci[k].clear());ci.touched=false;ci.primary='';ci.fits='';ci.effective='';
-    $('#intensity').value=5;const o=$('#intensityOut');o.textContent='Slide to rate';o.classList.add('unset');
+    $('#intensity').value=0;const o=$('#intensityOut');o.textContent='Slide to rate';o.classList.add('unset');
     $('#checkNote').value='';renderCores();renderFeelings();renderBody();renderUrges();renderLearn();
   }
   function suggestZone(c){
@@ -2665,6 +2677,11 @@
       card.append(node('h3',{},'Support is one tap away'));
       if(c.urges.includes('Hurt myself')){const cs=crisisSummary();card.append(node('p',{},'Thank you for being honest with yourself about that urge. You deserve support right now. Please reach out'+(cs.support?': '+cs.support:'')+', or call '+cs.emergency+' if you are in danger.'));}
       card.append(crisisButtons());
+    }
+    const good=c.urges.filter(u=>URGES_POS_SET.has(u));
+    if(good.length&&z!=='red'&&!c.urges.includes('Hurt myself')){
+      card.append(node('h3',{},'Lean into the good'));
+      card.append(node('p',{},'Good feelings have urges too: '+good.join(', ').toLowerCase()+'. Acting on them helps the feeling grow and last. Go ahead and do one now.'));
     }
     learnResult(c,card);
     const safe=plan.zones[z].safe.trim();
