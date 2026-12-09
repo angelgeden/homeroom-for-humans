@@ -798,7 +798,6 @@
     /* ---------- shell ---------- */
     body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
     body.in-room #main{display:none!important}
-    body.in-room.has-mini{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
     .beta-bar{background:#F2B33D;color:#1F1D1A;font-size:.8rem;font-weight:600;text-align:center;padding:6px 12px;line-height:1.35}
     h1.brand-title{display:flex;align-items:center;gap:.28em}
     .locker-mark{flex:0 0 auto;width:.82em;height:.82em;border-radius:.2em}
@@ -909,12 +908,6 @@
     .feel3 button{height:46px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
     .fine{font-size:.78rem;color:var(--muted);line-height:1.45;margin:10px 0 0}
     .room-foot{font-size:.8rem;color:var(--muted);line-height:1.5;margin:0}
-    /* mini player */
-    .mini{position:fixed;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:34;height:62px;border-radius:14px;background:rgba(44,44,46,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;gap:12px;padding:0 6px 0 10px;box-shadow:0 8px 24px rgba(0,0,0,.4);color:#FFFFFF;border:0;font:inherit;text-align:left;cursor:pointer;max-width:620px;margin:0 auto}
-    .mini[hidden]{display:none}
-    .mini .art{width:42px;height:42px;border-radius:8px;flex:0 0 auto}
-    .mini .t{flex:1 1 auto;min-width:0}.mini b{display:block;font-size:.95rem;font-weight:600}.mini small{display:block;font-size:.8rem;color:#AEAEB2}
-    .mini .go{width:44px;height:44px;display:grid;place-items:center}
     /* tab bar */
     .room-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--tabbar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
     .room-nav button{background:transparent;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:52px;font:inherit;font-size:.66rem;font-weight:600;cursor:pointer}
@@ -980,6 +973,12 @@
     .announce .an-wx.add{color:var(--accent);font-weight:600}
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .announce .an-wx.add{color:var(--accent-ink,#F2B33D)}}
     :root[data-theme="dark"] .announce .an-wx.add{color:var(--accent-ink,#F2B33D)}
+    .announce .an-practice{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 0 0;border:0;border-top:.5px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px}
+    .announce .an-practice .art{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+    .announce .an-practice .t{flex:1 1 auto;min-width:0}
+    .announce .an-practice b{display:block;font-size:1rem;font-weight:600;line-height:1.3}
+    .announce .an-practice small{display:block;font-size:.8rem;color:var(--muted)}
+    .announce .an-practice .go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#FFFFFF;flex:0 0 auto}
     .joke-punch{margin-top:6px!important;font-weight:500!important;min-height:0!important}
     #jokeSetup{min-height:64px!important}
     .joke-add{margin-top:14px}.joke-add summary{cursor:pointer;font-weight:600;color:var(--accent)}
@@ -1039,7 +1038,7 @@
     .kept .t{flex:1 1 auto;min-width:0;font-size:.98rem;line-height:1.4}
     .kept .t small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
     .kept button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;padding:0 4px}
-    @media print{.room-nav,.help-pill,.room-view,.beta-bar,.mini,.player{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
+    @media print{.room-nav,.help-pill,.room-view,.beta-bar,.player{display:none!important}body.in-room #main{display:block!important}body{padding-bottom:0!important}}
     /* Angel Hand handwriting: notes from Angel, the joke jar and morning announcements.
        Safety plan, forms, buttons and help text stay in the regular fonts so they're easy to read. */
     :root{--font-hand:'Angel Hand','Bradley Hand','Segoe Print',cursive}
@@ -1271,6 +1270,11 @@
       <p class="an-setup" id="anSetup"></p>
       <p class="an-punch" id="anPunch" hidden></p>
       <div class="an-actions"><button type="button" class="btn primary" id="anTell">Tell me</button><button type="button" class="btn" id="anJar">Joke jar</button></div>
+      <button type="button" class="an-practice" id="anPractice">
+        <span class="art" id="anPracArt" aria-hidden="true"></span>
+        <span class="t"><small>Today's suggested practice</small><b id="anPracTitle"></b><small id="anPracMeta"></small></span>
+        <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
+      </button>
     </div>
 
     <div class="card">
@@ -1415,12 +1419,6 @@
     </div>
   </section>
 </div>
-
-<button type="button" class="mini" id="mini" hidden aria-label="Start today's practice">
-  <span class="art" id="miniArt"></span>
-  <span class="t"><b id="miniTitle">Breathe with me</b><small id="miniSub">Today's practice</small></span>
-  <span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
-</button>
 
 <nav class="room-nav" aria-label="Rooms">
   <button type="button" data-room="homeroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 7h6M9 10h6M9 13h6M14.5 16.5v2"/></svg>Homeroom</button>
@@ -4461,7 +4459,6 @@
     if(r==='class')renderClass();
     if(r==='recess')renderRecess();
     if(r==='locker'){$('#lockerRel').hidden=!!prefs.relOff;renderKept();}
-    renderMini();
     try{localStorage.setItem(ROOM_KEY,r);}catch(e){}
     try{history.replaceState(null,'','#'+r);}catch(e){}
     if(focusTop)window.scrollTo(0,0);
@@ -4469,15 +4466,6 @@
   function toPack(view,target){
     setRoom('backpack');setView(view);
     if(target){const el=$(target);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);}
-  }
-  function renderMini(){
-    const m=$('#mini'),show=room!=='backpack';
-    m.hidden=!show;document.body.classList.toggle('has-mini',show);
-    if(!show)return;
-    const k=room==='recess'?todayRecess():todayPractice(),P=PRACTICES[k],C=CORNERS[P.corner];
-    $('#miniArt').style.background=C.color;$('#miniTitle').textContent=P.title;
-    $('#miniSub').textContent=(room==='recess'?'Today\'s recess':'Today\'s practice')+' · '+P.min+' min';
-    m.onclick=()=>runAction(k);
   }
   function renderHomeroom(){
     renderAnnouncements();
@@ -4713,6 +4701,11 @@ $('#plText').textContent=pCur.steps[pIdx];
     paintWhen();paintWx();refreshWx(false);
     const j=JOKES[dayIndex(JOKES.length)];
     $('#anSetup').textContent=j[0];$('#anPunch').textContent=j[1];$('#anPunch').hidden=true;$('#anTell').hidden=false;
+    const pk=todayPractice(),P=PRACTICES[pk],C=CORNERS[P.corner];
+    $('#anPracArt').style.background=C.color;$('#anPracTitle').textContent=P.title;
+    $('#anPracMeta').textContent=C.name+' · '+P.min+' min';
+    $('#anPractice').setAttribute('aria-label','Start today\'s suggested practice: '+P.title+', '+P.min+' minutes');
+    $('#anPractice').onclick=()=>runAction(pk);
   }
   $('#anTell').addEventListener('click',()=>{$('#anPunch').hidden=false;$('#anTell').hidden=true;});
   $('#anJar').addEventListener('click',openJokes);
