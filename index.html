@@ -1549,7 +1549,7 @@
     <button type="button" class="main-btn" id="plNext">Next</button>
     <button type="button" id="plSkip" aria-label="Next step"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
   </div>
-  <p class="foot">Stop anytime. Keeping your eyes open is always fine.</p>
+  <p class="foot" id="plFoot">Stop anytime. Go at your own pace.</p>
 </div>
 <div id="breathe" class="hidden" role="dialog" aria-modal="true" aria-label="Breathe with me">
   <div class="bmodes" role="group" aria-label="Breathing pattern">
@@ -4084,7 +4084,7 @@
       'Be still. Feel your arms and palms. Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
     ly_buzz:{title:'Notice the buzz',sub:'After any wake-up practice',corner:'meditation',min:1,steps:[
       'Use this after any wake-up practice.',
-      'Let your eyes go soft or close. Notice your face. Any warmth or glow? What about your lips?',
+      'Let your eyes go soft. If you\'re sitting or lying down, you can close them. Notice your face. Any warmth or glow? What about your lips?',
       'Notice your palms, left and then right. Any tingling? Do your fingertips feel fizzy?',
       'Notice whether your energy feels like it reaches a little past your skin.',
       'Ground yourself: breathe in from your feet to the top of your head, thinking "I am." Breathe out back down to your feet, thinking "here."']},
@@ -4179,7 +4179,7 @@
       'To finish, let go, slide your hands under your seat with palms down, and slowly lower your legs to the floor with one long "lam." Bent knees are fine.',
       'Notice how far your energy seems to reach past your body.']},
     ly_return:{title:'Returning to center',sub:'Come back gently',corner:'meditation',min:3,steps:[
-      'Still lying down, let your breath get a little deeper through your nose.',
+      'Lie on your back, or stay there if you just finished the flow. Let your breath get a little deeper through your nose.',
       'Breathe your intention, maybe the one from Power centering, into your heart. Let your chest widen with it for a few breaths.',
       'Breathe it in from your feet to the top of your head. Breathe it out back down to your feet.',
       'Start to stretch. Reach your arms overhead and notice your strength. Then hug your knees in and rock side to side to rub your lower back.',
@@ -4207,7 +4207,7 @@
       'Notice one sound from outside and one color you can see.',
       'Stay as long as you like. Morning light can help your body find its rhythm.']},
     skywatch:{title:'Watch the sky',sub:'Clouds, colors, stars',corner:'garden',min:3,steps:[
-      'Look up at the sky from outside or through a window.',
+      'Look up at the sky from outside or through a window. Never look straight at the sun.',
       'Watch one cloud, or one patch of color, for a full minute. Notice how it slowly changes.',
       'If it\'s night, look for the moon or one star.',
       'Notice how big the sky is. Your worries can feel a little smaller next to it.',
@@ -4317,7 +4317,7 @@
       'Let your hands rest. Notice how your neck and shoulders feel now.']},
     sky:{title:'Find the sky',sub:'A window works',corner:'recess',energy:'low',min:2,steps:[
       'Go to a window or step outside.',
-      'Look up and find the sky. Notice its color and any clouds.',
+      'Look up and find the sky, away from the sun. Notice its color and any clouds.',
       'Take three slow breaths while you look.',
       'Notice one thing that\'s far away. Let your eyes rest there for a moment.']},
     stretch:{title:'Stretch break',sub:'Seated or standing',corner:'recess',energy:'low',min:3,steps:[
@@ -4582,6 +4582,18 @@
     ly_return:'<circle cx="48" cy="144" r="11"/><path d="M60 146 H142 L186 148 M58 140 L12 128 M58 146 L14 140"/><path class="t" d="M120 120 Q130 110 140 120"/><path class="g" d="M14 160 H186"/>'
   };
   // practice player
+  /* Footer line under the controls. It has to fit what the person is doing: "eyes open is fine" only makes sense where closing them is an option. */
+  const FOOT={
+    still:'Stop anytime. Keeping your eyes open is always fine.',
+    wake:'Stop anytime. If you feel dizzy or worse, rest and breathe normally.',
+    move:'Stop anytime. Ease off if anything pinches or hurts.',
+    out:'Slow down or stop anytime. Keep your eyes up and stay aware of what\'s around you.',
+    gentle:'Stop anytime. Go at your own pace.'
+  };
+  const FOOT_OF={ly_sun:'wake',ly_bellows:'wake',ly_joy:'wake',ly_pull:'wake',ly_power:'wake',
+    chestopener:'move',ly_warm:'move',ly_star:'move',ly_goddess:'move',ly_warrior:'move',ly_bridge:'move',ly_rock:'move',ly_baby:'move',
+    childpose:'move',heartopener:'move',notice:'gentle',birds:'still',walk:'out',brisk:'out',sky:'gentle'};
+  function footFor(k,p){return FOOT[FOOT_OF[k]||(p.corner==='meditation'?'still':p.corner==='recess'?'move':'gentle')];}
   let pCur=null,pKey='',pIdx=0,pFocus=null;
   function openPractice(k){
     pKey=k;pCur=PRACTICES[k];pIdx=0;const C=CORNERS[pCur.corner];
@@ -4589,7 +4601,7 @@
     const im=$('#plImg');im.src='images/'+C.img+'.webp';im.alt=C.alt;
     const fg=$('#plFig'),hasFig=!!FIGS[k];fg.toggleAttribute('hidden',!hasFig);im.hidden=hasFig;fg.innerHTML=hasFig?FIGS[k]:'';
     fg.setAttribute('aria-label',hasFig?'Line drawing: '+pCur.title:'');$('#plArt').classList.toggle('has-fig',hasFig);
-    $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;
+    $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;$('#plFoot').textContent=footFor(k,pCur);
     pFocus=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';renderPractice();$('#plNext').focus();
   }
   function closePractice(){$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();}
