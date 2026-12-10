@@ -172,6 +172,22 @@
     .chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
     .core .chip{font-size:1rem;padding:10px 17px;border-color:color-mix(in srgb,var(--c) 45%,#fff);color:var(--c)}
     .core .chip[aria-pressed="true"]{color:#fff}
+    .wheel-link{display:block;width:100%;text-align:left;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;font-size:.92rem;padding:2px 0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .wheel-wrap{max-width:460px;margin:4px auto 0}
+    #wheelSvg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    #wheelSvg .wedge{cursor:pointer;outline:none}
+    #wheelSvg .wedge path{stroke:var(--paper,#fff);stroke-width:1.2;transition:fill-opacity .15s}
+    #wheelSvg .wedge:focus-visible path{stroke:var(--ink);stroke-width:2.5}
+    #wheelSvg text{pointer-events:none;font-family:inherit}
+    #wheelSvg .feel text{fill:var(--ink)}
+    #wheelSvg .feel path{fill-opacity:.28}
+    #wheelSvg .feel[aria-pressed="true"] path{fill-opacity:1}
+    #wheelSvg .feel[aria-pressed="true"] text{fill:#fff;font-weight:800}
+    #wheelSvg .fam text,#wheelSvg .hub text{fill:#fff;font-weight:800}
+    #wheelSvg .fade{animation:wheelIn .22s ease-out}
+    @keyframes wheelIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){#wheelSvg .fade{animation:none}}
+    .wheel-info{min-height:1.4em;margin:8px 0 4px;color:var(--muted);font-size:.92rem;text-align:center}
     .feel-group{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 6px;width:100%}
     .body-wrap{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start}
     #bodyMap{width:100%;height:auto}
@@ -1139,6 +1155,7 @@
       <div class="check-card">
         <h2><span class="step">1</span> What am I feeling?</h2>
         <p class="sub">Pick the emotion family that fits best. Pick more than one if they're mixed, or "Not sure." Then tap any feelings that fit.</p>
+        <button type="button" class="wheel-link" id="wheelCheckBtn"><span aria-hidden="true">🎡</span> Can't find the word? Try the feelings wheel</button>
         <div class="chips core" id="coreChips" role="group" aria-label="Emotion families"></div>
         <div id="famInfo"></div>
         <div class="chips" id="feelingChips" role="group" aria-label="Feelings"></div>
@@ -1403,6 +1420,7 @@
       <div class="group">
         <button type="button" class="row" data-go="zones"><span class="ico" style="background:#30A14E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg></span><span class="t"><b>My zones</b><small>What helps in green, yellow and red</small></span><span class="chev">›</span></button>
         <button type="button" class="row" data-go="check"><span class="ico" style="background:#D9628E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="t"><b>Feelings check-in</b><small>Name it, notice it, find what helps</small></span><span class="chev">›</span></button>
+        <button type="button" class="row" data-go="wheel"><span class="ico" style="background:#7A5BB5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/></svg></span><span class="t"><b>Feelings wheel</b><small>Find the word for what you feel</small></span><span class="chev">›</span></button>
         <button type="button" class="row" data-go="patterns"><span class="ico" style="background:#2F6FA8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></span><span class="t"><b>My patterns</b><small>The last 30 days</small></span><span class="chev">›</span></button>
       </div>
     </div>
@@ -1771,6 +1789,17 @@
     <div class="dialog-actions"><span></span><button type="button" class="btn primary" id="guideClose">Close</button></div>
   </form>
 </dialog>
+<dialog id="wheelDialog" aria-labelledby="wheelTitle" class="wide">
+  <form method="dialog">
+    <h2 id="wheelTitle">Feelings wheel</h2>
+    <p id="wheelSub">Start in the middle with the emotion family, then move out to a more exact word. Tap a family to zoom in.</p>
+    <div class="wheel-wrap"><svg id="wheelSvg" viewBox="-210 -210 420 420" role="group" aria-label="Feelings wheel"></svg></div>
+    <p id="wheelInfo" class="wheel-info" aria-live="polite"></p>
+    <div id="wheelPicked" class="chips" aria-label="Feelings you picked"></div>
+    <p class="tiny" style="margin-top:12px">Inspired by the feelings wheel Gloria Willcox shared in 1982. These families and words match the ones in your check-in. For a bigger wheel with more words, visit <a href="https://www.feelingswheel.com" target="_blank" rel="noopener">feelingswheel.com</a>.</p>
+    <div class="dialog-actions"><button type="button" class="btn" id="wheelClose">Close</button><button type="button" class="btn primary" id="wheelUse">Add to my check-in</button></div>
+  </form>
+</dialog>
 <dialog id="skillsDialog" aria-labelledby="skillsTitle" class="wide">
   <form method="dialog">
     <h2 id="skillsTitle">Skills library</h2>
@@ -1832,6 +1861,7 @@
       <button type="button" id="feelBtn"><span class="ic" aria-hidden="true">🌿</span><span><b>My feel-good week</b><small>Soothing things that keep my green zone strong</small></span></button>
       <button type="button" id="relBtn"><span class="ic" aria-hidden="true">🤍</span><span><b>Relationship check</b><small>Reflect on how a relationship is going for me</small></span></button>
       <button type="button" id="guideToolBtn"><span class="ic" aria-hidden="true">📚</span><span><b>Emotion guide</b><small>What each emotion is for and what helps</small></span></button>
+      <button type="button" id="wheelToolBtn"><span class="ic" aria-hidden="true">🎡</span><span><b>Feelings wheel</b><small>Find the word for what you feel</small></span></button>
     </div>
     <div class="dialog-actions"><span></span><button type="button" class="btn primary" id="toolsClose">Close</button></div>
   </form>
@@ -3025,6 +3055,95 @@
   }
   $('#guideClose').addEventListener('click',()=>$('#guideDialog').close());
   $('#guideBtn').addEventListener('click',()=>openGuide());
+  // ----- Feelings wheel (original layout; the families and words are the check-in's own CORES)
+  const WHEEL_NS='http://www.w3.org/2000/svg';
+  const wsv=(tag,attrs={},txt)=>{const e=document.createElementNS(WHEEL_NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
+  const wheel={focus:'',cores:new Set(),feelings:new Set()};
+  const WHEEL_FAMS=()=>CORES.filter(c=>!c.extra&&c.f.length);
+  const wheelPolar=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)];
+  function arcPath(r0,r1,a0,a1){
+    const big=a1-a0>Math.PI?1:0,f=n=>n.toFixed(2);
+    if(a1-a0>=Math.PI*2-1e-6){ // full ring
+      return `M0 ${f(-r1)}A${r1} ${r1} 0 1 1 0 ${f(r1)}A${r1} ${r1} 0 1 1 0 ${f(-r1)}Z`+(r0?`M0 ${f(-r0)}A${r0} ${r0} 0 1 0 0 ${f(r0)}A${r0} ${r0} 0 1 0 0 ${f(-r0)}Z`:'');
+    }
+    const [x0,y0]=wheelPolar(r1,a0),[x1,y1]=wheelPolar(r1,a1),[x2,y2]=wheelPolar(r0,a1),[x3,y3]=wheelPolar(r0,a0);
+    return `M${f(x0)} ${f(y0)}A${r1} ${r1} 0 ${big} 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`+(r0?`A${r0} ${r0} 0 ${big} 0 ${f(x3)} ${f(y3)}Z`:'Z');
+  }
+  // Text laid along the radius, flipped on the left half so it always reads left to right.
+  function radialText(label,r0,r1,a,maxSize,arcRoom){
+    const len=Math.max(label.length,3),room=(r1-r0)-10;
+    const size=Math.max(5,Math.min(maxSize,room/(len*.56),arcRoom*.8));
+    const mid=(r0+r1)/2,[x,y]=wheelPolar(mid,a);let deg=a*180/Math.PI-90;
+    if(a>Math.PI)deg+=180;
+    return wsv('text',{x:0,y:0,transform:`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)})`,'text-anchor':'middle','dominant-baseline':'central','font-size':size.toFixed(2)},label);
+  }
+  function wedge(cls,label,color,r0,r1,a0,a1,pressed,onTap,maxSize){
+    const g=wsv('g',{class:'wedge '+cls,role:'button',tabindex:'0','aria-label':label});
+    if(pressed!=null)g.setAttribute('aria-pressed',String(pressed));
+    g.append(wsv('path',{d:arcPath(r0,r1,a0,a1),fill:color}));
+    const span=a1-a0,arcRoom=Math.min(span,Math.PI)*(r0+r1)/2;
+    g.append(radialText(label,r0,r1,(a0+a1)/2,maxSize,arcRoom));
+    g.addEventListener('click',onTap);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap();}});
+    return g;
+  }
+  function toggleWheelFeeling(c,f){
+    if(wheel.feelings.has(f)){
+      wheel.feelings.delete(f);
+      if(!c.f.some(x=>wheel.feelings.has(x)))wheel.cores.delete(c.k);
+    }else{wheel.feelings.add(f);wheel.cores.add(c.k);}
+    renderWheel();
+  }
+  function renderWheel(){
+    const svg=$('#wheelSvg');svg.replaceChildren();
+    const layer=wsv('g',{class:'fade'});svg.append(layer);
+    const fams=WHEEL_FAMS(),T=Math.PI*2;
+    if(!wheel.focus){
+      const step=T/fams.length;
+      fams.forEach((c,i)=>{
+        const a0=i*step,a1=a0+step,fs=step/c.f.length;
+        layer.append(wedge('fam',c.k,c.c,46,112,a0,a1,null,()=>{wheel.focus=c.k;renderWheel();},12));
+        c.f.forEach((f,j)=>layer.append(wedge('feel',f,c.c,112,206,a0+j*fs,a0+(j+1)*fs,wheel.feelings.has(f),()=>toggleWheelFeeling(c,f),8)));
+      });
+      const hub=wsv('g',{class:'hub'});hub.append(wsv('circle',{r:46,fill:'#3A3A3C'}),wsv('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':11},'I feel…'));
+      layer.append(hub);
+      $('#wheelInfo').textContent=wheel.feelings.size?'':'Tap a word that fits, or tap a family to zoom in.';
+    }else{
+      const c=FAM[wheel.focus],fs=T/c.f.length;
+      c.f.forEach((f,j)=>layer.append(wedge('feel',f,c.c,66,206,j*fs,(j+1)*fs,wheel.feelings.has(f),()=>toggleWheelFeeling(c,f),15)));
+      const back=()=>{wheel.focus='';renderWheel();};
+      const hub=wsv('g',{class:'wedge hub',role:'button',tabindex:'0','aria-label':'Back to all families'});
+      hub.append(wsv('circle',{r:66,fill:c.c}),wsv('text',{y:-7,'text-anchor':'middle','dominant-baseline':'central','font-size':15},c.k),wsv('text',{y:14,'text-anchor':'middle','dominant-baseline':'central','font-size':10.5,'font-weight':600},'‹ all families'));
+      hub.addEventListener('click',back);
+      hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();back();}});
+      layer.append(hub);
+      $('#wheelInfo').textContent=c.fn||'';
+    }
+    const picked=$('#wheelPicked');picked.replaceChildren();
+    fams.forEach(c=>c.f.filter(f=>wheel.feelings.has(f)).forEach(f=>{
+      const b=node('button',{type:'button',class:'chip','aria-pressed':'true','aria-label':'Remove '+f},f+' ×');
+      b.style.setProperty('--c',c.c);
+      b.addEventListener('click',()=>toggleWheelFeeling(c,f));
+      picked.append(b);
+    }));
+    $('#wheelUse').disabled=!wheel.feelings.size;
+  }
+  function openWheel(){
+    wheel.focus='';wheel.cores=new Set(ci.cores);wheel.feelings=new Set(ci.feelings);
+    renderWheel();showDlg($('#wheelDialog'));
+  }
+  $('#wheelClose').addEventListener('click',()=>$('#wheelDialog').close());
+  $('#wheelUse').addEventListener('click',()=>{
+    $('#wheelDialog').close();
+    wheel.cores.forEach(k=>ci.cores.add(k));wheel.feelings.forEach(f=>ci.feelings.add(f));
+    // feelings taken off in the wheel come off the check-in too
+    CORES.forEach(c=>c.f.forEach(f=>{if(!wheel.feelings.has(f))ci.feelings.delete(f);}));
+    toPack('check');
+    renderCores();renderFeelings();renderSens();renderUrges();renderLearn();
+    notify(wheel.feelings.size===1?'Added 1 feeling to your check-in.':`Added ${wheel.feelings.size} feelings to your check-in.`);
+    setTimeout(()=>$('#coreChips').scrollIntoView({behavior:'smooth',block:'center'}),80);
+  });
+  $('#wheelCheckBtn').addEventListener('click',openWheel);
   $('#setGuide').addEventListener('click',()=>{$('#settingsDialog').close();openGuide();});
   $('#setLearn').addEventListener('change',e=>{prefs.learn=e.target.checked;savePrefs();renderLearn();});
   $('#intensity').addEventListener('input',renderLearn);
@@ -3759,6 +3878,7 @@
   // each tool opens its own screen; close the drawer behind it
   $('#toolList').addEventListener('click',e=>{if(e.target.closest('button'))$('#toolsDialog').close();});
   $('#guideToolBtn').addEventListener('click',()=>$('#guideBtn').click());
+  $('#wheelToolBtn').addEventListener('click',openWheel);
 
   // =====================================================================
   //  Cope ahead (with "What I'll say")
@@ -4849,6 +4969,7 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'zones':return toPack('quick','#quickGrid');
       case 'check':return toPack('check');
       case 'guide':return openGuide();
+      case 'wheel':return openWheel();
       case 'patterns':return toPack('check','#patterns');
       case 'plan':return toPack('edit');
       case 'thought':return openThoughts();
