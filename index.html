@@ -4778,19 +4778,35 @@
     $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;$('#plFoot').textContent=footFor(k,pCur);
     pFocus=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';renderPractice();$('#plNext').focus();
   }
-  function closePractice(){$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();}
+  function closePractice(){stopPoseTimer();$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();}
   // Angel's own pose illustrations (images/yoga-NN.webp, numbered like the card deck).
-  // A string covers every step; an array picks per step, and null there falls back to the line drawing.
-  const POSE_IMG={ly_warm:[null,null,null,'16','16','16','16'],ly_star:'17',ly_goddess:['18a','18b','18a','18b','18a','18a'],
-    ly_warrior:'19',ly_bridge:'20',ly_rock:'21',ly_baby:'22',restpose:'23',ly_return:'24'};
+  // A string covers every step. An array picks one per step: null there falls back to the line
+  // drawing, and a nested array takes turns (for steps that move back and forth, like rocking).
+  const POSE_IMG={
+    ly_kali:['13a','13a','13a','13b'],
+    ly_center:'15',
+    ly_warm:['16a','16a','16b','16c','16','16d','16c'],
+    ly_star:'17',
+    ly_goddess:['18a','18b','18a',['18b','18a'],'18a','18a'],
+    ly_warrior:'19',
+    ly_bridge:['20a','20a','20b','20a',['20a','20b'],'20a'],
+    ly_rock:['21a','21a',['21b','21c'],['21b','21c'],'23','23'],
+    ly_baby:'22',
+    restpose:'23',
+    ly_return:['23','23','23',['24a','21a'],'23','23','24']};
+  let poseTimer=0;
+  function stopPoseTimer(){clearInterval(poseTimer);poseTimer=0;}
   function renderArt(k,i){
+    stopPoseTimer();
     const C=CORNERS[pCur.corner],im=$('#plImg'),fg=$('#plFig');
     const pi=POSE_IMG[k],pose=Array.isArray(pi)?pi[i]:pi;
-    const hasFig=!pose&&!!FIGS[k];
-    const src='images/'+(pose?'yoga-'+pose:C.img)+'.webp';
-    if(im.getAttribute('src')!==src)im.src=src;
-    im.alt=pose?'Angel in '+pCur.title.toLowerCase():C.alt;
-    im.classList.toggle('pose-img',!!pose);
+    const seq=Array.isArray(pose)?pose:pose?[pose]:[];
+    const hasFig=!seq.length&&!!FIGS[k];
+    const show=n=>{const src='images/'+(seq.length?'yoga-'+seq[n]:C.img)+'.webp';if(im.getAttribute('src')!==src)im.src=src;};
+    show(0);
+    if(seq.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let n=0;poseTimer=setInterval(()=>{n=(n+1)%seq.length;show(n);},1600);}
+    im.alt=seq.length?'Angel in '+pCur.title.toLowerCase():C.alt;
+    im.classList.toggle('pose-img',!!seq.length);
     fg.toggleAttribute('hidden',!hasFig);im.hidden=hasFig;fg.innerHTML=hasFig?FIGS[k]:'';
     fg.setAttribute('aria-label',hasFig?'Line drawing: '+pCur.title:'');$('#plArt').classList.toggle('has-fig',hasFig);
   }
