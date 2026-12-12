@@ -181,6 +181,7 @@
     #wheelSvg text{pointer-events:none;font-family:inherit}
     #wheelSvg .feel text{fill:var(--ink)}
     #wheelSvg .feel path{fill-opacity:.28}
+    #wheelSvg .feel.mid path{fill-opacity:.55}
     #wheelSvg .feel[aria-pressed="true"] path{fill-opacity:1}
     #wheelSvg .feel[aria-pressed="true"] text{fill:#fff;font-weight:800}
     #wheelSvg .fam text,#wheelSvg .hub text{fill:#fff;font-weight:800}
@@ -1793,11 +1794,11 @@
 <dialog id="wheelDialog" aria-labelledby="wheelTitle" class="wide">
   <form method="dialog">
     <h2 id="wheelTitle">Feelings wheel</h2>
-    <p id="wheelSub">Start in the middle with the emotion family, then move out to a more exact word. Tap a family to zoom in.</p>
+    <p id="wheelSub">Start in the middle with one of six big emotions. Move out for a closer word, then out again for the most exact one.</p>
     <div class="wheel-wrap"><svg id="wheelSvg" viewBox="-210 -210 420 420" role="group" aria-label="Feelings wheel"></svg></div>
     <p id="wheelInfo" class="wheel-info" aria-live="polite"></p>
     <div id="wheelPicked" class="chips" aria-label="Feelings you picked"></div>
-    <p class="tiny" style="margin-top:12px">Inspired by the feelings wheel Gloria Willcox shared in 1982. These families and words match the ones in your check-in. For a bigger wheel with more words, visit <a href="https://www.feelingswheel.com" target="_blank" rel="noopener">feelingswheel.com</a>.</p>
+    <p class="tiny" style="margin-top:12px">Inspired by the feelings wheel Gloria Willcox shared in 1982. Every word here is also in your check-in.</p>
     <div class="dialog-actions"><button type="button" class="btn" id="wheelClose">Close</button><button type="button" class="btn primary" id="wheelUse">Add to my check-in</button></div>
   </form>
 </dialog>
@@ -2550,10 +2551,60 @@
       body:'Tight chest, racing thoughts, on alert.',
       urge:'Control, check up on, guard, or accuse.',
       opp:'Let go of controlling. Share the relationship rather than guarding it, and talk about your fear calmly.'},
+    {k:'Surprise',c:'#0e7490',f:['Startled','Shocked','Confused','Amazed','Curious'],
+      fn:'Grabs your attention when something unexpected happens, so you can take it in and figure out what it means.',
+      body:'Wide eyes, raised eyebrows, a quick breath in, a jolt or a moment of stillness.',
+      urge:'Stop, stare, gasp, or ask questions.',
+      opp:'Surprise passes fast. Take a breath, get your bearings, and notice which feeling comes next. Surprise often turns into joy, fear or anger.'},
     {k:'Not sure',c:'#4b5563',extra:true,f:[],
       fn:'That\'s okay. Emotions often show up in the body before we can name them. Try step 2 first, then come back.'}
   ];
   const FAM=Object.fromEntries(CORES.map(c=>[c.k,c]));
+  // Feelings wheel: six big emotions in the middle, then more exact words, then the most exact.
+  // Our own words. Each middle word names the check-in family it belongs to, and every wheel
+  // word is added to that family's list below so the wheel and the check-in always match.
+  const WHEEL=[
+    {k:'Joy',c:'#946200',mids:[
+      ['Happy','Joy',['Cheerful','Playful','Grateful']],
+      ['Proud','Joy',['Confident','Accomplished','Brave']],
+      ['Peaceful','Joy',['Content','Relieved','Calm']],
+      ['Hopeful','Joy',['Excited','Optimistic','Inspired']],
+      ['Loved','Love',['Close','Tender','Safe with someone']]]},
+    {k:'Sadness',c:'#3d6fb3',mids:[
+      ['Lonely','Sadness',['Isolated','Homesick','Unseen']],
+      ['Hurt','Sadness',['Disappointed','Heartbroken','Let down']],
+      ['Down','Sadness',['Discouraged','Empty','Depleted']],
+      ['Grieving','Sadness',['Missing someone','Lost','Heavy-hearted']],
+      ['Guilty','Guilt',['Regretful','Remorseful','Sorry']],
+      ['Ashamed','Shame',['Embarrassed','Unworthy','Inadequate']]]},
+    {k:'Fear',c:'#7a5bb5',mids:[
+      ['Anxious','Fear',['Nervous','Worried','On edge']],
+      ['Overwhelmed','Fear',['Panicky','Stressed','Frozen']],
+      ['Insecure','Fear',['Unsure','Small','Out of place']],
+      ['Scared','Fear',['Terrified','Dread','Unsafe']],
+      ['Jealous','Jealousy',['Threatened','Possessive','Suspicious']]]},
+    {k:'Anger',c:'#b93a3a',mids:[
+      ['Frustrated','Anger',['Irritated','Annoyed','Impatient']],
+      ['Resentful','Anger',['Bitter','Wronged','Fed up']],
+      ['Furious','Anger',['Furious / rage','Hostile','Explosive']],
+      ['Defensive','Anger',['Criticized','Guarded','Disrespected']],
+      ['Envious','Envy',['Comparing myself','Left out','Inferior']]]},
+    {k:'Disgust',c:'#5d7a2a',mids:[
+      ['Grossed out','Disgust',['Repulsed','Revolted','Nauseated']],
+      ['Disapproving','Disgust',['Judgmental','Contempt','Disdain']],
+      ['Appalled','Disgust',['Horrified','Offended','Disturbed']],
+      ['Turned off','Disgust',['Put off','Uncomfortable','Done with it']]]},
+    {k:'Surprise',c:'#0e7490',mids:[
+      ['Startled','Surprise',['Shocked','Jumpy','Caught off guard']],
+      ['Confused','Surprise',['Puzzled','Mixed up','Torn']],
+      ['Amazed','Surprise',['Astonished','In awe','Moved']],
+      ['Curious','Surprise',['Interested','Intrigued','Eager']]]}
+  ];
+  const WHEEL_FAM={}; // word -> check-in family
+  WHEEL.forEach(core=>core.mids.forEach(([m,fam,outs])=>[m,...outs].forEach(w=>{
+    WHEEL_FAM[w]=fam;
+    const f=FAM[fam]&&FAM[fam].f;if(f&&!f.includes(w))f.push(w);
+  })));
   const PLEASANT=new Set(['Joy','Love']);
   const CONCEPTS=[
     ['Primary and secondary emotions','The primary emotion is your first reaction to what happened. Secondary emotions are reactions to that feeling, like feeling ashamed that you got angry, or anxious about feeling sad. They can pile on and make everything feel bigger. Naming the one underneath helps you choose what will actually help.'],
@@ -3056,11 +3107,10 @@
   }
   $('#guideClose').addEventListener('click',()=>$('#guideDialog').close());
   $('#guideBtn').addEventListener('click',()=>openGuide());
-  // ----- Feelings wheel (original layout; the families and words are the check-in's own CORES)
+  // ----- Feelings wheel (original layout and words; data in WHEEL next to CORES)
   const WHEEL_NS='http://www.w3.org/2000/svg';
   const wsv=(tag,attrs={},txt)=>{const e=document.createElementNS(WHEEL_NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
-  const wheel={focus:'',cores:new Set(),feelings:new Set()};
-  const WHEEL_FAMS=()=>CORES.filter(c=>!c.extra&&c.f.length);
+  const wheel={focus:'',feelings:new Set()};
   const wheelPolar=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)];
   function arcPath(r0,r1,a0,a1){
     const big=a1-a0>Math.PI?1:0,f=n=>n.toFixed(2);
@@ -3088,57 +3138,63 @@
     g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap();}});
     return g;
   }
-  function toggleWheelFeeling(c,f){
-    if(wheel.feelings.has(f)){
-      wheel.feelings.delete(f);
-      if(!c.f.some(x=>wheel.feelings.has(x)))wheel.cores.delete(c.k);
-    }else{wheel.feelings.add(f);wheel.cores.add(c.k);}
-    renderWheel();
+  function toggleWheelFeeling(f){wheel.feelings.has(f)?wheel.feelings.delete(f):wheel.feelings.add(f);renderWheel();}
+  function wheelHub(r,fill,lines,label,onTap){
+    const hub=wsv('g',{class:onTap?'wedge hub':'hub'});
+    if(onTap){hub.setAttribute('role','button');hub.setAttribute('tabindex','0');hub.setAttribute('aria-label',label);
+      hub.addEventListener('click',onTap);hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap();}});}
+    hub.append(wsv('circle',{r,fill}));
+    lines.forEach(([t,y,size,w])=>hub.append(wsv('text',{y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':w||800},t)));
+    return hub;
+  }
+  // Draws one big emotion's middle and outer rings between a0 and a1.
+  function wheelCore(layer,core,a0,a1,rMid,rOut,rEnd,midSize,outSize){
+    const ms=(a1-a0)/core.mids.length;
+    core.mids.forEach(([m,fam,outs],i)=>{
+      const b0=a0+i*ms,os=ms/outs.length;
+      layer.append(wedge('feel mid',m,core.c,rMid,rOut,b0,b0+ms,wheel.feelings.has(m),()=>toggleWheelFeeling(m),midSize));
+      outs.forEach((o,j)=>layer.append(wedge('feel',o,core.c,rOut,rEnd,b0+j*os,b0+(j+1)*os,wheel.feelings.has(o),()=>toggleWheelFeeling(o),outSize)));
+    });
   }
   function renderWheel(){
     const svg=$('#wheelSvg');svg.replaceChildren();
     const layer=wsv('g',{class:'fade'});svg.append(layer);
-    const fams=WHEEL_FAMS(),T=Math.PI*2;
+    const T=Math.PI*2;
     if(!wheel.focus){
-      const step=T/fams.length;
-      fams.forEach((c,i)=>{
-        const a0=i*step,a1=a0+step,fs=step/c.f.length;
-        layer.append(wedge('fam',c.k,c.c,46,112,a0,a1,null,()=>{wheel.focus=c.k;renderWheel();},12));
-        c.f.forEach((f,j)=>layer.append(wedge('feel',f,c.c,112,206,a0+j*fs,a0+(j+1)*fs,wheel.feelings.has(f),()=>toggleWheelFeeling(c,f),8)));
+      const step=T/WHEEL.length;
+      WHEEL.forEach((core,i)=>{
+        const a0=i*step,a1=a0+step;
+        layer.append(wedge('fam',core.k,core.c,30,84,a0,a1,null,()=>{wheel.focus=core.k;renderWheel();},11));
+        wheelCore(layer,core,a0,a1,84,140,206,7.5,7);
       });
-      const hub=wsv('g',{class:'hub'});hub.append(wsv('circle',{r:46,fill:'#3A3A3C'}),wsv('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':11},'I feel…'));
-      layer.append(hub);
-      $('#wheelInfo').textContent=wheel.feelings.size?'':'Tap a word that fits, or tap a family to zoom in.';
+      layer.append(wheelHub(30,'#3A3A3C',[['I feel…',0,8.5]]));
+      $('#wheelInfo').textContent=wheel.feelings.size?'':'Start with a big emotion in the middle, then move out. Tap a big emotion to zoom in.';
     }else{
-      const c=FAM[wheel.focus],fs=T/c.f.length;
-      c.f.forEach((f,j)=>layer.append(wedge('feel',f,c.c,66,206,j*fs,(j+1)*fs,wheel.feelings.has(f),()=>toggleWheelFeeling(c,f),15)));
+      const core=WHEEL.find(c=>c.k===wheel.focus);
+      wheelCore(layer,core,0,T,62,128,206,12,11);
       const back=()=>{wheel.focus='';renderWheel();};
-      const hub=wsv('g',{class:'wedge hub',role:'button',tabindex:'0','aria-label':'Back to all families'});
-      hub.append(wsv('circle',{r:66,fill:c.c}),wsv('text',{y:-7,'text-anchor':'middle','dominant-baseline':'central','font-size':15},c.k),wsv('text',{y:14,'text-anchor':'middle','dominant-baseline':'central','font-size':10.5,'font-weight':600},'‹ all families'));
-      hub.addEventListener('click',back);
-      hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();back();}});
-      layer.append(hub);
-      $('#wheelInfo').textContent=c.fn||'';
+      layer.append(wheelHub(62,core.c,[[core.k,-7,15],['‹ all six',14,10.5,600]],'Back to all six big emotions',back));
+      $('#wheelInfo').textContent=FAM[core.k]&&FAM[core.k].fn||'';
     }
     const picked=$('#wheelPicked');picked.replaceChildren();
-    fams.forEach(c=>c.f.filter(f=>wheel.feelings.has(f)).forEach(f=>{
-      const b=node('button',{type:'button',class:'chip','aria-pressed':'true','aria-label':'Remove '+f},f+' ×');
-      b.style.setProperty('--c',c.c);
-      b.addEventListener('click',()=>toggleWheelFeeling(c,f));
+    WHEEL.forEach(core=>core.mids.forEach(([m,,outs])=>[m,...outs].filter(w=>wheel.feelings.has(w)).forEach(w=>{
+      const b=node('button',{type:'button',class:'chip','aria-pressed':'true','aria-label':'Remove '+w},w+' ×');
+      b.style.setProperty('--c',core.c);
+      b.addEventListener('click',()=>toggleWheelFeeling(w));
       picked.append(b);
-    }));
+    })));
     $('#wheelUse').disabled=!wheel.feelings.size;
   }
   function openWheel(){
-    wheel.focus='';wheel.cores=new Set(ci.cores);wheel.feelings=new Set(ci.feelings);
+    wheel.focus='';wheel.feelings=new Set([...ci.feelings].filter(f=>WHEEL_FAM[f]));
     renderWheel();showDlg($('#wheelDialog'));
   }
   $('#wheelClose').addEventListener('click',()=>$('#wheelDialog').close());
   $('#wheelUse').addEventListener('click',()=>{
     $('#wheelDialog').close();
-    wheel.cores.forEach(k=>ci.cores.add(k));wheel.feelings.forEach(f=>ci.feelings.add(f));
-    // feelings taken off in the wheel come off the check-in too
-    CORES.forEach(c=>c.f.forEach(f=>{if(!wheel.feelings.has(f))ci.feelings.delete(f);}));
+    wheel.feelings.forEach(f=>{ci.feelings.add(f);ci.cores.add(WHEEL_FAM[f]);});
+    // wheel words taken off in the wheel come off the check-in too
+    Object.keys(WHEEL_FAM).forEach(f=>{if(!wheel.feelings.has(f))ci.feelings.delete(f);});
     toPack('check');
     renderCores();renderFeelings();renderSens();renderUrges();renderLearn();
     notify(wheel.feelings.size===1?'Added 1 feeling to your check-in.':`Added ${wheel.feelings.size} feelings to your check-in.`);
