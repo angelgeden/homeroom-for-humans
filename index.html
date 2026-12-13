@@ -5818,10 +5818,13 @@ $('#plText').textContent=pCur.steps[pIdx];
     ecShow(`<h3 style="text-align:center">${ecEsc(r.n)}</h3>
       <svg class="ec-ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" id="ecFg" cx="110" cy="110" r="96" stroke-dasharray="${C}" stroke-dashoffset="0"/><text x="110" y="110" id="ecNum">${left}</text></svg>
       <p class="ec-step" id="ecStep" aria-live="polite">${ecEsc(r.steps[0])}</p><p class="ec-sub" style="text-align:center">${ecEsc(r.safe)}</p>
-      <button type="button" class="btn ec-wide" data-ec="stop">Stop early</button>`);
+      <button type="button" class="btn primary ec-wide" id="ecStart">Start</button>
+      <button type="button" class="btn ec-wide" data-ec="stop" id="ecStopBtn" hidden>Stop early</button>`);
+    $('#ecStep').textContent='Get ready. Tap Start when you are.';
+    $('#ecStart').addEventListener('click',()=>{$('#ecStart').hidden=true;$('#ecStopBtn').hidden=false;$('#ecStep').textContent=r.steps[0];$('#ecStopBtn').focus();
     ecTimer=setInterval(()=>{left--;$('#ecNum').textContent=Math.max(left,0);$('#ecFg').style.strokeDashoffset=C*(1-left/len);
       $('#ecStep').textContent=r.steps[Math.min(r.steps.length-1,Math.floor((len-left)/(len/r.steps.length)))];
-      if(left<=0)ecLog(true);},1000);
+      if(left<=0)ecLog(true);},1000);});
   }
   function ecLog(done){
     ecStop();ecFlow.base=done?5:3;ecFlow.done=done;
