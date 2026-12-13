@@ -1573,8 +1573,9 @@
 </div>
 <div id="breathe" class="hidden" role="dialog" aria-modal="true" aria-label="Breathe with me">
   <div class="bmodes" role="group" aria-label="Breathing pattern">
-    <button type="button" data-bmode="calm" aria-pressed="true">Calm · in 4, out 6</button>
-    <button type="button" data-bmode="box" aria-pressed="false">Box · 4-4-4-4</button>
+    <button type="button" data-bmode="calm" aria-pressed="true">Calm<br>in 4, out 6</button>
+    <button type="button" data-bmode="box" aria-pressed="false">Box<br>4-4-4-4</button>
+    <button type="button" data-bmode="relaxed" aria-pressed="false">Relaxed<br>4-2-4-2</button>
   </div>
   <div class="bstage"><div id="bCircle"></div></div>
   <div id="bPhase" aria-live="polite">Breathe in</div>
@@ -2455,7 +2456,7 @@
   // =====================================================================
   //  Guided breathing
   // =====================================================================
-  const PATTERNS={calm:[['Breathe in',4,1],['Breathe out',6,0]],box:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]]};
+  const PATTERNS={calm:[['Breathe in',4,1],['Breathe out',6,0]],box:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]],relaxed:[['Breathe in',4,1],['Pause',2,1],['Breathe out',4,0],['Pause',2,0]]};
   let bMode='calm',bTimer=null,bTick=null,bBreaths=0,bStart=0,wakeLock=null,lastFocus=null;
   function bStatsText(){const s=Math.floor((Date.now()-bStart)/1000);$('#bStats').textContent=`${bBreaths} ${bBreaths===1?'breath':'breaths'} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
   function runPhase(i){
@@ -4168,7 +4169,7 @@
   };
   const PRACTICES={
     yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:43},
-    breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
+    breathe:{title:'Breathe with me',sub:'Calm, box or relaxed breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
       'Lie on your back on a bed, mat or rug. If lying down doesn\'t feel okay, sit back in a comfy chair instead.',
