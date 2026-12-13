@@ -4212,13 +4212,14 @@
       'Say it to yourself kindly: "I\'m noticing I feel ___." Naming a feeling can make it a little easier to hold.',
       'If you want, log it in My Locker so you can see your patterns later.']},
     palmbreath:{title:'Palm breathing',sub:'Trace your fingers, one breath each',corner:'meditation',min:2,steps:[
-      'Sit comfortably. Hold one hand out in front of you, palm up, with your fingers spread a little.',
+      'Sit comfortably. Hold one hand out in front of you, palm up, with your fingers spread a little. Giving your hands something to do can help a busy mind settle.',
       'Rest the pointer finger of your other hand at the base of your thumb, on the outside edge.',
-      'Breathe in slowly through your nose while you trace up your thumb to the tip.',
-      'Pause at the top for a moment, if that feels okay.',
-      'Breathe out slowly while you trace down the other side, into the dip before your next finger.',
+      'Breathe in slowly through your nose while you trace up your thumb to the tip. Counting to 4 can help.',
+      'Pause at the tip for a moment, if that feels okay.',
+      'Breathe out slowly while you trace down the other side, into the dip before your next finger. Let the breath out be a little longer than the breath in, around a count of 6, and pause again in the dip.',
       'Keep going: trace up each finger as you breathe in and down as you breathe out, all the way to your pinky. That is five slow breaths.',
-      'Trace back toward your thumb, or switch hands for another round. Then rest your hands and notice how you feel.']},
+      'Trace back toward your thumb, or switch hands for another round. Then rest your hands and notice how you feel.',
+      'Tip: try it a few times when you already feel calm. It will feel more familiar when you really need it.']},
     ly_stair1:{title:'Stair-step breath',sub:'Viloma · ride up, step down',corner:'meditation',min:2,steps:[
       'Sit or lie down. This one is for heavy, low-energy moments.',
       'Breathe in slowly through your nose. Picture a glass elevator carrying you up to a mountaintop.',
@@ -4850,6 +4851,7 @@
     else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
   const FIGS={
+    palmbreath:'<path d="M131 168 L138 150 L142 114 L140 109 L167 67 L168 65 L167 62 L166 60 L163 59 L159 59 L133 98 L132 98 L129 96 L124 96 L124 94 L136 36 L135 33 L134 31 L130 30 L127 31 L124 35 L110 96 L109 97 L105 97 L104 96 L102 27 L99 23 L96 22 L93 22 L91 25 L90 28 L92 97 L91 99 L86 99 L85 98 L70 43 L66 40 L61 40 L59 43 L58 48 L73 101 L70 115 L68 116 L39 98 L36 98 L33 100 L32 104 L33 108 L68 132 L76 168"/><path class="t d" d="M62 136 L29 113 L25 107 L25 101 L27 97 L31 93 L35 91 L40 91 L45 93 L65 106 L66 101 L52 49 L52 42 L56 36 L61 34 L68 34 L73 37 L76 42 L85 73 L84 26 L85 21 L89 17 L93 16 L98 16 L105 19 L108 25 L110 69 L118 33 L120 28 L125 24 L132 23 L138 26 L142 31 L142 38 L131 89 L152 57 L155 54 L160 52 L166 53 L170 55 L173 60 L174 65 L172 70 L147 109 L148 115 L145 150"/><circle class="t" cx="62" cy="136" r="5" fill="#fff"/>',
     ly_stair1:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M146 118 h12 v-12 h12 v-12 h12 v-12"/>',
     ly_stair2:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M136 118 h9 v-12 h9 v-12 h9 v12 h9 v12 h9"/>',
     ly_sun:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L128 92 L108 56"/><circle class="t" cx="160" cy="34" r="9"/><path class="t" d="M160 16 v6 M160 46 v6 M142 34 h6 M172 34 h6 M147 21 l4 4 M169 43 l4 4 M147 47 l4 -4 M169 25 l4 -4"/>',
