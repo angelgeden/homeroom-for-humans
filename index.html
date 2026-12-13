@@ -4156,6 +4156,7 @@
       {title:'Rest and stretch',note:'Slow, gentle poses for when you need to soften.',list:['restpose','childpose','heartopener','chestopener']},
       {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
       {title:'Wake up: hand shapes',note:'Mudras are hand shapes you hold while you breathe. Sit for these.',list:['ly_brahma','ly_calm','ly_upright','ly_ganesha','ly_hasta','ly_kali']},
+      {title:'Settle: hands on heart',note:'For when you need to calm down. Sit for these.',list:['ly_eagle','ly_iamthat']},
       {title:'Wake-up flow',note:'Do one, or go top to bottom. Adapted from LifeForce Yoga\'s Yoga for Your Mood card deck.',list:['ly_center','ly_warm','ly_star','ly_goddess','ly_warrior','ly_bridge','ly_rock','ly_baby','restpose','ly_return']}
     ]},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
@@ -4164,7 +4165,7 @@
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
-    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:27},
+    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:29},
     breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
@@ -4299,6 +4300,19 @@
       'Hold your hands at your heart and take 5 to 20 breaths.',
       'If you like, think, "Fearlessness breathes through me now."',
       'Another way: hold the hand shape in front of your forehead and picture light there as you breathe through your nose.']},
+    ly_eagle:{title:'Eagle mudra',sub:'Garuda · hands on your heart like wings',corner:'meditation',min:2,steps:[
+      'Sit comfortably. A hand on your heart is a simple way to help your body settle.',
+      'Rest your right hand on the left side of your chest, fingers spread out like a wing.',
+      'Cross your left hand over it onto the right side of your chest, fingers spread like a second wing. Hook your thumbs together in the middle.',
+      'Take 3 to 6 slow breaths. Feel your chest rise and fall under your hands.',
+      'Let your hands rest in your lap. Notice anything that feels a little softer.']},
+    ly_iamthat:{title:'I am that',sub:'So hum · reach out, bring it home',corner:'meditation',min:2,steps:[
+      'Sit comfortably. Let your eyes soften or close.',
+      'Bring something soothing to mind: a place in nature, or a time you felt calm and clear. No picture? Choose a word like "peace" or "clarity."',
+      'Breathe in as you reach your arms forward in front of your heart. Pause and see your image or word. Sore shoulders? Keep your elbows soft and the reach small.',
+      'Breathe out as you draw your hands back to your heart in Eagle mudra, thumbs hooked. Say or think "so hum" (soh hum). It means "I am that."',
+      'Do that two more times, three rounds in all.',
+      'Rest your hands in your lap. Your image or word is yours to come back to any time.']},
     ly_center:{title:'Power centering',sub:'Start here: set an intention',corner:'meditation',min:5,steps:[
       'Stand with your feet parallel and planted.',
       'Warm up with Pulling energy, then Notice the buzz. Both are in this corner.',
@@ -4743,6 +4757,8 @@
     ly_ganesha:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L64 84 L92 80 M100 72 L136 84 L108 80"/><path d="M92 80 Q100 72 108 80 Q100 88 92 80"/>',
     ly_hasta:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 104 L94 118 M100 72 L122 104 L106 118"/><path d="M94 118 Q100 112 106 118 Q100 124 94 118"/>',
     ly_kali:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 96 L96 90 M100 72 L122 96 L104 90"/><path d="M100 92 V62"/><path class="t" d="M84 26 l-8 -6 M116 26 l8 -6 M100 18 v-8"/>',
+    ly_eagle:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 96 L112 80 M100 72 L122 96 L88 84"/><path class="t" d="M112 80 l10 -8 M112 80 l12 -2 M112 80 l10 5 M88 84 l-10 -8 M88 84 l-12 -2 M88 84 l-10 5"/>',
+    ly_iamthat:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L68 80 L52 76 M100 72 L132 80 L148 76"/><path class="t" d="M58 64 Q76 54 92 70 M86 64 L92 70 L84 72 M142 64 Q124 54 108 70 M114 64 L108 70 L116 72"/>',
     ly_center:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L74 100 M100 56 L126 100"/><ellipse class="t d" cx="100" cy="90" rx="62" ry="84"/>',
     ly_warm:'<circle cx="34" cy="84" r="12"/><path d="M46 88 Q100 58 150 88"/><path d="M58 88 V146 M150 88 L150 146 L178 146"/><path class="g" d="M14 148 H186"/>',
     ly_star:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L66 164 M100 104 L134 164"/><path d="M28 60 H172"/><path d="M58 164 H72 M128 164 H142"/>',
