@@ -1098,7 +1098,67 @@
     .me-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
     .set-me{display:flex;align-items:center;gap:14px}
     .set-me .av{width:56px;height:56px;font-size:56px}
-  </style>
+      /* Extra Credit */
+    .ec-tabs{grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface2)}
+    .ec-tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+    .ec-seg2{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface2);margin:10px 0}
+    .ec-seg2 button[aria-pressed="true"]{background:var(--surface)}
+    .ec-body{margin-top:14px}
+    .ec-body .group{background:var(--surface2)}
+    .ec-body .row{width:100%}
+    .ec-card{background:var(--surface2);border-radius:14px;padding:14px;margin-bottom:12px}
+    .ec-card h3{margin:0 0 6px}
+    .ec-sub{font-size:.85rem;color:var(--muted);margin:4px 0 8px}
+    .ec-row{display:flex;gap:12px;align-items:center}.ec-grow{flex:1;min-width:0}
+    .ec-big{display:block;font-size:2.2rem;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+    .ec-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .ec-pill{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+    .ec .btn.ec-wide{width:100%;justify-content:center;margin:0 0 8px;min-height:50px}
+    .ec-back{margin:0 0 6px}
+    .ec-bat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+    .ec-bat button{height:52px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+    .ec-bat i{display:block;height:7px;border-radius:3px;background:var(--line2)}
+    .ec-bat button[aria-pressed="true"]{background:#F2B33D;color:#1F1D1A}.ec-bat button[aria-pressed="true"] i{background:#1F1D1A}
+    .ec-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 4px;text-align:center}
+    .ec-week small{font-size:.72rem;color:var(--muted)}
+    .ec-slot{aspect-ratio:3/4;border-radius:8px;background:var(--surface);display:flex;align-items:center;justify-content:center}
+    .ec-slot.st{background:#F2B33D}.ec-slot.st svg path{fill:#1F1D1A}
+    .ec-slot.ps,.ec-slot.rest{border:2px dashed #F2B33D}
+    .ec-slot svg{width:60%;height:auto}.ec-slot.today{outline:2px solid var(--ink);outline-offset:2px}
+    .ec-mono{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none;font-size:.9rem}
+    .ec-cool{background:#5E5CE6}.ec-pow{background:#2F6FA8}.ec-new{background:var(--surface);color:var(--ink)}
+    .ec-opt{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+    .ec-opt input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+    .ec-opt .t{display:flex;flex-direction:column}.ec-opt small{color:var(--muted)}
+    .ec input[type=text]{width:100%;min-height:46px;font-size:16px;margin:0 0 8px}
+    .ec-ring{display:block;margin:8px auto;width:200px;height:200px}
+    .ec-ring circle{fill:none;stroke-width:12}.ec-ring .bg{stroke:var(--surface2)}
+    .ec-ring .fg{stroke:#F2B33D;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+    .ec-ring text{fill:var(--ink);font-size:44px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+    .ec-step{font-size:1.3rem;font-weight:700;text-align:center;min-height:3.2em;margin:6px 0}
+    .ec-note{background:var(--surface2);border-radius:10px;padding:10px 12px;margin:6px 0}
+    .ec-toast{background:#F2B33D;color:#1F1D1A;border-radius:12px;padding:12px 14px;font-weight:600;margin:12px 0 0}
+    .ec-helpbtn{background:#D92D20!important;border-color:#D92D20!important;color:#fff!important}
+    .ec-door{background:#1F1D1A;border-radius:14px;padding:16px}
+    .ec-vents{display:grid;gap:5px;width:46%;margin:0 auto 14px}.ec-vents i{height:5px;border-radius:3px;background:#F2B33D}
+    .ec-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .ec-board .it{aspect-ratio:1;border:0;border-radius:12px;background:#2C2C2E;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .ec-board .it.empty{background:none;border:1.5px dashed #48484A;cursor:default}
+    .ec-pack{background:#2F6FA8;border-radius:40px 40px 18px 18px;padding:22px 16px 18px}
+    .ec-strap{height:6px;border-radius:3px;background:rgba(255,255,255,.5);margin:0 10% 6px}
+    .ec-charms{display:flex;justify-content:space-around;gap:6px;min-height:80px}
+    .ec-charm{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer}.ec-charm b{width:2px;height:14px;background:rgba(255,255,255,.7)}
+    .ec-charm span{width:52px;height:52px;border-radius:50%;background:#1F1D1A;display:flex;align-items:center;justify-content:center}
+    .ec-charm.empty span{background:none;border:1.5px dashed rgba(255,255,255,.6)}
+    .ec-board svg,.ec-charm svg,.ec-tile svg{width:62%;height:62%}
+    .ec-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .ec-tile{background:var(--surface2);border:0;color:var(--ink);font:inherit;border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.8rem;font-weight:600;min-height:118px;cursor:pointer}
+    .ec-tile .ic{width:52px;height:52px;border-radius:12px;background:#1F1D1A;display:flex;align-items:center;justify-content:center}
+    .ec-tile.lock{opacity:.55;cursor:default}.ec-tile.lock .ic{background:var(--surface)}
+    .ec-tile[aria-pressed="true"]{outline:2px solid #F2B33D}
+    .ec-tile small{font-weight:400;color:var(--muted);font-size:.72rem}
+    @media(prefers-reduced-motion:reduce){.ec-ring .fg{transition:none}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -1417,6 +1477,12 @@
       <p class="group-label">Kept in my locker</p>
       <div class="group" id="keptList"></div>
     </div>
+    <div id="ecRowWrap">
+      <p class="group-label">Extra Credit</p>
+      <div class="group">
+        <button type="button" class="row" data-go="extracredit"><span class="ico" style="background:#F2B33D;color:#1F1D1A"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.1l-5.6 3.4 1.6-6.3-5-4.2 6.5-.5z"/></svg></span><span class="t"><b>Extra Credit</b><small id="ecRowSub">Bosses, resets and stickers</small></span><span class="chev">›</span></button>
+      </div>
+    </div>
     <div>
       <p class="group-label">Check in</p>
       <div class="group">
@@ -1662,6 +1728,7 @@
       <p>Quick exit leaves the app right away and opens an ordinary web page, in case someone checks your phone. It doesn't erase your browser history.</p>
       <label class="toggle-row"><input type="checkbox" id="setQexit"> <span>Show a Quick exit button on every screen</span></label>
       <label class="toggle-row"><input type="checkbox" id="setRel"> <span>Show the Relationship check in Tools</span></label>
+      <label class="toggle-row"><input type="checkbox" id="setEc"> <span>Show Extra Credit in My Locker</span></label>
     </section>
     <section class="set-sec">
       <h3>My plans</h3>
@@ -1791,6 +1858,17 @@
     <p class="tiny" style="margin-top:14px">This guide is a quick reference for skills taught in DBT and related therapies. It isn't therapy and doesn't replace your therapist, skills group or treatment team. Bring your questions to them.</p>
     <div class="dialog-actions"><span></span><button type="button" class="btn primary" id="guideClose">Close</button></div>
   </form>
+</dialog>
+<dialog id="ecDialog" aria-labelledby="ecTitle" class="wide">
+  <div class="ec">
+    <div class="ec-row"><h2 id="ecTitle" class="ec-grow" style="margin:0">Extra Credit</h2><span class="ec-pill" id="ecCredits"></span></div>
+    <p class="ec-sub" style="margin:4px 0 12px">Credit for noticing early and trying a reset, however it turns out. Nothing here ever goes down.</p>
+    <div class="seg ec-tabs" id="ecTabs" role="group" aria-label="Extra Credit sections"><button type="button" data-ectab="today">Today</button><button type="button" data-ectab="bosses">Bosses</button><button type="button" data-ectab="load">Loadout</button><button type="button" data-ectab="locker">Locker</button></div>
+    <div id="ecBody" class="ec-body"></div>
+    <p class="ec-toast" id="ecToast" role="status" hidden></p>
+    <p class="tiny" style="margin-top:12px">Extra Credit is a practice tool, not therapy. Saved only on this device.</p>
+    <div class="dialog-actions"><button type="button" class="btn ec-helpbtn" id="ecHelp">Need help</button><span style="flex:1"></span><button type="button" class="btn primary" id="ecClose">Close</button></div>
+  </div>
 </dialog>
 <dialog id="wheelDialog" aria-labelledby="wheelTitle" class="wide">
   <form method="dialog">
@@ -4900,14 +4978,14 @@
     chestopener:'move',ly_warm:'move',ly_star:'move',ly_goddess:'move',ly_warrior:'move',ly_bridge:'move',ly_rock:'move',ly_baby:'move',
     childpose:'move',ly_fear:'move',ly_anger:'wake',ly_ground:'gentle',heartopener:'move',notice:'gentle',birds:'still',walk:'out',brisk:'out',sky:'gentle'};
   function footFor(k,p){return FOOT[FOOT_OF[k]||(p.corner==='meditation'?'still':p.corner==='recess'?'move':'gentle')];}
-  let pCur=null,pKey='',pIdx=0,pFocus=null;
+  let pCur=null,pKey='',pIdx=0,pFocus=null,pFin=false;
   function openPractice(k){
     pKey=k;pCur=PRACTICES[k];pIdx=0;const C=CORNERS[pCur.corner];
     const pl=$('#player');pl.style.background=C.deep;$('#plArt').style.background=C.color;
     $('#plWhere').textContent=C.name;$('#plTitle').textContent=pCur.title;$('#plSub').textContent=pCur.sub;$('#plFoot').textContent=footFor(k,pCur);
     pFocus=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';renderPractice();$('#plNext').focus();
   }
-  function closePractice(){stopPoseTimer();$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();}
+  function closePractice(){stopPoseTimer();$('#player').hidden=true;document.body.style.overflow='';if(pFocus&&pFocus.focus)pFocus.focus();const fin=pFin;pFin=false;ecPracticeClosed(pKey,fin);}
   // Angel's own pose illustrations (images/yoga-NN.webp, numbered like the card deck).
   // A string covers every step. An array picks one per step: null there falls back to the line
   // drawing, and a nested array takes turns (for steps that move back and forth, like rocking).
@@ -4999,7 +5077,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     $('#plStep').textContent='Step '+(pIdx+1)+' of '+n;$('#plLeft').textContent='About '+pCur.min+' min';
     $('#plBack').disabled=pIdx===0;$('#plNext').textContent=pIdx===n-1?'Done':'Next';
   }
-  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Gold star, no homework.');if(pCur.corner==='recess')setRoom('recess');}}
+  function stepNext(){if(pIdx<pCur.steps.length-1){pIdx++;renderPractice();}else{pFin=true;closePractice();notify(pCur.corner==='recess'?'Welcome back. How do you feel? Check in on the Recess screen.':'Nice work. Gold star, no homework.');if(pCur.corner==='recess')setRoom('recess');}}
   $('#plNext').addEventListener('click',stepNext);
   $('#plSkip').addEventListener('click',stepNext);
   $('#plBack').addEventListener('click',()=>{if(pIdx>0){pIdx--;renderPractice();}});
@@ -5245,6 +5323,7 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'feel':return $('#feelBtn').click();
       case 'rel':return $('#relBtn').click();
       case 'skills':return openSkills();
+      case 'extracredit':return openEC();
     }
   }
   const maybeSetup=()=>{if(!prefs.setupDone&&!hasContent(plan))openSetup();};
@@ -5560,6 +5639,302 @@ $('#plText').textContent=pCur.steps[pIdx];
   load();syncBook();renderEditor();renderPerson();renderCrisisAll();renderPlans();setView(prefs.view);renderPending();
   /* Homeroom: guided setup opens the first time someone opens My Backpack */
   showLock();
+
+  /* ============ EXTRA CREDIT ============
+     A self-contained game mode: credits for noticing a feeling early and trying a reset.
+     Credits only go up and are never spent. Everything is saved on this device under EC_KEY,
+     and Settings can hide it. Hooks into the rest of the app: runAction('extracredit'),
+     ecPracticeClosed() from closePractice, and an extra listener on Need help. */
+  const EC_KEY='homeroom-extra-credit-v1';
+  const ecEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ecDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const ecMonday=(d=new Date())=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m;};
+  const ecSlot=(h=new Date().getHours())=>h<11?'Morning':h<15?'Midday':'After work or school';
+  const EC_SLOTS=['Morning','Midday','After work or school'];
+  // Quick resets that run on the game's own 60 or 90 second timer.
+  const EC_QUICK={
+    q_exhale:{k:'cool',n:'Long exhale breathing',src:'Quick reset',steps:['Sit or stand, feet on the floor.','Breathe in through your nose for 4.','Breathe out slowly for 6 to 8.','Keep going. Let the exhale be longer.','One more slow round.'],safe:'If you feel lightheaded, go back to normal breathing.'},
+    q_cold:{k:'cool',n:'Cool water on your wrists',src:'Quick reset',steps:['Head to a sink.','Run cool water over your wrists.','Splash a little on your face if you like.','Breathe out slowly.','Dry off and notice what changed.'],safe:'Skip the cold if you have a heart condition or feel faint.'},
+    q_senses:{k:'cool',n:'5-4-3-2-1 senses',src:'Quick reset',steps:['Name 5 things you can see.','4 things you can feel.','3 things you can hear.','2 things you can smell.','1 thing you can taste.'],safe:'Keeping your eyes open is fine.'},
+    q_squats:{k:'pow',n:'20 squats',src:'Quick reset',steps:['Stand hip-width apart.','Sit back like there\'s a chair behind you.','Stand up tall. Count each one.','Keep going at your own pace.','Shake out your arms and legs.'],safe:'Ease off if anything hurts. A chair squat counts.'},
+    q_water:{k:'pow',n:'A glass of water',src:'Quick reset',steps:['Get up and find a glass.','Fill it with water.','Drink it slowly, all the way down.','Roll your shoulders back.','Notice what changed.'],safe:'Small sips are fine.'},
+    q_outside:{k:'pow',n:'Step outside',src:'Quick reset',steps:['Find a door to the outside.','Step out and look up and around.','Name three things you can see.','Take two deep breaths of outside air.','Head back in when you\'re ready.'],safe:'Keep your eyes up and stay aware of your surroundings. Don\'t look at the sun.'}
+  };
+  // Homeroom practices that can sit in the loadout. They open in the regular practice player.
+  const EC_PRACTICE={cool:['palmbreath','ly_eagle','ly_iamthat','ly_ocean','ly_ground','ly_anger'],pow:['ly_power','ly_joy','ly_sun','ly_pull','ly_bellows']};
+  const ecReset=id=>{if(EC_QUICK[id])return Object.assign({id,quick:true},EC_QUICK[id]);
+    if(id&&id.startsWith('c_')){const c=(ecS.custom||{})[id];return c?{id,quick:true,custom:true,k:c.k,n:c.n,src:'Your reset',steps:['Do your reset: '+c.n+'.','Keep going.','Almost there.','Finish the round.'],safe:'Go at your own pace. Stop if it doesn\'t feel right.'}:null;}
+    const p=PRACTICES[id];if(!p||!p.steps)return null;
+    return {id,quick:false,k:EC_PRACTICE.pow.includes(id)?'pow':'cool',n:p.title,src:'Homeroom practice · about '+p.min+' min'};};
+  const EC_SUGGEST=[
+    {n:'The Permanent Record',f:'Shame',k:'pow',says:'"This is going on your permanent record." It isn\'t. Nothing here is permanent.',t:'Face hot, wanting to hide',w:'ly_power'},
+    {n:'The Fire Drill',f:'Anger',k:'cool',says:'"Everybody out, right now!" Loud alarm, zero nuance.',t:'Heat in the chest, volume going up',w:'q_cold'},
+    {n:'The Pencil Tapper',f:'Irritability',k:'cool',says:'Tap, tap, tap. Every small sound is suddenly too loud.',t:'Short answers, sighing',w:'q_exhale'},
+    {n:'The Jammed Locker',f:'Frustration',k:'cool',says:'You know the combination. It still won\'t open.',t:'Clenched jaw, trying the same thing harder',w:'q_squats'},
+    {n:'The Hall Monitor',f:'Imposter syndrome',k:'cool',says:'"Do you have a pass to be here?" You do.',t:'Over-preparing, staying quiet in meetings',w:'ly_eagle'},
+    {n:'The Pop Quiz',f:'Worry',k:'cool',says:'"What if, what if, what if..."',t:'Racing thoughts, checking things twice',w:'q_exhale'},
+    {n:'The Group Project',f:'Overwhelm',k:'cool',says:'Somehow all of it landed on you.',t:'Too many tabs open, can\'t start anything',w:'q_outside'},
+    {n:'The Yearbook',f:'Comparison',k:'pow',says:'Everyone else\'s best photo next to your Tuesday.',t:'Scrolling, then feeling smaller',w:'ly_power'},
+    {n:'The Dog Ate My Homework',f:'Avoidance',k:'pow',says:'The task gets bigger the longer it waits.',t:'Suddenly the kitchen needs cleaning',w:'q_squats'},
+    {n:'The 2 AM Study Session',f:'Overthinking',k:'cool',says:'Replays the whole conversation, again.',t:'Awake, rewriting what you should have said',w:'ly_eagle'},
+    {n:'The Empty Lunch Table',f:'Loneliness',k:'pow',says:'"Everyone else has somewhere to sit." Step out, then message one person.',t:'Quiet phone, heavy evening',w:'q_outside'}];
+  const EC_STARTERS=[
+    {n:'The Rush Hour Rush',k:'cool',when:'The commute',t:'Grip on the wheel, honking in my head',f:'Irritated, impatient',w:'q_exhale'},
+    {n:'The Perfectionist',k:'cool',when:'Before I hit send on anything',t:'Jaw tight, rereading the same line',f:'Anxious, not good enough',w:'q_exhale'},
+    {n:'The 3 PM Crash',k:'pow',when:'Mid-afternoon',t:'Heavy eyes, rereading emails',f:'Tired, foggy',w:'q_squats'}];
+  const EC_NEVER=/(hurt(ing)? (my|him|her|them)sel|kill|suicid|self.?harm|cut(ting)? myself|want to die|overdose|drink|drunk|getting high|relapse|purg|starv|binge|not eat)/i;
+  const EC_Y='#F2B33D',EC_CR='#FBF6EC';
+  const EC_ART={
+    star:`<svg viewBox="0 0 24 24"><path fill="${EC_Y}" d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z"/></svg>`,
+    apple:`<svg viewBox="0 0 24 24"><path fill="#E0533D" d="M12 7c-2-1.5-6-1-6 4 0 4 3 9 6 8 3 1 6-4 6-8 0-5-4-5.5-6-4z"/><path stroke="#6BBF59" stroke-width="2" fill="none" d="M12 7c0-2 1-3 3-4"/></svg>`,
+    pencil:`<svg viewBox="0 0 24 24"><path fill="${EC_Y}" d="M4 16L15 5l4 4L8 20H4z"/><path fill="${EC_CR}" d="M4 16l4 4H4z"/></svg>`,
+    aplus:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#E0533D" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="800" fill="#E0533D" font-family="Georgia,serif">A+</text></svg>`,
+    plane:`<svg viewBox="0 0 24 24"><path fill="${EC_CR}" d="M2 11l20-8-6 18-4-7z"/><path fill="#C9C2B4" d="M12 14l10-11-8 13z"/></svg>`,
+    snow:`<svg viewBox="0 0 24 24" stroke="#9AD3F5" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v20M3 7l18 10M3 17l18-10"/></svg>`,
+    bus:`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" fill="${EC_Y}"/><rect x="5" y="7" width="5" height="4" fill="#1F1D1A"/><rect x="12" y="7" width="7" height="4" fill="#1F1D1A"/><circle cx="7" cy="18" r="2" fill="${EC_CR}"/><circle cx="17" cy="18" r="2" fill="${EC_CR}"/></svg>`,
+    ribbon:`<svg viewBox="0 0 24 24"><path fill="#5E5CE6" d="M8 13l-3 9 4-2 2 3 1-9zM16 13l3 9-4-2-2 3-1-9z"/><circle cx="12" cy="9" r="6" fill="${EC_Y}"/></svg>`,
+    nametag:`<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#E0533D"/><rect x="4" y="10" width="16" height="7" fill="${EC_CR}"/></svg>`,
+    hallpass:`<svg viewBox="0 0 24 24" fill="none" stroke="${EC_Y}" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h10M7 14h6"/></svg>`,
+    locker:`<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" fill="${EC_Y}"/><path stroke="#1F1D1A" stroke-width="1.6" d="M9 6h6M9 9h6M9 12h6"/></svg>`,
+    sprout:`<svg viewBox="0 0 24 24"><path fill="#B27A0E" d="M7 15h10l-1.5 7h-7z"/><path fill="#6BBF59" d="M12 15V9c-4 0-6-2-6-5 4 0 6 2 6 5 0-3 2-5 6-5 0 3-2 5-6 5"/></svg>`,
+    crayon:`<svg viewBox="0 0 24 24"><path fill="#D9628E" d="M6 20l-2-2L15 7l2 2z"/><path fill="#F4A9C4" d="M15 7l3-3 2 2-3 3z"/></svg>`,
+    lotus:`<svg viewBox="0 0 24 24" fill="#B9B8F5"><path d="M12 4c2 3 2 8 0 12-2-4-2-9 0-12z"/><path d="M4 9c4 0 7 3 8 7-4 0-7-3-8-7zM20 9c-4 0-7 3-8 7 4 0 7-3 8-7z"/></svg>`,
+    whistle:`<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="6" fill="#C9C2B4"/><rect x="11" y="8" width="11" height="5" fill="#C9C2B4"/><circle cx="9" cy="14" r="2" fill="#1F1D1A"/></svg>`,
+    compass:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${EC_CR}" stroke-width="2"/><path fill="#E0533D" d="M12 5l2 7h-4z"/><path fill="${EC_CR}" d="M12 19l-2-7h4z"/></svg>`,
+    bell:`<svg viewBox="0 0 24 24"><path fill="${EC_Y}" d="M6 17c1-2 1-4 1-7a5 5 0 0110 0c0 3 0 5 1 7z"/><circle cx="12" cy="19" r="2" fill="${EC_Y}"/></svg>`,
+    key:`<svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="12" r="4" stroke="${EC_Y}" stroke-width="2.5"/><path stroke="${EC_Y}" stroke-width="2.5" d="M11 12h10M18 12v4M21 12v3"/></svg>`,
+    pause:`<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="${EC_CR}"/><rect x="14" y="5" width="4" height="14" rx="1" fill="${EC_CR}"/></svg>`};
+  const EC_ITEMS=[
+    {id:'star',kind:'st',n:'Gold star',at:0},{id:'apple',kind:'st',n:'Apple for the teacher',at:0},{id:'pencil',kind:'st',n:'No. 2 pencil',at:0},
+    {id:'aplus',kind:'st',n:'A+',at:25},{id:'plane',kind:'st',n:'Paper airplane',at:50},{id:'snow',kind:'st',n:'Snow day',at:100},
+    {id:'bus',kind:'st',n:'Field trip',at:150},{id:'ribbon',kind:'st',n:'Honor roll',at:250},
+    {id:'nametag',kind:'st',n:'Hello, my name is',ms:'Notice your first boss'},{id:'hallpass',kind:'st',n:'Hall pass',ms:'Use your first hall pass'},
+    {id:'locker',kind:'ch',n:'Mini locker',at:0},{id:'sprout',kind:'ch',n:'Class plant',at:40},{id:'crayon',kind:'ch',n:'Crayon',at:75},
+    {id:'lotus',kind:'ch',n:'Lotus',at:120},{id:'whistle',kind:'ch',n:'Recess whistle',at:175},{id:'compass',kind:'ch',n:'Compass',at:225},
+    {id:'bell',kind:'ch',n:'Last bell',at:300},{id:'key',kind:'ch',n:'Key to the building',at:400},
+    {id:'pause',kind:'ch',n:'Pause button',ms:'Pause before reacting 10 times'}];
+  const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star'],ch:['locker']},
+    load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},rem:[],remSeen:{},
+    bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
+  let ecS=readJSON(EC_KEY,null);if(!ecS||typeof ecS!=='object')ecS=ecFresh();
+  {const f=ecFresh();for(const k in f)if(ecS[k]==null)ecS[k]=f[k];}
+  const ecSave=()=>writeJSON(EC_KEY,ecS);
+  const ecMsDone=it=>({nametag:()=>ecS.ms.noticed,hallpass:()=>ecS.ms.pass,pause:()=>ecS.pauses>=10})[it.id]();
+  const ecOpen=it=>it.ms?!!ecMsDone(it):ecS.credits>=it.at;
+  if(!ecS.got.length)ecS.got=EC_ITEMS.filter(ecOpen).map(i=>i.id);
+  function ecUnlocks(){const n=EC_ITEMS.filter(it=>ecOpen(it)&&!ecS.got.includes(it.id));n.forEach(it=>ecS.got.push(it.id));return n.map(it=>it.n+(it.kind==='st'?' sticker':' charm'));}
+  function ecMark(v){const d=ecDay();if(ecS.days[d]!=='st')ecS.days[d]=v;}
+  function ecBattery(){const b=ecS.bat[ecDay()];if(!b)return 0;const s=b[ecSlot()];if(s)return s;const v=Object.values(b);return v.length?v[v.length-1]:0;}
+  function ecPassesLeft(){const w=ecDay(ecMonday());if(ecS.passWeek!==w){ecS.passWeek=w;ecS.passesUsed=0;}return Math.max(0,2-ecS.passesUsed);}
+  function ecWeekPauses(){const m=ecDay(ecMonday());return ecS.pauseLog.filter(d=>d>=m).length;}
+  let ecTab='today',ecTimer=null,ecFlow={};
+  const ecBody=()=>$('#ecBody');
+  function ecSay(msg){const u=ecUnlocks();ecSave();if(u.length)msg+=' Unlocked: '+u.join(', ')+'.';const t=$('#ecToast');t.textContent=msg;t.hidden=false;clearTimeout(ecSay.t);ecSay.t=setTimeout(()=>{t.hidden=true;},4500);}
+  function ecEarn(n,why){ecS.credits+=n;ecMark('st');ecSay('+'+n+(n===1?' credit. ':' credits. ')+why);}
+  function ecStop(){clearInterval(ecTimer);ecTimer=null;}
+  function ecTabs(){document.querySelectorAll('#ecTabs [data-ectab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ectab===ecTab)));$('#ecCredits').textContent=ecS.credits+' credits';}
+  function ecRender(){ecStop();ecFlow={};ecTabs();({today:ecToday,bosses:ecBosses,load:ecLoad,locker:ecLocker})[ecTab]();ecBody().scrollTop=0;}
+  function ecShow(html){ecStop();ecTabs();ecBody().innerHTML='<button type="button" class="linkish ec-back" data-ec="back">Back</button>'+html;const h=ecBody().querySelector('h3');if(h){h.tabIndex=-1;h.focus();}}
+  const ecMono=(name,k)=>`<span class="ec-mono ec-${k}">${ecEsc(String(name).replace(/^the\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?')}</span>`;
+  const ecBat=()=>{const b=ecBattery();return `<div class="ec-bat" role="group" aria-label="Battery, 1 to 5">${[1,2,3,4,5].map(n=>`<button type="button" data-ecbat="${n}" aria-pressed="${b===n}"><span>${n}</span><i style="width:${n*18}%"></i></button>`).join('')}</div>`;};
+  function ecToday(){
+    const b=ecBattery();
+    if(b===1)return ecQuiet();
+    const hint={0:'One tap at each change in your day: morning, midday, after work or school.',2:'Running low. Is a boss around? A power up or cool down might help.',3:'Middle of the road. One reset from either shelf is plenty.',4:'Good time to practice. Calm-day practice earns a bonus.',5:'Good time to practice. Calm-day practice earns a bonus.'}[b];
+    const m=ecMonday(),left=ecPassesLeft(),today=ecDay();
+    const week=[0,1,2,3,4,5,6].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=ecDay(d),v=ecS.days[k]||'';
+      return `<div><div class="ec-slot ${v} ${k===today?'today':''}" aria-label="${d.toLocaleDateString(undefined,{weekday:'long'})}: ${v==='st'?'practiced':v?'rest day':'open'}">${v==='st'?EC_ART.star:v?EC_ART.hallpass:''}</div><small>${d.toLocaleDateString(undefined,{weekday:'short'})}</small></div>`;}).join('');
+    ecBody().innerHTML=`
+      <div class="ec-card"><b>Battery check-in · ${ecSlot()}</b><p class="ec-sub">${hint}</p>${ecBat()}
+        <button type="button" class="linkish" data-ec="rem">${ecS.rem.length?'Reminders on: '+ecS.rem.join(', '):'Reminders are off. Turn them on'}</button></div>
+      <button type="button" class="btn primary ec-wide" data-ec="notice">I noticed a boss</button>
+      <button type="button" class="btn ec-wide" data-ec="practice">Practice a reset${b>=4?' (calm-day bonus)':''}</button>
+      <div class="ec-stats"><div class="ec-card"><span class="ec-sub">Credits</span><b class="ec-big">${ecS.credits}</b></div><div class="ec-card"><span class="ec-sub">Pauses this week</span><b class="ec-big">${ecWeekPauses()}</b></div></div>
+      <div class="ec-card"><div class="ec-row"><b class="ec-grow">This week</b><span class="ec-pill">${left} hall pass${left===1?'':'es'} left</span></div>
+        <div class="ec-week">${week}</div>
+        <p class="ec-sub">Any attempt earns today's sticker. A hall pass marks a rest day, so it still counts toward the week.</p>
+        ${!ecS.days[today]&&left?'<button type="button" class="linkish" data-ec="pass">Use a hall pass for today</button>':''}</div>`;
+  }
+  function ecQuiet(){
+    ecBody().innerHTML=`<div class="ec-card"><h3>Low battery. That's okay.</h3><p>No credits or timers right now. Here are a few places to go.</p>${ecBat()}</div>
+      <button type="button" class="btn ec-wide" data-ec="gentle">Try one gentle reset</button>
+      <button type="button" class="btn ec-wide" data-ec="soft">Go to the Soft corner</button>
+      <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button>
+      <p class="ec-sub">Today is covered. No hall pass needed.</p>`;
+  }
+  const ecSugLeft=()=>EC_SUGGEST.filter(s=>!ecS.bosses.some(b=>b.name===s.n));
+  const ecSugList=()=>{const l=ecSugLeft();return l.length?`<div class="group">${l.map(s=>`<button type="button" class="row" data-ecsug="${ecEsc(s.n)}">${ecMono(s.n,s.k)}<span class="t"><b>${ecEsc(s.n)} <span class="ec-pill">${ecEsc(s.f)}</span></b><small>${ecEsc(s.says)}</small></span><span class="chev" aria-hidden="true">+</span></button>`).join('')}</div>`:'<p class="ec-sub">You\'ve added every suggested boss.</p>';};
+  function ecBosses(){
+    ecBody().innerHTML=`<p class="ec-sub">Name the pattern, not the person. You don't beat a boss. You get faster at spotting it.</p>
+      <div class="group">${ecS.bosses.map(b=>`<button type="button" class="row" data-ecboss="${b.id}">${ecMono(b.name,b.k)}<span class="t"><b>${ecEsc(b.name)}</b><small>${b.k==='cool'?'Wired, needs cool down':'Flat, needs power up'} · ${b.seen} noticed</small></span><span class="chev" aria-hidden="true">›</span></button>`).join('')||'<p class="ec-sub" style="padding:12px 16px">No bosses yet.</p>'}</div>
+      <button type="button" class="btn ec-wide" data-ec="addboss">Add your own boss</button>
+      <p class="group-label" style="margin-top:18px">Suggested bosses</p>
+      <p class="ec-sub">One for each hard feeling. Tap to add, then make it yours. The joke is on the boss, never on you.</p>${ecSugList()}`;
+  }
+  function ecShelf(k){return ecS.load[k].map(ecReset).filter(Boolean);}
+  function ecLoad(){
+    const shelf=(k,t,d)=>`<p class="group-label" style="margin-top:14px">${t}</p><p class="ec-sub">${d}</p><div class="group">${ecShelf(k).map(r=>`<button type="button" class="row" data-ecrun="${r.id}">${ecMono(r.n,k)}<span class="t"><b>${ecEsc(r.n)}</b><small>${ecEsc(r.src)}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
+      <button type="button" class="linkish" data-ecedit="${k}">Change this shelf</button>`;
+    ecBody().innerHTML=`<p class="ec-sub">Pick these ahead of time, so there's nothing to decide in the moment. Tap one to practice it.</p>
+      ${shelf('cool','Cool down','For wired, angry or racing.')}${shelf('pow','Power up','For flat, foggy or stuck.')}`;
+  }
+  function ecEditShelf(k){
+    ecFlow.edit=k;
+    const ids=[...Object.keys(EC_QUICK).filter(id=>EC_QUICK[id].k===k),...EC_PRACTICE[k].filter(id=>PRACTICES[id]),...Object.keys(ecS.custom).filter(id=>ecS.custom[id].k===k)];
+    ecShow(`<h3>${k==='cool'?'Cool down':'Power up'} shelf</h3><p class="ec-sub">Pick up to 3.</p>
+      ${ids.map(id=>{const r=ecReset(id);return `<label class="ec-opt"><input type="checkbox" data-ecslot="${id}" ${ecS.load[k].includes(id)?'checked':''}><span class="t"><b>${ecEsc(r.n)}</b><small>${ecEsc(r.src)}</small></span></label>`;}).join('')}
+      <label class="ec-sub" for="ecCustom" style="display:block;margin-top:12px">Or add your own reset</label>
+      <input type="text" id="ecCustom" maxlength="40" placeholder="${k==='cool'?'Hold an ice cube':'Dance to one song'}">
+      <button type="button" class="btn primary ec-wide" data-ec="saveshelf">Save shelf</button>`);
+  }
+  function ecLocker(){
+    const P=ecS.placed;
+    const tile=it=>{const o=ecOpen(it),on=P[it.kind].includes(it.id);return `<button type="button" class="ec-tile ${o?'':'lock'}" ${o?`data-ecplace="${it.id}"`:'disabled'} aria-pressed="${on}"><span class="ic">${o?EC_ART[it.id]:''}</span>${ecEsc(it.n)}<small>${o?(on?'On display':'Tap to place'):(it.ms?ecEsc(it.ms):'At '+it.at+' credits')}</small></button>`;};
+    const item=id=>EC_ITEMS.find(x=>x.id===id);
+    ecBody().innerHTML=`<p class="ec-sub">${ecS.credits} credits earned. Credits are never spent, so nothing you unlock goes away.</p>
+      <div class="ec-door"><div class="ec-vents"><i></i><i></i><i></i></div><div class="ec-board">${[0,1,2,3,4,5].map(i=>P.st[i]?`<button type="button" class="it" data-ecplace="${P.st[i]}" aria-label="Take off ${ecEsc(item(P.st[i]).n)}">${EC_ART[P.st[i]]}</button>`:'<span class="it empty"></span>').join('')}</div></div>
+      <p class="group-label" style="margin-top:14px">Stickers</p><div class="ec-shop">${EC_ITEMS.filter(i=>i.kind==='st').map(tile).join('')}</div>
+      <p class="group-label" style="margin-top:18px">Backpack charms</p>
+      <div class="ec-pack"><div class="ec-strap"></div><div class="ec-charms">${[0,1,2,3].map(i=>P.ch[i]?`<button type="button" class="ec-charm" data-ecplace="${P.ch[i]}" aria-label="Take off ${ecEsc(item(P.ch[i]).n)}"><b></b><span>${EC_ART[P.ch[i]]}</span></button>`:'<span class="ec-charm empty"><b></b><span></span></span>').join('')}</div></div>
+      <div class="ec-shop" style="margin-top:12px">${EC_ITEMS.filter(i=>i.kind==='ch').map(tile).join('')}</div>
+      <p class="ec-sub">Your locker shows 6 stickers and your backpack holds 4 charms. Tap one to swap it.</p>`;
+  }
+  function ecNotice(){
+    ecShow(`<h3>Who showed up?</h3><div class="group">${ecS.bosses.map(b=>`<button type="button" class="row" data-ecpick="${b.id}">${ecMono(b.name,b.k)}<span class="t"><b>${ecEsc(b.name)}</b><small>${ecEsc(b.tells)}</small></span></button>`).join('')}
+      <button type="button" class="row" data-ecpick="new"><span class="ec-mono ec-new">+</span><span class="t"><b>Someone new</b><small>Name it later</small></span></button></div>
+      <button type="button" class="linkish" data-ec="plan">This is more than a boss</button>`);
+  }
+  function ecChoose(k){
+    const b=ecFlow.boss;ecFlow.k=k;ecFlow.len=ecFlow.len||60;
+    ecShow(`<h3>${b?ecEsc(b.name)+' noticed.':'Pick a reset'}</h3>${ecFlow.notice?'<p class="ec-sub">+3 credits for spotting it. Now pick a reset.</p>':''}
+      <div class="seg ec-seg2" role="group" aria-label="Shelf"><button type="button" data-ecshelf="cool" aria-pressed="${k==='cool'}">Cool down</button><button type="button" data-ecshelf="pow" aria-pressed="${k==='pow'}">Power up</button></div>
+      <div class="group" style="margin:10px 0">${ecShelf(k).map(r=>`<button type="button" class="row" data-ecrun="${r.id}">${ecMono(r.n,k)}<span class="t"><b>${ecEsc(r.n)}${b&&b.works===r.id?' <span class="ec-pill">Worked before</span>':''}</b><small>${ecEsc(r.src)}</small></span></button>`).join('')}</div>
+      <div class="seg ec-seg2" role="group" aria-label="Timer for quick resets"><button type="button" data-eclen="60" aria-pressed="${ecFlow.len===60}">60 seconds</button><button type="button" data-eclen="90" aria-pressed="${ecFlow.len===90}">90 seconds</button></div>`);
+  }
+  function ecRun(id){
+    const r=ecReset(id);if(!r)return;ecFlow.reset=r;
+    if(!r.quick){ecFlow.viaPlayer=true;$('#ecDialog').close();openPractice(id);return;}
+    const len=ecFlow.len||60,C=2*Math.PI*96;let left=len;
+    ecShow(`<h3 style="text-align:center">${ecEsc(r.n)}</h3>
+      <svg class="ec-ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" id="ecFg" cx="110" cy="110" r="96" stroke-dasharray="${C}" stroke-dashoffset="0"/><text x="110" y="110" id="ecNum">${left}</text></svg>
+      <p class="ec-step" id="ecStep" aria-live="polite">${ecEsc(r.steps[0])}</p><p class="ec-sub" style="text-align:center">${ecEsc(r.safe)}</p>
+      <button type="button" class="btn ec-wide" data-ec="stop">Stop early</button>`);
+    ecTimer=setInterval(()=>{left--;$('#ecNum').textContent=Math.max(left,0);$('#ecFg').style.strokeDashoffset=C*(1-left/len);
+      $('#ecStep').textContent=r.steps[Math.min(r.steps.length-1,Math.floor((len-left)/(len/r.steps.length)))];
+      if(left<=0)ecLog(true);},1000);
+  }
+  function ecLog(done){
+    ecStop();ecFlow.base=done?5:3;ecFlow.done=done;
+    ecShow(`<h3>${done?'Round done.':'Stopped early. Still counts.'}</h3><p class="ec-sub">Every answer earns the same ${ecFlow.base} credits. How do you feel now?</p>
+      <label class="ec-opt"><input type="checkbox" id="ecPaused"><span class="t"><b>I paused before reacting</b><small>+2 credits, and it adds to your pause count</small></span></label>
+      <div class="group">${[['better','A little better'],['same','About the same'],['harder','Harder']].map(([v,t])=>`<button type="button" class="row" data-eclog="${v}"><span class="t"><b>${t}</b></span></button>`).join('')}</div>`);
+  }
+  function ecAfterLog(how){
+    let n=ecFlow.base;const why=[ecFlow.done?'Round finished.':'Attempt logged.'];
+    if(!ecFlow.notice&&ecBattery()>=4){n+=2;why.push('Calm-day bonus.');}
+    const p=$('#ecPaused');if(p&&p.checked){n+=2;ecS.pauses++;ecS.pauseLog.push(ecDay());ecS.pauseLog=ecS.pauseLog.slice(-400);why.push('Pause counted.');}
+    const b=ecFlow.boss;if(b){b.tried++;if(how==='better'&&ecFlow.reset)b.works=ecFlow.reset.id;}
+    ecEarn(n,why.join(' '));
+    if(how==='harder'){ecShow(`<h3>Thanks for logging it.</h3><p>Harder counts the same. Some moments need more than a quick reset.</p>
+      <button type="button" class="btn ec-wide" data-ec="gentle">Try another reset</button><button type="button" class="btn ec-wide" data-ec="soft">Go to the Soft corner</button>
+      <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button>`);return;}
+    if(b){ecShow(`<h3>Encounter logged.</h3><p>You spotted ${ecEsc(b.name)} and tried a reset. That's the skill.</p>
+      <label class="ec-sub" for="ecNote">Add a note to its file? (+1 credit)</label><input type="text" id="ecNote" maxlength="140" placeholder="When did it show up? What gave it away?">
+      <button type="button" class="btn primary ec-wide" data-ec="savenote">Save note</button><button type="button" class="linkish" data-ec="back">Skip</button>`);return;}
+    ecRender();
+  }
+  function ecBossFile(id){
+    const b=ecS.bosses.find(x=>x.id===id);if(!b)return ecRender();const r=ecReset(b.works);
+    ecShow(`<div class="ec-row">${ecMono(b.name,b.k)}<h3 class="ec-grow" style="margin:0">${ecEsc(b.name)}</h3></div>
+      <div class="ec-card" style="margin-top:12px">${[...(b.says?[['What it says',b.says]]:[]),['Type',b.k==='cool'?'Wired, needs cool down':'Flat, needs power up'],['When it shows up',b.when],['Early tells',b.tells],['Feelings it brings',b.feels],['What works',r?r.n:'Not sure yet']].map(([l,v])=>`<p style="margin:0 0 8px"><span class="ec-sub">${l}</span><br>${ecEsc(v)}</p>`).join('')}</div>
+      <div class="ec-stats"><div class="ec-card"><span class="ec-sub">Noticed</span><b class="ec-big">${b.seen}</b></div><div class="ec-card"><span class="ec-sub">Resets tried</span><b class="ec-big">${b.tried}</b></div></div>
+      <p class="group-label">Notes</p>${b.notes.length?b.notes.map(n=>`<p class="ec-note">${ecEsc(n)}</p>`).join(''):'<p class="ec-sub">No notes yet.</p>'}
+      <button type="button" class="btn primary ec-wide" data-ecpick="${b.id}">It's here now</button>
+      <button type="button" class="linkish" data-ecdel="${b.id}">Remove this boss</button>`);
+  }
+  function ecAddBoss(){
+    ecFlow.btype='cool';
+    ecShow(`<h3>Add a boss</h3><p class="ec-sub">Give a recurring moment a name. Name the pattern, not a person in your life.</p>
+      <input type="text" id="ecBName" maxlength="40" placeholder="The Group Chat Pile-on" aria-label="Boss name">
+      <div class="seg ec-seg2" role="group" aria-label="What it does to you"><button type="button" data-ecbtype="cool" aria-pressed="true">Winds me up</button><button type="button" data-ecbtype="pow" aria-pressed="false">Drains me</button></div>
+      <input type="text" id="ecBWhen" maxlength="60" placeholder="When does it show up?" aria-label="When does it show up?">
+      <input type="text" id="ecBTells" maxlength="80" placeholder="Early tells: what do you notice first?" aria-label="Early tells">
+      <button type="button" class="btn primary ec-wide" data-ec="saveboss">Save boss</button>
+      <p class="group-label" style="margin-top:18px">Or pick a suggested one</p>${ecSugList()}`);
+  }
+  function ecRem(){
+    ecShow(`<h3>Check-in reminders</h3><p class="ec-sub">Off unless you turn them on. Pick the times that fit your day. For now, Homeroom reminds you when you open the app during a time you picked.</p>
+      ${EC_SLOTS.map(t=>`<label class="ec-opt"><input type="checkbox" data-ecrem="${t}" ${ecS.rem.includes(t)?'checked':''}><span class="t"><b>${t}</b><small>${t==='Morning'?'Before 11 AM':t==='Midday'?'11 AM to 3 PM':'After 3 PM'}</small></span></label>`).join('')}
+      <button type="button" class="btn primary ec-wide" data-ec="saverem">Save</button>`);
+  }
+  function ecToPlan(){ecStop();$('#ecDialog').close();toPack('quick');}
+  function ecToSoft(){ecStop();$('#ecDialog').close();setRoom('corners',{focusTop:false});showCorner('soft');}
+  function openEC(){if(prefs.ecOff)return;ecTab='today';$('#ecToast').hidden=true;ecRender();openDlg($('#ecDialog'));}
+  // Called by closePractice. Practices finished anywhere earn credits; ones started here come back to the log.
+  function ecPracticeClosed(k,finished){
+    if(prefs.ecOff)return;
+    if(ecFlow.viaPlayer){ecFlow.viaPlayer=false;openDlg($('#ecDialog'));ecLog(finished);return;}
+    if(finished&&PRACTICES[k]&&PRACTICES[k].corner!=='recess'){ecS.credits+=5;ecMark('st');ecUnlocks();ecSave();renderECRow();}
+  }
+  function renderECRow(){const w=$('#ecRowWrap');if(!w)return;w.hidden=!!prefs.ecOff;$('#ecRowSub').textContent=ecS.credits+' credits · '+(ecS.days[ecDay()]==='st'?'today\'s sticker earned':'bosses, resets and stickers');}
+  $('#ecTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ectab]');if(b){ecTab=b.dataset.ectab;ecRender();}});
+  $('#ecClose').addEventListener('click',()=>$('#ecDialog').close());
+  $('#ecHelp').addEventListener('click',()=>{ecMark('rest');ecSave();$('#ecDialog').close();openHelp();});
+  $('#ecDialog').addEventListener('close',()=>{ecStop();renderECRow();});
+  $('#helpFab').addEventListener('click',()=>{if(!prefs.ecOff){ecMark('rest');ecSave();}});
+  ecBody().addEventListener('click',e=>{
+    const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+    if(d.ecbat){const n=+d.ecbat,day=ecDay(),slot=ecSlot();ecS.bat[day]=ecS.bat[day]||{};const first=!ecS.bat[day][slot];ecS.bat[day][slot]=n;
+      Object.keys(ecS.bat).sort().slice(0,-60).forEach(k=>delete ecS.bat[k]);
+      if(n===1){ecMark('rest');ecSave();return ecRender();}
+      ecSave();ecRender();if(first)ecEarn(1,'Battery checked.');return;}
+    if(d.ecboss)return ecBossFile(d.ecboss);
+    if(d.ecpick){ecFlow={notice:true,len:60};ecS.ms.noticed=true;ecS.credits+=3;ecMark('st');
+      if(d.ecpick==='new'){ecSay('+3 credits. Noticed.');return ecChoose('cool');}
+      const b=ecS.bosses.find(x=>x.id===d.ecpick);if(!b)return ecRender();ecFlow.boss=b;b.seen++;ecSay('+3 credits. '+b.name+' noticed.');return ecChoose(b.k);}
+    if(d.ecshelf)return ecChoose(d.ecshelf);
+    if(d.eclen){ecFlow.len=+d.eclen;t.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));return;}
+    if(d.ecrun){if(!ecFlow.k&&!ecFlow.notice)ecFlow={len:60};return ecRun(d.ecrun);}
+    if(d.eclog)return ecAfterLog(d.eclog);
+    if(d.ecedit)return ecEditShelf(d.ecedit);
+    if(d.ecbtype){ecFlow.btype=d.ecbtype;t.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));return;}
+    if(d.ecsug){const s=EC_SUGGEST.find(x=>x.n===d.ecsug);if(!s)return;ecS.bosses.push({id:'b'+Date.now(),name:s.n,k:s.k,says:s.says,when:'Not sure yet',tells:s.t,feels:s.f,works:s.w,seen:0,tried:0,notes:[]});
+      ecS.credits+=1;ecTab='bosses';ecRender();return ecSay('+1 credit. '+s.n+' added to your bosses.');}
+    if(d.ecdel){ecS.bosses=ecS.bosses.filter(b=>b.id!==d.ecdel);ecSave();ecTab='bosses';return ecRender();}
+    if(d.ecplace){const it=EC_ITEMS.find(x=>x.id===d.ecplace);if(!it)return;const L=ecS.placed[it.kind],max=it.kind==='st'?6:4,i=L.indexOf(it.id);
+      if(i>=0)L.splice(i,1);else if(L.length<max)L.push(it.id);else return ecSay(it.kind==='st'?'Your locker is full. Tap a sticker on the door to take it off.':'Your backpack is full. Tap a charm to take it off.');
+      ecSave();return ecLocker();}
+    switch(d.ec){
+      case 'back':return ecRender();
+      case 'notice':return ecNotice();
+      case 'practice':ecFlow={len:60};return ecChoose(ecBattery()&&ecBattery()<=2?'pow':'cool');
+      case 'gentle':ecFlow={len:60};return ecChoose('cool');
+      case 'plan':return ecToPlan();
+      case 'soft':return ecToSoft();
+      case 'stop':return ecLog(false);
+      case 'pass':if(!ecPassesLeft())return;ecS.passesUsed++;ecS.ms.pass=true;ecS.days[ecDay()]='ps';ecRender();return ecSay('Hall pass used. Today counts as a rest day.');
+      case 'addboss':return ecAddBoss();
+      case 'rem':return ecRem();
+      case 'saverem':ecS.rem=[...ecBody().querySelectorAll('[data-ecrem]:checked')].map(x=>x.dataset.ecrem);ecRender();return ecSay(ecS.rem.length?'Reminders set.':'Reminders are off.');
+      case 'savenote':{const v=$('#ecNote').value.trim();if(v&&ecFlow.boss){ecFlow.boss.notes.push(v);ecS.credits+=1;ecRender();return ecSay('+1 credit. Note saved.');}return ecRender();}
+      case 'saveshelf':{const k=ecFlow.edit,v=$('#ecCustom').value.trim();let sel=[...ecBody().querySelectorAll('[data-ecslot]:checked')].map(x=>x.dataset.ecslot);
+        if(v){if(EC_NEVER.test(v))return ecSafety();const id='c_'+Date.now();ecS.custom[id]={k,n:v};sel.unshift(id);}
+        if(!sel.length)return ecSay('Pick at least one reset for this shelf.');ecS.load[k]=sel.slice(0,3);ecSave();ecTab='load';return ecRender();}
+      case 'saveboss':{const nm=$('#ecBName').value.trim(),wh=$('#ecBWhen').value.trim(),tl=$('#ecBTells').value.trim();if(!nm)return $('#ecBName').focus();
+        if(EC_NEVER.test(nm+' '+wh+' '+tl))return ecSafety();
+        ecS.bosses.push({id:'b'+Date.now(),name:nm,k:ecFlow.btype||'cool',says:'',when:wh||'Not sure yet',tells:tl||'Add these as you notice them',feels:'Add these as you notice them',works:'',seen:0,tried:0,notes:[]});
+        ecS.credits+=1;ecTab='bosses';ecRender();return ecSay('+1 credit. '+nm+' added.');}
+    }
+  });
+  function ecSafety(){ecShow(`<h3>This one deserves more than a game.</h3><p>Urges to hurt yourself, use, or restrict food aren't bosses to battle here. Your safety plan is built for them.</p>
+    <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button><p class="ec-sub">If you're in crisis in the US, call or text 988. Outside the US, contact your local crisis line.</p>`);}
+  $('#setEc').addEventListener('change',e=>{prefs.ecOff=!e.target.checked;savePrefs();renderECRow();});
+  ['#settingsBtn','#settingsHdrBtn'].forEach(s=>{const b=$(s);if(b)b.addEventListener('click',()=>{$('#setEc').checked=!prefs.ecOff;});});
+  // Opt-in reminders: a gentle note when the app opens during a time the person picked.
+  setTimeout(()=>{if(prefs.ecOff)return;const slot=ecSlot(),day=ecDay();
+    if(!ecS.rem.includes(slot)||(ecS.bat[day]&&ecS.bat[day][slot])||ecS.remSeen[slot]===day)return;
+    ecS.remSeen[slot]=day;ecSave();notify('Extra Credit: time for a '+slot.toLowerCase()+' battery check-in. It\'s in My Locker.');},2500);
+  renderECRow();
   initRooms();
 })();
 </script>
