@@ -4156,7 +4156,9 @@
       {title:'Rest and stretch',note:'Slow, gentle poses for when you need to soften.',list:['restpose','childpose','heartopener','chestopener']},
       {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
       {title:'Wake up: hand shapes',note:'Mudras are hand shapes you hold while you breathe. Sit for these.',list:['ly_brahma','ly_calm','ly_upright','ly_ganesha','ly_hasta','ly_kali']},
-      {title:'Settle: hands on heart',note:'For when you need to calm down. Sit for these.',list:['ly_eagle','ly_iamthat']},
+      {title:'Settle: hand shapes',note:'For when you need to calm down. Sit for these.',list:['ly_eagle','ly_iamthat','ly_hakini','ly_anjali','ly_jnana']},
+      {title:'Settle: breath',note:'Slow breathing to come back to yourself. Grounding is a good way to end any practice.',list:['ly_ground','ly_threepart','ly_bliss']},
+      {title:'For big feelings',note:'Each one strings a few practices together. Skip any part that doesn\'t feel right today.',list:['ly_fear','ly_anger']},
       {title:'Wake-up flow',note:'Do one, or go top to bottom. Adapted from LifeForce Yoga\'s Yoga for Your Mood card deck.',list:['ly_center','ly_warm','ly_star','ly_goddess','ly_warrior','ly_bridge','ly_rock','ly_baby','restpose','ly_return']}
     ]},
     garden:{name:'Garden corner',color:'#248A3D',deep:'#123F1D',img:'garden',alt:'Angel planting a succulent between two potted plants',list:['grounding','naturesounds','plantcare','growing','sunlight','skywatch','birds','pets','barefoot']},
@@ -4165,15 +4167,16 @@
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
-    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:29},
+    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:37},
     breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
       'Lie on your back on a bed, mat or rug. If lying down doesn\'t feel okay, sit back in a comfy chair instead.',
       'Let your legs relax apart and your arms rest a little away from your sides, palms up or down.',
-      'A pillow under your knees or a blanket over you can make this more comfortable.',
+      'A folded blanket under your head, a pillow under your knees or a blanket over you can make this more comfortable.',
       'Let your body get heavy. You don\'t have to do anything right now.',
       'Breathe naturally. If your mind wanders, notice where your body touches the floor.',
+      'Stay for 5 to 25 minutes. You can do Bliss meditation here, or listen to a guided relaxation you like.',
       'When you\'re ready, wiggle your fingers and toes, roll to one side, and come up slowly.']},
     childpose:{title:'Child\'s pose',sub:'Fold forward and rest',corner:'meditation',min:3,steps:[
       'Kneel on a soft surface. Let your big toes touch and your knees spread as wide as feels comfortable.',
@@ -4313,6 +4316,62 @@
       'Breathe out as you draw your hands back to your heart in Eagle mudra, thumbs hooked. Say or think "so hum" (soh hum). It means "I am that."',
       'Do that two more times, three rounds in all.',
       'Rest your hands in your lap. Your image or word is yours to come back to any time.']},
+    ly_hakini:{title:'Finger pushing mudra',sub:'Hakini · fingertips together for balance',corner:'meditation',min:2,steps:[
+      'Sit comfortably and let your shoulders drop.',
+      'Turn your palms toward each other in front of your belly. Press the tips of your fingers and thumbs together, like a little tent.',
+      'Breathe through your nose. Let each breath out be a little longer than the breath in.',
+      'If you like, picture something soothing, or the word "peace," just between your eyebrows.',
+      'Stay for 5 to 20 breaths, then rest your hands in your lap.']},
+    ly_anjali:{title:'Prayer mudra',sub:'Anjali · palms together at your heart',corner:'meditation',min:2,steps:[
+      'Sit tall.',
+      'Press your palms together at your heart, thumbs resting lightly on your breastbone.',
+      'Breathe through your nose, making each breath out a little longer than the breath in.',
+      'Picture something soothing, or the word "peace," in your heart.',
+      'Want a mantra? Think "so" as you breathe in and "hum" as you breathe out. Together they mean "I am that."',
+      'Stay for 5 to 20 breaths, then rest your hands in your lap.']},
+    ly_jnana:{title:'Wisdom mudra',sub:'Jnana · thumb and finger touch',corner:'meditation',min:2,steps:[
+      'Sit comfortably with your hands resting on your knees or thighs.',
+      'On each hand, touch the tip of your index finger to the tip of your thumb. Let the other fingers stay long.',
+      'Turn your palms up. Your arms can be straight or softly bent, whatever feels easy.',
+      'Breathe slowly for 5 to 20 breaths. If you like, think "Peace breathes through me now," or words of your own. It pairs well with Three-part breath.',
+      'Feeling scattered? Turn your palms down instead. Some people find that more grounding.']},
+    ly_ground:{title:'Grounding',sub:'"I am" up, "here" down',corner:'meditation',min:1,steps:[
+      'Use this to finish any practice, especially one that woke you up.',
+      'Stand with your feet hip-width apart, or sit with your feet flat on the floor.',
+      'Breathe in and imagine the breath rising from your feet to the top of your head. Silently say "I am."',
+      'Breathe out and let it travel back down to your feet, or to your seat if you\'re sitting. Silently say "here." You can add "grounded" if you like.',
+      'Do that three times in all.']},
+    ly_threepart:{title:'Three-part breath',sub:'Dirga · belly, ribs, chest',corner:'meditation',min:3,steps:[
+      'Sit or lie down. Rest your left hand on your lower belly and your right hand on your upper chest.',
+      'Breathe in deeply through your nose and let your belly rise into your hand. Breathe all the way out, drawing your belly button gently back. Do this three times.',
+      'Now breathe into your belly, then let the breath widen your ribs. Breathe out from your ribs first, then your belly. Three times.',
+      'Now fill your belly, then your ribs, then all the way up to your collarbones. Breathe out from your chest, then your ribs, then your belly. Do this 3 to 5 times.',
+      'Let your breath go back to normal. If you felt lightheaded at any point, rest and breathe naturally.']},
+    ly_bliss:{title:'Bliss meditation',sub:'"I am," then a word for each spot',corner:'meditation',min:6,steps:[
+      'Sit tall or lie down. Each time, you\'ll breathe in from your feet to the top of your head, then breathe out to one spot with a word. Stay with each one for a few breaths.',
+      'Breathe in to the top of your head: "I am." Breathe out to your feet or seat: "here."',
+      'Breathe in: "I am." Breathe out to your hips: "in the flow."',
+      'Breathe in: "I am." Breathe out to your belly, just under your ribs: "fully present."',
+      'Breathe in: "I am." Breathe out to your heart: "love."',
+      'Breathe in: "I am." Breathe out to your throat: "truth."',
+      'Breathe in: "I am." Breathe out to the spot between your eyebrows: "clarity."',
+      'Breathe in: "I am." Breathe out through the top of your head: "bliss."',
+      'Breathe in through the top of your head: "bliss." Breathe out through your heart: "love."',
+      'Breathe in: "I am." Breathe out to your feet or seat: "here." Then rest. Resting pose is a lovely next step.']},
+    ly_fear:{title:'Meet fear',sub:'Star, goddess, grounding, a calming breath',corner:'meditation',min:6,steps:[
+      'This strings a few practices together. Go at your own pace, and skip any part that doesn\'t feel right today.',
+      'Five-pointed star: stand big, feet wide and arms out. Breathe in an image of courage.',
+      'Victory goddess: step wide, bend your knees and drop down with a "ha," then rise. Do this 5 to 10 times. Only bend as far as your knees like.',
+      'Pause and ground yourself: breathe in from your feet to the top of your head ("I am") and back down ("here").',
+      'Sit down. Breathe in slowly and rest for a moment at the top, like pausing on a mountaintop. Picture something soothing from nature, or a time you felt at ease. Then breathe out slowly.',
+      'Do that breath three times in all.',
+      'To finish, bring your hands to your heart. Imagine setting down a small offering there: a smooth stone, the word "peace," or anything that means peace to you.']},
+    ly_anger:{title:'Meet anger',sub:'Power breath, slow down, grounding',corner:'meditation',min:4,steps:[
+      'This turns the hot energy of anger into focus, then helps you settle. Skip any part that doesn\'t feel right today.',
+      'Power breath: stand with your hands at your shoulders. Twist side to side as you breathe in, then twist and reach across your body with a strong "ram" (rahm) on each breath out.',
+      'Do 6 to 10 rounds. If you feel dizzy, stop and breathe normally.',
+      'Sit down and let your breath slow. Make each breath out a little longer than the breath in. Stay for a few breaths.',
+      'Finish with grounding: breathe in from your feet to the top of your head ("I am") and back down ("here"). Do it three times.']},
     ly_center:{title:'Power centering',sub:'Start here: set an intention',corner:'meditation',min:5,steps:[
       'Stand with your feet parallel and planted.',
       'Warm up with Pulling energy, then Notice the buzz. Both are in this corner.',
@@ -4759,6 +4818,10 @@
     ly_kali:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 96 L96 90 M100 72 L122 96 L104 90"/><path d="M100 92 V62"/><path class="t" d="M84 26 l-8 -6 M116 26 l8 -6 M100 18 v-8"/>',
     ly_eagle:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L78 96 L112 80 M100 72 L122 96 L88 84"/><path class="t" d="M112 80 l10 -8 M112 80 l12 -2 M112 80 l10 5 M88 84 l-10 -8 M88 84 l-12 -2 M88 84 l-10 5"/>',
     ly_iamthat:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L68 80 L52 76 M100 72 L132 80 L148 76"/><path class="t" d="M58 64 Q76 54 92 70 M86 64 L92 70 L84 72 M142 64 Q124 54 108 70 M114 64 L108 70 L116 72"/>',
+    ly_hakini:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 98 L96 104 M100 72 L124 98 L104 104"/><path d="M96 104 L100 96 L104 104"/>',
+    ly_anjali:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L80 96 L98 88 M100 72 L120 96 L102 88"/><path d="M98 88 L100 72 L102 88"/>',
+    ly_jnana:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L70 100 L58 120 M100 72 L130 100 L142 120"/><circle cx="56" cy="122" r="4"/><circle cx="144" cy="122" r="4"/>',
+    ly_threepart:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L80 96 L94 108 M100 72 L118 88 L106 80"/><path class="t" d="M64 112 Q58 92 64 72 M136 112 Q142 92 136 72"/>',
     ly_center:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L86 164 M100 104 L114 164"/><path d="M100 56 L74 100 M100 56 L126 100"/><ellipse class="t d" cx="100" cy="90" rx="62" ry="84"/>',
     ly_warm:'<circle cx="34" cy="84" r="12"/><path d="M46 88 Q100 58 150 88"/><path d="M58 88 V146 M150 88 L150 146 L178 146"/><path class="g" d="M14 148 H186"/>',
     ly_star:'<circle cx="100" cy="28" r="13"/><path d="M100 42 V104 M100 104 L66 164 M100 104 L134 164"/><path d="M28 60 H172"/><path d="M58 164 H72 M128 164 H142"/>',
@@ -4784,7 +4847,7 @@
   };
   const FOOT_OF={ly_sun:'wake',ly_bellows:'wake',ly_joy:'wake',ly_pull:'wake',ly_power:'wake',
     chestopener:'move',ly_warm:'move',ly_star:'move',ly_goddess:'move',ly_warrior:'move',ly_bridge:'move',ly_rock:'move',ly_baby:'move',
-    childpose:'move',heartopener:'move',notice:'gentle',birds:'still',walk:'out',brisk:'out',sky:'gentle'};
+    childpose:'move',ly_fear:'move',ly_anger:'wake',ly_ground:'gentle',heartopener:'move',notice:'gentle',birds:'still',walk:'out',brisk:'out',sky:'gentle'};
   function footFor(k,p){return FOOT[FOOT_OF[k]||(p.corner==='meditation'?'still':p.corner==='recess'?'move':'gentle')];}
   let pCur=null,pKey='',pIdx=0,pFocus=null;
   function openPractice(k){
@@ -4798,6 +4861,10 @@
   // A string covers every step. An array picks one per step: null there falls back to the line
   // drawing, and a nested array takes turns (for steps that move back and forth, like rocking).
   const POSE_IMG={
+    ly_ground:['start','start',['start','9a'],'start','start'],
+    ly_bliss:'9a',
+    ly_fear:['start','17',['18a','18b'],'start','9a','9a','eaglechest'],
+    ly_anger:['7aa',['7tl','7tr','7ab','7ac'],['7tl','7tr','7ab','7ac'],'9a','start'],
     ly_eagle:['eaglechest','eagle','eagle','eaglechest','9a'],
     ly_iamthat:['9a','9a','iamthat','eaglechest',['iamthat','eaglechest'],'9a'],
     ly_stair1:'1aa',
