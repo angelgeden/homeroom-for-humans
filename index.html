@@ -5648,7 +5648,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     const m={...draft,name:(draft.name||'').trim().slice(0,30)};
     if(m.kind==='photo'){m.photo=bakePhoto();if(!m.photo){m.kind='emoji';}}
     if(m.kind==='initial'&&!initialsOf(m.name)){notify('Add a name to use initials.');$('#meName').focus();return;}
-    if(writeMe(m)){closeMe();renderMe(true);notify('Avatar saved on this device.');}});
+    if(writeMe(m)){closeMe();renderMe(true);const u=prefs.ecOff?[]:ecUnlocks();if(u.length){ecSave();renderECRow();}notify('Avatar saved on this device.'+(u.length?' You earned the '+u.join(', ')+' for Extra Credit.':''));}});
   $('#meRow').addEventListener('click',openMe);$('#hrMe').addEventListener('click',openMe);
   $('#setMeEdit').addEventListener('click',()=>{$('#settingsDialog').close();openMe();});
   renderMe();
@@ -5728,25 +5728,25 @@ $('#plText').textContent=pCur.steps[pIdx];
     {id:'aplus',kind:'st',n:'A+',at:25},{id:'sprout',kind:'st',n:'Class plant',at:40},{id:'plane',kind:'st',n:'Paper airplane',at:50},{id:'crayon',kind:'st',n:'Crayon',at:75},
     {id:'snow',kind:'st',n:'Snow day',at:100},{id:'lotus',kind:'st',n:'Lotus',at:120},{id:'bus',kind:'st',n:'Field trip',at:150},{id:'whistle',kind:'st',n:'Recess whistle',at:175},
     {id:'compass',kind:'st',n:'Compass',at:225},{id:'ribbon',kind:'st',n:'Honor roll',at:250},{id:'bell',kind:'st',n:'Last bell',at:300},{id:'key',kind:'st',n:'Key to the building',at:400},
-    {id:'c-locker',kind:'ch',n:'Locker keychain',at:0},{id:'c-star',kind:'ch',n:'Gold star',ms:'Notice your first boss'},
+    {id:'c-locker',kind:'ch',n:'Locker keychain',ms:'Add your name and avatar'},{id:'c-star',kind:'ch',n:'Gold star',ms:'Notice your first boss'},
     {id:'c-coffee',kind:'ch',n:'Coffee break',ms:'Use your first hall pass'},{id:'c-bunny',kind:'ch',n:'Leopard bunny',ms:'Add 3 bosses of your own'},
     {id:'c-monstera',kind:'ch',n:'Monstera',ms:'Practice 5 times on a Ready day'},{id:'c-llama',kind:'ch',n:'Dahlia llama',ms:'Practice on 7 different days'},
     {id:'c-penguin',kind:'ch',n:'Penguin',ms:'Pause before reacting 10 times'},{id:'c-pelican',kind:'ch',n:'Pelican in a lifebuoy',ms:'Finish 10 resets'},
     {id:'c-dragon',kind:'ch',n:'Little dragon',ms:'Spot the same boss 5 times'},{id:'c-octopus',kind:'ch',n:'Octopus',ms:'Try 8 different resets'},
     {id:'c-dahlia',kind:'ch',n:'Dahlia blossom',ms:'Practice on 20 different days'}];
   const ecArt=id=>{const it=EC_ITEMS.find(x=>x.id===id);return !it?'':it.kind==='st'?`<img src="images/sticker-${id}.webp" alt="" width="96" height="96" loading="lazy">`:`<img src="images/charm-${id.slice(2)}.webp" alt="" width="128" height="128" loading="lazy">`;};
-  const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star','apple','pencil','locker'],ch:['c-locker']},cnt:{calm:0,resets:0,tried:[],added:0,pdays:[]},
+  const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star','apple','pencil','locker'],ch:[]},cnt:{calm:0,resets:0,tried:[],added:0,pdays:[]},
     load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},rem:[],remSeen:{},
     noticeLog:[],st:{},bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
   let ecS=readJSON(EC_KEY,null);if(!ecS||typeof ecS!=='object')ecS=ecFresh();
   {const f=ecFresh();for(const k in f)if(ecS[k]==null)ecS[k]=f[k];}
   const ecSave=()=>writeJSON(EC_KEY,ecS);
   {const c=ecS.cnt;['calm','resets','added'].forEach(k=>{if(typeof c[k]!=='number')c[k]=0;});['tried','pdays'].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});}
-  const ecMsDone=it=>{const c=ecS.cnt;return ({'c-star':()=>ecS.ms.noticed,'c-coffee':()=>ecS.ms.pass,'c-bunny':()=>c.added>=3,'c-monstera':()=>c.calm>=5,'c-llama':()=>c.pdays.length>=7,
+  const ecMsDone=it=>{const c=ecS.cnt;return ({'c-locker':()=>{const m=readMe();return !!(m.kind&&m.name.trim());},'c-star':()=>ecS.ms.noticed,'c-coffee':()=>ecS.ms.pass,'c-bunny':()=>c.added>=3,'c-monstera':()=>c.calm>=5,'c-llama':()=>c.pdays.length>=7,
     'c-penguin':()=>ecS.pauses>=10,'c-pelican':()=>c.resets>=10,'c-dragon':()=>ecS.bosses.some(b=>b.seen>=5),'c-octopus':()=>c.tried.length>=8,'c-dahlia':()=>c.pdays.length>=20})[it.id]();};
   // Practice counters for charms: one practice day per date; calm = practiced while checked in as Ready.
   function ecCountPractice(){const c=ecS.cnt,d=ecDay();if(!c.pdays.includes(d)){c.pdays.push(d);c.pdays=c.pdays.slice(-400);}if(ecLevel()==='ready')c.calm++;}
-  const ecOpen=it=>it.ms?!!ecMsDone(it):ecS.credits>=it.at;
+  const ecOpen=it=>ecS.got.includes(it.id)||(it.ms?!!ecMsDone(it):ecS.credits>=it.at);
   if(!ecS.got.length)ecS.got=EC_ITEMS.filter(ecOpen).map(i=>i.id);
   EC_ITEMS.forEach(it=>{if(it.at===0&&!ecS.got.includes(it.id))ecS.got.push(it.id);});
   ['st','ch'].forEach(k=>{ecS.placed[k]=(ecS.placed[k]||[]).filter(id=>{const it=EC_ITEMS.find(x=>x.id===id);return it&&it.kind===k;});});
