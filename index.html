@@ -4156,8 +4156,8 @@
       {title:'Rest and stretch',note:'Slow, gentle poses for when you need to soften.',list:['restpose','childpose','heartopener','chestopener']},
       {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
       {title:'Wake up: hand shapes',note:'Mudras are hand shapes you hold while you breathe. Sit for these.',list:['ly_brahma','ly_calm','ly_upright','ly_ganesha','ly_hasta','ly_kali']},
-      {title:'Settle: hand shapes',note:'For when you need to calm down. Sit for these.',list:['ly_eagle','ly_iamthat','ly_hakini','ly_anjali','ly_jnana']},
-      {title:'Settle: breath',note:'Slow breathing to come back to yourself. Grounding is a good way to end any practice.',list:['ly_ground','ly_threepart','ly_bliss']},
+      {title:'Settle: hand shapes',note:'For when you need to calm down. Sit for these.',list:['ly_eagle','ly_iamthat','ly_peace','ly_hakini','ly_anjali','ly_jnana']},
+      {title:'Settle: breath',note:'Slow breathing to come back to yourself. Grounding is a good way to end any practice.',list:['ly_ground','ly_threepart','ly_ocean','ly_stair3','ly_leftnostril','ly_aware','ly_bliss']},
       {title:'For big feelings',note:'Each one strings a few practices together. Skip any part that doesn\'t feel right today.',list:['ly_fear','ly_anger']},
       {title:'Wake-up flow',note:'Do one, or go top to bottom. Adapted from LifeForce Yoga\'s Yoga for Your Mood card deck.',list:['ly_center','ly_warm','ly_star','ly_goddess','ly_warrior','ly_bridge','ly_rock','ly_baby','restpose','ly_return']}
     ]},
@@ -4167,7 +4167,7 @@
     recess:{name:'Recess',color:'#2F6FA8',deep:'#16344F',img:'recess',alt:'Angel waving, holding a backpack, ready to head out',list:[]}
   };
   const PRACTICES={
-    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:37},
+    yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:42},
     breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
@@ -4358,20 +4358,52 @@
       'Breathe in: "I am." Breathe out through the top of your head: "bliss."',
       'Breathe in through the top of your head: "bliss." Breathe out through your heart: "love."',
       'Breathe in: "I am." Breathe out to your feet or seat: "here." Then rest. Resting pose is a lovely next step.']},
-    ly_fear:{title:'Meet fear',sub:'Star, goddess, grounding, a calming breath',corner:'meditation',min:6,steps:[
+    ly_fear:{title:'Meet fear',sub:'Star, goddess, stair-step breath, peaceful heart',corner:'meditation',min:6,steps:[
       'This strings a few practices together. Go at your own pace, and skip any part that doesn\'t feel right today.',
       'Five-pointed star: stand big, feet wide and arms out. Breathe in an image of courage.',
       'Victory goddess: step wide, bend your knees and drop down with a "ha," then rise. Do this 5 to 10 times. Only bend as far as your knees like.',
       'Pause and ground yourself: breathe in from your feet to the top of your head ("I am") and back down ("here").',
-      'Sit down. Breathe in slowly and rest for a moment at the top, like pausing on a mountaintop. Picture something soothing from nature, or a time you felt at ease. Then breathe out slowly.',
+      'Sit down for Stair-step breath for anxiety: breathe in through your nose in small sips, like climbing a mountain. Pause at the top and picture something soothing from nature, or a time you felt at ease. Glide back down on a slow breath out.',
       'Do that breath three times in all.',
-      'To finish, bring your hands to your heart. Imagine setting down a small offering there: a smooth stone, the word "peace," or anything that means peace to you.']},
-    ly_anger:{title:'Meet anger',sub:'Power breath, slow down, grounding',corner:'meditation',min:4,steps:[
+      'Finish with Peaceful heart: reach your arms forward as you breathe in, then bring your hands to your heart in Eagle mudra as you breathe out with "sha-ma-ya." Imagine setting a small offering on your heart: a smooth stone, the word "peace," or anything that means peace to you.']},
+    ly_anger:{title:'Meet anger',sub:'Power breath, awareness, left-side breath, grounding',corner:'meditation',min:4,steps:[
       'This turns the hot energy of anger into focus, then helps you settle. Skip any part that doesn\'t feel right today.',
       'Power breath: stand with your hands at your shoulders. Twist side to side as you breathe in, then twist and reach across your body with a strong "ram" (rahm) on each breath out.',
       'Do 6 to 10 rounds. If you feel dizzy, stop and breathe normally.',
-      'Sit down and let your breath slow. Make each breath out a little longer than the breath in. Stay for a few breaths.',
+      'Directing awareness: sit down and feel where your body touches the chair or floor. Breathe into a spot that feels heavy, then a spot that feels light. Go back and forth a few times.',
+      'Imagined left-nostril breath: breathe in up the left side of your body, from your foot to the top of your head, then breathe out down the right side. Do it three times.',
       'Finish with grounding: breathe in from your feet to the top of your head ("I am") and back down ("here"). Do it three times.']},
+    ly_peace:{title:'Peaceful heart',sub:'"Sha-ma-ya" · reach out, bring peace home',corner:'meditation',min:2,steps:[
+      'Sit comfortably. Let your eyes soften or close.',
+      'Bring something soothing to mind: a place in nature, or a time you felt calm and at ease. Or choose a word like "peace."',
+      'Breathe in as you reach your arms forward in front of your heart. Pause and see your image or word. Sore shoulders? Keep the reach small.',
+      'Breathe out as you draw your hands to your heart in Eagle mudra, thumbs hooked. Chant "sha-ma-ya" (shah-mah-yah), a sound for peace in several languages.',
+      'Do that two more times, three rounds in all.',
+      'Rest your hands in your lap.']},
+    ly_stair3:{title:'Stair-step breath for anxiety',sub:'Anuloma krama · climb up, glide down',corner:'meditation',min:2,steps:[
+      'Sit or lie down. This one is for anxious or panicky moments.',
+      'Breathe in through your nose in small sips, three to six of them, like climbing steps up a mountain, until your lungs feel full.',
+      'At the top, picture something beautiful. It can change or stay the same. Or use a word like "peace."',
+      'Breathe out slowly and smoothly through your nose. Picture a glass elevator gliding you back down the mountain.',
+      'Do that three times in all.']},
+    ly_ocean:{title:'Ocean breath',sub:'Ujjayi · a soft wave in your throat',corner:'meditation',min:3,steps:[
+      'Sit comfortably. Relax your jaw and let your tongue rest away from the roof of your mouth.',
+      'To learn the sound, breathe out through your mouth while gently narrowing the back of your throat, like fogging up a mirror. It should sound like a wave. Listen for it on the breath in too.',
+      'Once that feels easy, close your mouth. Keep the same soft narrowing and breathe through your nose, with a quiet wave sound in and out, like water over pebbles.',
+      'Stay for 10 to 20 breaths. If it feels strained or you get lightheaded, go back to normal breathing.',
+      'You can keep this breath going while you move into, hold and come out of other poses.']},
+    ly_leftnostril:{title:'Imagined left-nostril breath',sub:'Up the left side, down the right',corner:'meditation',min:2,steps:[
+      'Sit or stand. You don\'t touch your nose for this one. It all happens in your imagination.',
+      'Breathe in and imagine the breath rising from the sole of your left foot, up the left side of your body, to the top of your head. Notice each part as it passes.',
+      'Breathe out and imagine it flowing down the right side of your body, part by part, out through your right foot, or the right side of your seat if you\'re sitting.',
+      'Do that three times in all.']},
+    ly_aware:{title:'Directing awareness',sub:'Body heavy, body light',corner:'meditation',min:2,steps:[
+      'Use this after a calming practice. Sit or lie down.',
+      'Feel the places where your body touches the chair, bed or floor.',
+      'Find a spot in your body that feels heavy. Breathe into that heaviness.',
+      'Find a spot that feels light or bright. Breathe into that lightness.',
+      'Go back and forth between them for a few breaths.',
+      'Body heavy, body light. Your body is always right here, even when your mind wanders to the past or the future. Give yourself a moment to just be here.']},
     ly_center:{title:'Power centering',sub:'Start here: set an intention',corner:'meditation',min:5,steps:[
       'Stand with your feet parallel and planted.',
       'Warm up with Pulling energy, then Notice the buzz. Both are in this corner.',
@@ -4863,8 +4895,13 @@
   const POSE_IMG={
     ly_ground:['start','start',['start','9a'],'start','start'],
     ly_bliss:'9a',
-    ly_fear:['start','17',['18a','18b'],'start','9a','9a','eaglechest'],
-    ly_anger:['7aa',['7tl','7tr','7ab','7ac'],['7tl','7tr','7ab','7ac'],'9a','start'],
+    ly_fear:['start','17',['18a','18b'],'start','1aa','1aa',['iamthat','eaglechest']],
+    ly_peace:['9a','9a','iamthat','eaglechest',['iamthat','eaglechest'],'9a'],
+    ly_stair3:[['1aa','2aa'],'1aa','1aa','1aa','1aa'],
+    ly_ocean:'9a',
+    ly_leftnostril:[['9a','start'],'9a','9a','9a'],
+    ly_aware:[['9a','23'],'9a','9a','9a','9a','9a'],
+    ly_anger:['7aa',['7tl','7tr','7ab','7ac'],['7tl','7tr','7ab','7ac'],'9a','9a','start'],
     ly_eagle:['eaglechest','eagle','eagle','eaglechest','9a'],
     ly_iamthat:['9a','9a','iamthat','eaglechest',['iamthat','eaglechest'],'9a'],
     ly_stair1:'1aa',
