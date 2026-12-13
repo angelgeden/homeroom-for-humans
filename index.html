@@ -4852,7 +4852,7 @@
     else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
   const FIGS={
-    palmbreath:'<path d="M131 168 L138 150 L142 114 L140 109 L167 67 L168 65 L167 62 L166 60 L163 59 L159 59 L133 98 L132 98 L129 96 L124 96 L124 94 L136 36 L135 33 L134 31 L130 30 L127 31 L124 35 L110 96 L109 97 L105 97 L104 96 L102 27 L99 23 L96 22 L93 22 L91 25 L90 28 L92 97 L91 99 L86 99 L85 98 L70 43 L66 40 L61 40 L59 43 L58 48 L73 101 L70 115 L68 116 L39 98 L36 98 L33 100 L32 104 L33 108 L68 132 L76 168"/><path class="t d" d="M62 136 L29 113 L25 107 L25 101 L27 97 L31 93 L35 91 L40 91 L45 93 L65 106 L66 101 L52 49 L52 42 L56 36 L61 34 L68 34 L73 37 L76 42 L85 73 L84 26 L85 21 L89 17 L93 16 L98 16 L105 19 L108 25 L110 69 L118 33 L120 28 L125 24 L132 23 L138 26 L142 31 L142 38 L131 89 L152 57 L155 54 L160 52 L166 53 L170 55 L173 60 L174 65 L172 70 L147 109 L148 115 L145 150"/><circle class="t" cx="62" cy="136" r="5" fill="#fff"/>',
+    palmbreath:'<path d="M131 168 L138 150 L142 114 L140 109 L167 67 L168 65 L167 62 L166 60 L163 59 L159 59 L133 98 L132 98 L129 96 L124 96 L124 94 L136 36 L135 33 L134 31 L130 30 L127 31 L124 35 L110 96 L109 97 L105 97 L104 96 L102 27 L99 23 L96 22 L93 22 L91 25 L90 28 L92 97 L91 99 L86 99 L85 98 L70 43 L66 40 L61 40 L59 43 L58 48 L73 101 L70 115 L68 116 L39 98 L36 98 L33 100 L32 104 L33 108 L68 132 L76 168"/><path class="t d" d="M62 136 L29 113 L25 107 L25 101 L27 97 L31 93 L35 91 L40 91 L45 93 L65 106 L66 101 L52 49 L52 42 L56 36 L61 34 L68 34 L73 37 L76 42 L85 73 L84 26 L85 21 L89 17 L93 16 L98 16 L105 19 L108 25 L110 69 L118 33 L120 28 L125 24 L132 23 L138 26 L142 31 L142 38 L131 89 L152 57 L155 54 L160 52 L166 53 L170 55 L173 60 L174 65 L172 70 L147 109 L148 115 L145 150"/><path id="pbP" d="M62 136 L29 113 L25 107 L25 101 L27 97 L31 93 L35 91 L40 91 L45 93 L65 106 L66 101 L52 49 L52 42 L56 36 L61 34 L68 34 L73 37 L76 42 L85 73 L84 26 L85 21 L89 17 L93 16 L98 16 L105 19 L108 25 L110 69 L118 33 L120 28 L125 24 L132 23 L138 26 L142 31 L142 38 L131 89 L152 57 L155 54 L160 52 L166 53 L170 55 L173 60 L174 65 L172 70 L147 109 L148 115 L145 150" style="stroke:#F2B33D;stroke-width:5;stroke-dasharray:0 9999"/><circle id="pbDot" cx="62" cy="136" r="5.5" style="fill:#F2B33D;stroke:rgba(242,179,61,.4);stroke-width:5"/><text id="pbCap" x="4" y="14" style="fill:#fff;stroke:none;font:600 11px Inter,system-ui,sans-serif"></text>',
     ly_stair1:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M146 118 h12 v-12 h12 v-12 h12 v-12"/>',
     ly_stair2:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M136 118 h9 v-12 h9 v-12 h9 v12 h9 v12 h9"/>',
     ly_sun:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L128 92 L108 56"/><circle class="t" cx="160" cy="34" r="9"/><path class="t" d="M160 16 v6 M160 46 v6 M142 34 h6 M172 34 h6 M147 21 l4 4 M169 43 l4 4 M147 47 l4 -4 M169 25 l4 -4"/>',
@@ -4951,7 +4951,26 @@
     restpose:'23',
     ly_return:['23','23','23',['24a','21a'],'23','23','24']};
   let poseTimer=0;
-  function stopPoseTimer(){clearInterval(poseTimer);poseTimer=0;}
+  function stopPoseTimer(){clearInterval(poseTimer);poseTimer=0;cancelAnimationFrame(pbRaf);pbRaf=0;}
+  // Palm breathing: a line traces the fingers in time with the step (in 4s up, pause, out 6s down, pause).
+  const PB_MARKS=[0.0, 0.0895, 0.158, 0.2793, 0.358, 0.4613, 0.5515, 0.6376, 0.7493, 0.8327, 1.0];let pbRaf=0;
+  function palmTrace(step){
+    const P=$('#pbP'),D=$('#pbDot'),C=$('#pbCap');if(!P)return;
+    const L=P.getTotalLength(),M=PB_MARKS,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const put=(f,cap,dot=true)=>{P.style.strokeDasharray=(f*L)+' '+(L+10);const pt=P.getPointAtLength(f*L);D.setAttribute('cx',pt.x);D.setAttribute('cy',pt.y);D.style.display=dot?'':'none';C.textContent=cap;};
+    const fing=k=>[[M[2*k],M[2*k+1],4,'Breathe in'],[M[2*k+1],M[2*k+1],1,'Pause'],[M[2*k+1],M[2*k+2],6,'Breathe out'],[M[2*k+2],M[2*k+2],1,'Pause']];
+    let tl=null;
+    if(step<=1)put(0,'Start here');
+    else if(step===2){if(still)put(M[1],'Breathe in');else tl=[[0,M[1],4,'Breathe in'],[M[1],M[1],1.5,'Pause']];}
+    else if(step===3)put(M[1],'Pause');
+    else if(step===4){if(still)put(M[2],'Breathe out');else tl=[[M[1],M[2],6,'Breathe out'],[M[2],M[2],1.5,'Pause']];}
+    else if(step<=6){if(still)put(1,'In up, out down',false);else{tl=[];for(let k=0;k<5;k++)tl.push(...fing(k));tl.push([1,1,2,'Rest']);}}
+    else put(1,'',false);
+    if(!tl)return;
+    const total=tl.reduce((a,x)=>a+x[2],0);let t0=performance.now();
+    const tick=now=>{let t=((now-t0)/1000)%total;for(const [a,b,d,cap] of tl){if(t<=d){put(a+(b-a)*(t/d),cap);break;}t-=d;}pbRaf=requestAnimationFrame(tick);};
+    pbRaf=requestAnimationFrame(tick);
+  }
   function renderArt(k,i){
     stopPoseTimer();
     const C=CORNERS[pCur.corner],im=$('#plImg'),fg=$('#plFig');
@@ -4965,6 +4984,7 @@
     im.classList.toggle('pose-img',!!seq.length);
     fg.toggleAttribute('hidden',!hasFig);im.hidden=hasFig;fg.innerHTML=hasFig?FIGS[k]:'';
     fg.setAttribute('aria-label',hasFig?'Line drawing: '+pCur.title:'');$('#plArt').classList.toggle('has-fig',hasFig);
+    if(hasFig&&k==='palmbreath')palmTrace(i);
   }
   function renderPractice(){
     const n=pCur.steps.length;
