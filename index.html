@@ -234,6 +234,7 @@
     .bmodes{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:30px}
     .bmodes button{border:0;background:transparent;color:#dfe3f3;border-radius:30px;padding:8px 14px;font-weight:700;font-size:.88rem}
     .bmodes button[aria-pressed="true"]{background:#fff;color:#22263b}
+    #bGo{border:0;background:#F2B33D;color:#1F1D1A;border-radius:30px;padding:12px 40px;font-weight:800;font-size:1rem;min-height:48px;margin-bottom:10px}
     #bDone{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:30px;padding:12px 28px;font-weight:800;font-size:1rem;min-height:48px}
     #rateDialog output{display:block;text-align:center;font-size:2.6rem;font-weight:900;color:#2c3350;margin:4px 0}
     #rateDialog input[type=range]{width:100%;accent-color:var(--accent);height:40px;padding:0;border:0;min-height:auto}
@@ -1157,6 +1158,12 @@
     .ec-tile.lock{opacity:.55;cursor:default}.ec-tile.lock .ic{background:var(--surface)}
     .ec-tile[aria-pressed="true"]{outline:2px solid #F2B33D}
     .ec-tile small{font-weight:400;color:var(--muted);font-size:.72rem}
+    .ec-home .ec-bat button{background:var(--surface2)}
+    .ec-dip{margin:8px 0 0;font-weight:600}
+    .ec-dbar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}
+    .ec-dbar i{height:12px;border-radius:6px;background:var(--surface);overflow:hidden;display:block}
+    .ec-dbar b{display:block;height:100%;background:var(--muted);border-radius:6px}.ec-dbar b.lo{background:#F2B33D}
+    .ec-dbar em{font-style:normal;color:var(--muted);text-align:right}
     @media(prefers-reduced-motion:reduce){.ec-ring .fg{transition:none}}
 </style>
 </head>
@@ -1369,6 +1376,14 @@
         <button type="button" data-hstress="ill"><i aria-hidden="true"></i>Not okay</button>
       </div>
       <p class="note">Your answer opens the next step in your safety plan.</p>
+    </div>
+
+    <div class="card ec-home" id="ecHome" hidden>
+      <div class="ec-row"><p class="kicker ec-grow" id="ecHomeKicker">Extra Credit</p><button type="button" class="linkish" data-go="extracredit">Open</button></div>
+      <h2 id="ecHomeTitle" style="margin:4px 0 2px">How's your battery?</h2>
+      <div class="ec-bat" id="ecHomeBat" role="group" aria-labelledby="ecHomeTitle"></div>
+      <p class="ec-sub" id="ecHomeStat" style="margin:8px 0 0"></p>
+      <p class="ec-dip" id="ecHomeDip" hidden></p>
     </div>
 
 
@@ -1648,6 +1663,7 @@
   <div id="bSecs"></div>
   <div id="bStats">0 breaths · 0:00</div>
   <p style="max-width:320px;text-align:center;opacity:.75;font-size:.85rem;margin:6px 16px 0">Breath focus not feeling right? Keep your eyes open and notice your feet on the floor instead.</p>
+  <button type="button" id="bGo">Start</button>
   <button type="button" id="bDone">I'm done</button>
 </div>
 <dialog id="rateDialog" aria-labelledby="rateTitle">
@@ -1728,7 +1744,7 @@
       <p>Quick exit leaves the app right away and opens an ordinary web page, in case someone checks your phone. It doesn't erase your browser history.</p>
       <label class="toggle-row"><input type="checkbox" id="setQexit"> <span>Show a Quick exit button on every screen</span></label>
       <label class="toggle-row"><input type="checkbox" id="setRel"> <span>Show the Relationship check in Tools</span></label>
-      <label class="toggle-row"><input type="checkbox" id="setEc"> <span>Show Extra Credit in My Locker</span></label>
+      <label class="toggle-row"><input type="checkbox" id="setEc"> <span>Show Extra Credit (Homeroom card and My Locker)</span></label>
     </section>
     <section class="set-sec">
       <h3>My plans</h3>
@@ -2535,7 +2551,7 @@
   //  Guided breathing
   // =====================================================================
   const PATTERNS={calm:[['Breathe in',4,1],['Breathe out',6,0]],box:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]],relaxed:[['Breathe in',4,1],['Pause',2,1],['Breathe out',4,0],['Pause',2,0]]};
-  let bMode='calm',bTimer=null,bTick=null,bBreaths=0,bStart=0,wakeLock=null,lastFocus=null;
+  let bMode='calm',bTimer=null,bTick=null,bBreaths=0,bStart=0,wakeLock=null,lastFocus=null,bOn=false;
   function bStatsText(){const s=Math.floor((Date.now()-bStart)/1000);$('#bStats').textContent=`${bBreaths} ${bBreaths===1?'breath':'breaths'} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
   function runPhase(i){
     const pat=PATTERNS[bMode],[label,secs,big]=pat[i%pat.length];
@@ -2550,11 +2566,10 @@
   function openBreathe(){
     lastFocus=document.activeElement;
     $('#breathe').classList.remove('hidden');document.body.style.overflow='hidden';
-    bBreaths=0;bStart=Date.now();
+    bBreaths=0;bOn=false;clearTimeout(bTimer);clearInterval(bTick);
     const c=$('#bCircle');c.style.transitionDuration='0s';c.style.transform='scale(.55)';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>runPhase(0)));
-    try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{wakeLock=l;}).catch(()=>{});}catch(e){}
-    $('#bDone').focus();
+    $('#bPhase').textContent='Pick a pattern, then tap Start';$('#bSecs').textContent='';$('#bStats').textContent='0 breaths · 0:00';
+    $('#bGo').hidden=false;$('#bGo').focus();
   }
   function closeBreathe(){
     clearTimeout(bTimer);clearInterval(bTick);
@@ -2566,8 +2581,13 @@
   }
   document.querySelectorAll('[data-bmode]').forEach(b=>b.addEventListener('click',()=>{
     bMode=b.dataset.bmode;document.querySelectorAll('[data-bmode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    bBreaths=0;bStart=Date.now();runPhase(0);
+    if(bOn){bBreaths=0;bStart=Date.now();runPhase(0);}
   }));
+  $('#bGo').addEventListener('click',()=>{
+    $('#bGo').hidden=true;bOn=true;bBreaths=0;bStart=Date.now();runPhase(0);
+    try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{wakeLock=l;}).catch(()=>{});}catch(e){}
+    $('#bDone').focus();
+  });
   $('#bDone').addEventListener('click',closeBreathe);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#breathe').classList.contains('hidden'))closeBreathe();});
   $('#breatheBtn').addEventListener('click',()=>startSkill('Breathing',null));
@@ -4846,6 +4866,7 @@
   }
   function renderHomeroom(){
     renderAnnouncements();
+    try{renderECHome();}catch(e){}
     const h=new Date().getHours(),name=(readMe().name||(plan.meta&&plan.meta.name)||'').trim().split(/\s+/)[0];
     $('#hrGreet').textContent='Check in';void h;void name;
     const rk=todayRecess();$('#hrRecessTitle').textContent=PRACTICES[rk].title;$('#hrRecessMeta').textContent='Recess · '+PRACTICES[rk].min+' min';
@@ -5715,7 +5736,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     {id:'pause',kind:'ch',n:'Pause button',ms:'Pause before reacting 10 times'}];
   const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star'],ch:['locker']},
     load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},rem:[],remSeen:{},
-    bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
+    noticeLog:[],bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
   let ecS=readJSON(EC_KEY,null);if(!ecS||typeof ecS!=='object')ecS=ecFresh();
   {const f=ecFresh();for(const k in f)if(ecS[k]==null)ecS[k]=f[k];}
   const ecSave=()=>writeJSON(EC_KEY,ecS);
@@ -5753,7 +5774,8 @@ $('#plText').textContent=pCur.steps[pIdx];
       <div class="ec-card"><div class="ec-row"><b class="ec-grow">This week</b><span class="ec-pill">${left} hall pass${left===1?'':'es'} left</span></div>
         <div class="ec-week">${week}</div>
         <p class="ec-sub">Any attempt earns today's sticker. A hall pass marks a rest day, so it still counts toward the week.</p>
-        ${!ecS.days[today]&&left?'<button type="button" class="linkish" data-ec="pass">Use a hall pass for today</button>':''}</div>`;
+        ${!ecS.days[today]&&left?'<button type="button" class="linkish" data-ec="pass">Use a hall pass for today</button>':''}</div>
+      ${ecDipCard()}`;
   }
   function ecQuiet(){
     ecBody().innerHTML=`<div class="ec-card"><h3>Low battery. That's okay.</h3><p>No credits or timers right now. Here are a few places to go.</p>${ecBat()}</div>
@@ -5879,11 +5901,51 @@ $('#plText').textContent=pCur.steps[pIdx];
     if(ecFlow.viaPlayer){ecFlow.viaPlayer=false;openDlg($('#ecDialog'));ecLog(finished);return;}
     if(finished&&PRACTICES[k]&&PRACTICES[k].corner!=='recess'){ecS.credits+=5;ecMark('st');ecUnlocks();ecSave();renderECRow();}
   }
+  // When your dips land: average battery per part of the day over the last 14 days.
+  function ecDips(){
+    const cut=new Date();cut.setDate(cut.getDate()-13);const from=ecDay(cut),sum={},cnt={};let total=0;
+    Object.keys(ecS.bat).forEach(d=>{if(d<from)return;const b=ecS.bat[d];EC_SLOTS.forEach(s=>{if(b[s]){sum[s]=(sum[s]||0)+b[s];cnt[s]=(cnt[s]||0)+1;total++;}});});
+    const avg=EC_SLOTS.filter(s=>cnt[s]).map(s=>({s,a:sum[s]/cnt[s],n:cnt[s]}));
+    if(total<5)return {ready:false,left:5-total,avg};
+    const ok=avg.filter(x=>x.n>=2);if(ok.length<2)return {ready:false,left:0,avg,needSlots:true};
+    const lo=ok.reduce((a,b)=>b.a<a.a?b:a),hi=ok.reduce((a,b)=>b.a>a.a?b:a);
+    return {ready:true,avg,lo,hi,steady:hi.a-lo.a<0.6};
+  }
+  const ecSlotWord=s=>s==='After work or school'?'after work or school':s==='Morning'?'in the morning':'at midday';
+  function ecDipText(D){
+    if(!D.ready)return D.needSlots?'Check in at a couple of different times of day to see when your dips land.':'Check in '+D.left+' more time'+(D.left===1?'':'s')+' to see when your dips usually land.';
+    if(D.steady)return 'Your battery has been fairly steady across the day lately.';
+    return 'Your battery usually runs lowest '+ecSlotWord(D.lo.s)+' (about '+D.lo.a.toFixed(1)+' of 5). Is a boss showing up then?';
+  }
+  function ecDipCard(){
+    const D=ecDips();
+    const bars=EC_SLOTS.map(s=>{const x=D.avg.find(v=>v.s===s);const w=x?Math.round(x.a/5*100):0;
+      return `<div class="ec-dbar"><span>${s==='After work or school'?'After work':s}</span><i><b style="width:${w}%" class="${D.ready&&!D.steady&&D.lo.s===s?'lo':''}"></b></i><em>${x?x.a.toFixed(1):'–'}</em></div>`;}).join('');
+    return `<div class="ec-card"><b>When your dips land</b><p class="ec-sub">Your average battery for each part of the day, last 14 days.</p>${bars}
+      <p style="margin:10px 0 0">${ecEsc(ecDipText(D))}</p>${D.ready&&!D.steady?`<button type="button" class="linkish" data-ecdipboss="${ecEsc(D.lo.s)}">Name a boss for ${ecEsc(ecSlotWord(D.lo.s))}</button>`:''}</div>`;
+  }
+  function renderECHome(){
+    const c=$('#ecHome');if(!c)return;c.hidden=!!prefs.ecOff;if(prefs.ecOff)return;
+    const b=ecBattery(),slot=ecSlot();
+    $('#ecHomeTitle').textContent=b?'Battery: '+b+' of 5':'How\'s your battery?';
+    $('#ecHomeKicker').textContent='Extra Credit · '+slot;
+    $('#ecHomeBat').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-echbat="${n}" aria-pressed="${b===n}" aria-label="${n} of 5"><span>${n}</span><i style="width:${n*18}%"></i></button>`).join('');
+    const m=ecDay(ecMonday()),seen=ecS.noticeLog.filter(d=>d>=m).length,pz=ecWeekPauses();
+    $('#ecHomeStat').textContent=ecS.credits+(ecS.credits===1?' credit · ':' credits · ')+(seen?seen+' boss'+(seen===1?'':'es')+' spotted this week':'no bosses spotted yet this week')+(pz?' · '+pz+' pause'+(pz===1?'':'s'):'');
+    const D=ecDips(),dip=$('#ecHomeDip');dip.hidden=!D.ready||D.steady;if(!dip.hidden)dip.textContent=ecDipText(D);
+  }
+  $('#ecHome').addEventListener('click',e=>{const t=e.target.closest('[data-echbat]');if(!t)return;
+    const n=+t.dataset.echbat,day=ecDay(),slot=ecSlot();ecS.bat[day]=ecS.bat[day]||{};const first=!ecS.bat[day][slot];ecS.bat[day][slot]=n;
+    if(n===1){ecMark('rest');ecSave();renderECHome();ecTab='today';$('#ecToast').hidden=true;ecRender();openDlg($('#ecDialog'));return;}
+    let msg='Battery saved.';if(first){ecS.credits+=1;ecMark('st');msg='+1 credit. Battery checked.';}
+    const u=ecUnlocks();if(u.length)msg+=' Unlocked: '+u.join(', ')+'.';
+    if(n===2)msg+=' Running low. Extra Credit has a quick reset when you want one.';
+    ecSave();renderECHome();renderECRow();notify(msg);});
   function renderECRow(){const w=$('#ecRowWrap');if(!w)return;w.hidden=!!prefs.ecOff;$('#ecRowSub').textContent=ecS.credits+' credits · '+(ecS.days[ecDay()]==='st'?'today\'s sticker earned':'bosses, resets and stickers');}
   $('#ecTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ectab]');if(b){ecTab=b.dataset.ectab;ecRender();}});
   $('#ecClose').addEventListener('click',()=>$('#ecDialog').close());
   $('#ecHelp').addEventListener('click',()=>{ecMark('rest');ecSave();$('#ecDialog').close();openHelp();});
-  $('#ecDialog').addEventListener('close',()=>{ecStop();renderECRow();});
+  $('#ecDialog').addEventListener('close',()=>{ecStop();renderECRow();renderECHome();});
   $('#helpFab').addEventListener('click',()=>{if(!prefs.ecOff){ecMark('rest');ecSave();}});
   ecBody().addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -5892,7 +5954,8 @@ $('#plText').textContent=pCur.steps[pIdx];
       if(n===1){ecMark('rest');ecSave();return ecRender();}
       ecSave();ecRender();if(first)ecEarn(1,'Battery checked.');return;}
     if(d.ecboss)return ecBossFile(d.ecboss);
-    if(d.ecpick){ecFlow={notice:true,len:60};ecS.ms.noticed=true;ecS.credits+=3;ecMark('st');
+    if(d.ecdipboss){ecAddBoss();$('#ecBWhen').value=d.ecdipboss==='After work or school'?'After work or school':d.ecdipboss==='Morning'?'Mornings':'Midday';$('#ecBName').focus();return;}
+    if(d.ecpick){ecFlow={notice:true,len:60};ecS.ms.noticed=true;ecS.credits+=3;ecMark('st');ecS.noticeLog.push(ecDay());ecS.noticeLog=ecS.noticeLog.slice(-400);
       if(d.ecpick==='new'){ecSay('+3 credits. Noticed.');return ecChoose('cool');}
       const b=ecS.bosses.find(x=>x.id===d.ecpick);if(!b)return ecRender();ecFlow.boss=b;b.seen++;ecSay('+3 credits. '+b.name+' noticed.');return ecChoose(b.k);}
     if(d.ecshelf)return ecChoose(d.ecshelf);
@@ -5931,13 +5994,13 @@ $('#plText').textContent=pCur.steps[pIdx];
   });
   function ecSafety(){ecShow(`<h3>This one deserves more than a game.</h3><p>Urges to hurt yourself, use, or restrict food aren't bosses to battle here. Your safety plan is built for them.</p>
     <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button><p class="ec-sub">If you're in crisis in the US, call or text 988. Outside the US, contact your local crisis line.</p>`);}
-  $('#setEc').addEventListener('change',e=>{prefs.ecOff=!e.target.checked;savePrefs();renderECRow();});
+  $('#setEc').addEventListener('change',e=>{prefs.ecOff=!e.target.checked;savePrefs();renderECRow();renderECHome();});
   ['#settingsBtn','#settingsHdrBtn'].forEach(s=>{const b=$(s);if(b)b.addEventListener('click',()=>{$('#setEc').checked=!prefs.ecOff;});});
   // Opt-in reminders: a gentle note when the app opens during a time the person picked.
   setTimeout(()=>{if(prefs.ecOff)return;const slot=ecSlot(),day=ecDay();
     if(!ecS.rem.includes(slot)||(ecS.bat[day]&&ecS.bat[day][slot])||ecS.remSeen[slot]===day)return;
     ecS.remSeen[slot]=day;ecSave();notify('Extra Credit: time for a '+slot.toLowerCase()+' battery check-in. It\'s in My Locker.');},2500);
-  renderECRow();
+  renderECRow();renderECHome();
   initRooms();
 })();
 </script>
