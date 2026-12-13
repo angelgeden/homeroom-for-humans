@@ -1158,8 +1158,8 @@
     .ec-tile.lock{opacity:.55;cursor:default}.ec-tile.lock .ic{background:var(--surface)}
     .ec-tile[aria-pressed="true"]{outline:2px solid #F2B33D}
     .ec-tile small{font-weight:400;color:var(--muted);font-size:.72rem}
-    .ec-home .ec-bat button{background:var(--surface2)}
-    .ec-dip{margin:8px 0 0;font-weight:600}
+    #ecHome{margin-top:-4px}
+    #ecHome .ec-dip{display:block;color:var(--ink);margin-top:2px}
     .ec-dbar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}
     .ec-dbar i{height:12px;border-radius:6px;background:var(--surface);overflow:hidden;display:block}
     .ec-dbar b{display:block;height:100%;background:var(--muted);border-radius:6px}.ec-dbar b.lo{background:#F2B33D}
@@ -1378,14 +1378,9 @@
       <p class="note">Your answer opens the next step in your safety plan.</p>
     </div>
 
-    <div class="card ec-home" id="ecHome" hidden>
-      <div class="ec-row"><p class="kicker ec-grow" id="ecHomeKicker">Extra Credit</p><button type="button" class="linkish" data-go="extracredit">Open</button></div>
-      <h2 id="ecHomeTitle" style="margin:4px 0 2px">How's your battery?</h2>
-      <div class="ec-bat" id="ecHomeBat" role="group" aria-labelledby="ecHomeTitle"></div>
-      <p class="ec-sub" id="ecHomeStat" style="margin:8px 0 0"></p>
-      <p class="ec-dip" id="ecHomeDip" hidden></p>
+    <div class="group" id="ecHome" hidden>
+      <button type="button" class="row" data-go="extracredit"><span class="ico" style="background:#F2B33D;color:#1F1D1A"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.1l-5.6 3.4 1.6-6.3-5-4.2 6.5-.5z"/></svg></span><span class="t"><b>Extra Credit</b><small id="ecHomeStat"></small><small id="ecHomeDip" class="ec-dip" hidden></small></span><span class="chev">›</span></button>
     </div>
-
 
     <button type="button" class="recess-card c-recess" data-go="recess">
       <span class="hill" aria-hidden="true"></span>
@@ -5736,7 +5731,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     {id:'pause',kind:'ch',n:'Pause button',ms:'Pause before reacting 10 times'}];
   const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star'],ch:['locker']},
     load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},rem:[],remSeen:{},
-    noticeLog:[],bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
+    noticeLog:[],st:{},bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
   let ecS=readJSON(EC_KEY,null);if(!ecS||typeof ecS!=='object')ecS=ecFresh();
   {const f=ecFresh();for(const k in f)if(ecS[k]==null)ecS[k]=f[k];}
   const ecSave=()=>writeJSON(EC_KEY,ecS);
@@ -5745,7 +5740,18 @@ $('#plText').textContent=pCur.steps[pIdx];
   if(!ecS.got.length)ecS.got=EC_ITEMS.filter(ecOpen).map(i=>i.id);
   function ecUnlocks(){const n=EC_ITEMS.filter(it=>ecOpen(it)&&!ecS.got.includes(it.id));n.forEach(it=>ecS.got.push(it.id));return n.map(it=>it.n+(it.kind==='st'?' sticker':' charm'));}
   function ecMark(v){const d=ecDay();if(ecS.days[d]!=='st')ecS.days[d]=v;}
-  function ecBattery(){const b=ecS.bat[ecDay()];if(!b)return 0;const s=b[ecSlot()];if(s)return s;const v=Object.values(b);return v.length?v[v.length-1]:0;}
+  // One check-in: Homeroom's stress check (Ready, Reacting, Hurting, Not okay) is Extra Credit's check-in too.
+  const EC_LV={ready:{n:'Ready',s:1},reacting:{n:'Reacting',s:2},injured:{n:'Hurting',s:3},ill:{n:'Not okay',s:4}};
+  function ecLevel(){const b=ecS.st[ecDay()];if(!b)return '';const s=b[ecSlot()];if(s)return s;const v=Object.values(b);return v.length?v[v.length-1]:'';}
+  const ecHard=k=>k==='injured'||k==='ill';
+  function ecStress(k){
+    if(prefs.ecOff||!EC_LV[k])return;const day=ecDay(),slot=ecSlot();ecS.st[day]=ecS.st[day]||{};const first=!ecS.st[day][slot];ecS.st[day][slot]=k;
+    Object.keys(ecS.st).sort().slice(0,-60).forEach(x=>delete ecS.st[x]);
+    if(ecHard(k))ecMark('rest');else if(first){ecS.credits+=1;ecMark('st');ecUnlocks();}
+    ecSave();renderECHome();renderECRow();
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stressCard [data-stress]');if(b)ecStress(b.dataset.stress);});
+  function ecToCheckin(){ecStop();$('#ecDialog').close();runAction('stress');}
   function ecPassesLeft(){const w=ecDay(ecMonday());if(ecS.passWeek!==w){ecS.passWeek=w;ecS.passesUsed=0;}return Math.max(0,2-ecS.passesUsed);}
   function ecWeekPauses(){const m=ecDay(ecMonday());return ecS.pauseLog.filter(d=>d>=m).length;}
   let ecTab='today',ecTimer=null,ecFlow={};
@@ -5757,19 +5763,19 @@ $('#plText').textContent=pCur.steps[pIdx];
   function ecRender(){ecStop();ecFlow={};ecTabs();({today:ecToday,bosses:ecBosses,load:ecLoad,locker:ecLocker})[ecTab]();ecBody().scrollTop=0;}
   function ecShow(html){ecStop();ecTabs();ecBody().innerHTML='<button type="button" class="linkish ec-back" data-ec="back">Back</button>'+html;const h=ecBody().querySelector('h3');if(h){h.tabIndex=-1;h.focus();}}
   const ecMono=(name,k)=>`<span class="ec-mono ec-${k}">${ecEsc(String(name).replace(/^the\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?')}</span>`;
-  const ecBat=()=>{const b=ecBattery();return `<div class="ec-bat" role="group" aria-label="Battery, 1 to 5">${[1,2,3,4,5].map(n=>`<button type="button" data-ecbat="${n}" aria-pressed="${b===n}"><span>${n}</span><i style="width:${n*18}%"></i></button>`).join('')}</div>`;};
   function ecToday(){
-    const b=ecBattery();
-    if(b===1)return ecQuiet();
-    const hint={0:'One tap at each change in your day: morning, midday, after work or school.',2:'Running low. Is a boss around? A power up or cool down might help.',3:'Middle of the road. One reset from either shelf is plenty.',4:'Good time to practice. Calm-day practice earns a bonus.',5:'Good time to practice. Calm-day practice earns a bonus.'}[b];
+    const lv=ecLevel();
+    if(ecHard(lv))return ecQuiet(lv);
+    const hint=!lv?'You haven\'t checked in yet this '+(ecSlot()==='After work or school'?'evening':ecSlot().toLowerCase())+'. Your stress check-in on Homeroom counts here, and earns a credit.':lv==='ready'?'Good time to practice. A reset you rehearse when calm is the one you\'ll reach for later, and it earns a calm-day bonus.':'A lot going on. One reset from either shelf is plenty.';
     const m=ecMonday(),left=ecPassesLeft(),today=ecDay();
     const week=[0,1,2,3,4,5,6].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);const k=ecDay(d),v=ecS.days[k]||'';
       return `<div><div class="ec-slot ${v} ${k===today?'today':''}" aria-label="${d.toLocaleDateString(undefined,{weekday:'long'})}: ${v==='st'?'practiced':v?'rest day':'open'}">${v==='st'?EC_ART.star:v?EC_ART.hallpass:''}</div><small>${d.toLocaleDateString(undefined,{weekday:'short'})}</small></div>`;}).join('');
     ecBody().innerHTML=`
-      <div class="ec-card"><b>Battery check-in · ${ecSlot()}</b><p class="ec-sub">${hint}</p>${ecBat()}
+      <div class="ec-card"><b>${lv?'Checked in: '+EC_LV[lv].n:'Check-in'} · ${ecSlot()}</b><p class="ec-sub">${hint}</p>
+        <button type="button" class="${lv?'linkish':'btn ec-wide'}" data-ec="checkin">${lv?'Check in again':'Check in on Homeroom'}</button>
         <button type="button" class="linkish" data-ec="rem">${ecS.rem.length?'Reminders on: '+ecS.rem.join(', '):'Reminders are off. Turn them on'}</button></div>
       <button type="button" class="btn primary ec-wide" data-ec="notice">I noticed a boss</button>
-      <button type="button" class="btn ec-wide" data-ec="practice">Practice a reset${b>=4?' (calm-day bonus)':''}</button>
+      <button type="button" class="btn ec-wide" data-ec="practice">Practice a reset${lv==='ready'?' (calm-day bonus)':''}</button>
       <div class="ec-stats"><div class="ec-card"><span class="ec-sub">Credits</span><b class="ec-big">${ecS.credits}</b></div><div class="ec-card"><span class="ec-sub">Pauses this week</span><b class="ec-big">${ecWeekPauses()}</b></div></div>
       <div class="ec-card"><div class="ec-row"><b class="ec-grow">This week</b><span class="ec-pill">${left} hall pass${left===1?'':'es'} left</span></div>
         <div class="ec-week">${week}</div>
@@ -5777,11 +5783,12 @@ $('#plText').textContent=pCur.steps[pIdx];
         ${!ecS.days[today]&&left?'<button type="button" class="linkish" data-ec="pass">Use a hall pass for today</button>':''}</div>
       ${ecDipCard()}`;
   }
-  function ecQuiet(){
-    ecBody().innerHTML=`<div class="ec-card"><h3>Low battery. That's okay.</h3><p>No credits or timers right now. Here are a few places to go.</p>${ecBat()}</div>
-      <button type="button" class="btn ec-wide" data-ec="gentle">Try one gentle reset</button>
-      <button type="button" class="btn ec-wide" data-ec="soft">Go to the Soft corner</button>
+  function ecQuiet(lv){
+    ecBody().innerHTML=`<div class="ec-card"><h3>${lv==='ill'?'You checked in as not okay.':'A hard moment. That\'s okay.'}</h3><p>No credits or timers right now. Your safety plan has your next step.</p></div>
       <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button>
+      <button type="button" class="btn ec-wide" data-ec="soft">Go to the Soft corner</button>
+      ${lv==='injured'?'<button type="button" class="btn ec-wide" data-ec="gentle">Try one gentle reset</button>':''}
+      <button type="button" class="linkish" data-ec="checkin">Check in again</button>
       <p class="ec-sub">Today is covered. No hall pass needed.</p>`;
   }
   const ecSugLeft=()=>EC_SUGGEST.filter(s=>!ecS.bosses.some(b=>b.name===s.n));
@@ -5856,7 +5863,7 @@ $('#plText').textContent=pCur.steps[pIdx];
   }
   function ecAfterLog(how){
     let n=ecFlow.base;const why=[ecFlow.done?'Round finished.':'Attempt logged.'];
-    if(!ecFlow.notice&&ecBattery()>=4){n+=2;why.push('Calm-day bonus.');}
+    if(!ecFlow.notice&&ecLevel()==='ready'){n+=2;why.push('Calm-day bonus.');}
     const p=$('#ecPaused');if(p&&p.checked){n+=2;ecS.pauses++;ecS.pauseLog.push(ecDay());ecS.pauseLog=ecS.pauseLog.slice(-400);why.push('Pause counted.');}
     const b=ecFlow.boss;if(b){b.tried++;if(how==='better'&&ecFlow.reset)b.works=ecFlow.reset.id;}
     ecEarn(n,why.join(' '));
@@ -5901,46 +5908,37 @@ $('#plText').textContent=pCur.steps[pIdx];
     if(ecFlow.viaPlayer){ecFlow.viaPlayer=false;openDlg($('#ecDialog'));ecLog(finished);return;}
     if(finished&&PRACTICES[k]&&PRACTICES[k].corner!=='recess'){ecS.credits+=5;ecMark('st');ecUnlocks();ecSave();renderECRow();}
   }
-  // When your dips land: average battery per part of the day over the last 14 days.
+  // When stress peaks: average check-in level per part of the day over the last 14 days.
   function ecDips(){
     const cut=new Date();cut.setDate(cut.getDate()-13);const from=ecDay(cut),sum={},cnt={};let total=0;
-    Object.keys(ecS.bat).forEach(d=>{if(d<from)return;const b=ecS.bat[d];EC_SLOTS.forEach(s=>{if(b[s]){sum[s]=(sum[s]||0)+b[s];cnt[s]=(cnt[s]||0)+1;total++;}});});
+    Object.keys(ecS.st).forEach(d=>{if(d<from)return;const b=ecS.st[d];EC_SLOTS.forEach(s=>{const v=b[s]&&EC_LV[b[s]];if(v){sum[s]=(sum[s]||0)+v.s;cnt[s]=(cnt[s]||0)+1;total++;}});});
     const avg=EC_SLOTS.filter(s=>cnt[s]).map(s=>({s,a:sum[s]/cnt[s],n:cnt[s]}));
     if(total<5)return {ready:false,left:5-total,avg};
     const ok=avg.filter(x=>x.n>=2);if(ok.length<2)return {ready:false,left:0,avg,needSlots:true};
     const lo=ok.reduce((a,b)=>b.a<a.a?b:a),hi=ok.reduce((a,b)=>b.a>a.a?b:a);
-    return {ready:true,avg,lo,hi,steady:hi.a-lo.a<0.6};
+    return {ready:true,avg,lo,hi,steady:hi.a-lo.a<0.5};
   }
   const ecSlotWord=s=>s==='After work or school'?'after work or school':s==='Morning'?'in the morning':'at midday';
+  const ecLvWord=a=>a<1.5?'mostly Ready':a<2.5?'mostly Reacting':'often Hurting or harder';
   function ecDipText(D){
-    if(!D.ready)return D.needSlots?'Check in at a couple of different times of day to see when your dips land.':'Check in '+D.left+' more time'+(D.left===1?'':'s')+' to see when your dips usually land.';
-    if(D.steady)return 'Your battery has been fairly steady across the day lately.';
-    return 'Your battery usually runs lowest '+ecSlotWord(D.lo.s)+' (about '+D.lo.a.toFixed(1)+' of 5). Is a boss showing up then?';
+    if(!D.ready)return D.needSlots?'Check in at a couple of different times of day to see when stress peaks.':'Check in '+D.left+' more time'+(D.left===1?'':'s')+' to see when your stress usually peaks.';
+    if(D.steady)return 'Your stress has been fairly even across the day lately.';
+    if(D.hi.a>=2.5)return ({Morning:'Mornings have',Midday:'Midday has'}[D.hi.s]||'After work or school has')+' often been hard lately. It may help to plan support for that time in My Safety Plan.';
+    return 'Your stress usually peaks '+ecSlotWord(D.hi.s)+' ('+ecLvWord(D.hi.a)+'). Is a boss showing up then?';
   }
   function ecDipCard(){
     const D=ecDips();
-    const bars=EC_SLOTS.map(s=>{const x=D.avg.find(v=>v.s===s);const w=x?Math.round(x.a/5*100):0;
-      return `<div class="ec-dbar"><span>${s==='After work or school'?'After work':s}</span><i><b style="width:${w}%" class="${D.ready&&!D.steady&&D.lo.s===s?'lo':''}"></b></i><em>${x?x.a.toFixed(1):'–'}</em></div>`;}).join('');
-    return `<div class="ec-card"><b>When your dips land</b><p class="ec-sub">Your average battery for each part of the day, last 14 days.</p>${bars}
-      <p style="margin:10px 0 0">${ecEsc(ecDipText(D))}</p>${D.ready&&!D.steady?`<button type="button" class="linkish" data-ecdipboss="${ecEsc(D.lo.s)}">Name a boss for ${ecEsc(ecSlotWord(D.lo.s))}</button>`:''}</div>`;
+    const bars=EC_SLOTS.map(s=>{const x=D.avg.find(v=>v.s===s);const w=x?Math.round(x.a/4*100):0;
+      return `<div class="ec-dbar"><span>${s==='After work or school'?'After work':s}</span><i><b style="width:${w}%" class="${D.ready&&!D.steady&&D.hi.s===s?'lo':''}"></b></i><em>${x?ecEsc(EC_LV[['','ready','reacting','injured','ill'][Math.round(x.a)]].n):'–'}</em></div>`;}).join('');
+    return `<div class="ec-card"><b>When stress peaks</b><p class="ec-sub">Your usual check-in for each part of the day, last 14 days. Longer bar, more stress.</p>${bars}
+      <p style="margin:10px 0 0">${ecEsc(ecDipText(D))}</p>${D.ready&&!D.steady&&D.hi.a>=2.5?'<button type="button" class="linkish" data-ec="plan">Open My Safety Plan</button>':''}${D.ready&&!D.steady&&D.hi.a<2.5?`<button type="button" class="linkish" data-ecdipboss="${ecEsc(D.hi.s)}">Name a boss for ${ecEsc(ecSlotWord(D.hi.s))}</button>`:''}</div>`;
   }
   function renderECHome(){
     const c=$('#ecHome');if(!c)return;c.hidden=!!prefs.ecOff;if(prefs.ecOff)return;
-    const b=ecBattery(),slot=ecSlot();
-    $('#ecHomeTitle').textContent=b?'Battery: '+b+' of 5':'How\'s your battery?';
-    $('#ecHomeKicker').textContent='Extra Credit · '+slot;
-    $('#ecHomeBat').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-echbat="${n}" aria-pressed="${b===n}" aria-label="${n} of 5"><span>${n}</span><i style="width:${n*18}%"></i></button>`).join('');
     const m=ecDay(ecMonday()),seen=ecS.noticeLog.filter(d=>d>=m).length,pz=ecWeekPauses();
-    $('#ecHomeStat').textContent=ecS.credits+(ecS.credits===1?' credit · ':' credits · ')+(seen?seen+' boss'+(seen===1?'':'es')+' spotted this week':'no bosses spotted yet this week')+(pz?' · '+pz+' pause'+(pz===1?'':'s'):'');
+    $('#ecHomeStat').textContent=ecS.credits+(ecS.credits===1?' credit':' credits')+' · '+(seen?seen+' boss'+(seen===1?'':'es')+' spotted this week':'no bosses spotted yet this week')+(pz?' · '+pz+' pause'+(pz===1?'':'s'):'');
     const D=ecDips(),dip=$('#ecHomeDip');dip.hidden=!D.ready||D.steady;if(!dip.hidden)dip.textContent=ecDipText(D);
   }
-  $('#ecHome').addEventListener('click',e=>{const t=e.target.closest('[data-echbat]');if(!t)return;
-    const n=+t.dataset.echbat,day=ecDay(),slot=ecSlot();ecS.bat[day]=ecS.bat[day]||{};const first=!ecS.bat[day][slot];ecS.bat[day][slot]=n;
-    if(n===1){ecMark('rest');ecSave();renderECHome();ecTab='today';$('#ecToast').hidden=true;ecRender();openDlg($('#ecDialog'));return;}
-    let msg='Battery saved.';if(first){ecS.credits+=1;ecMark('st');msg='+1 credit. Battery checked.';}
-    const u=ecUnlocks();if(u.length)msg+=' Unlocked: '+u.join(', ')+'.';
-    if(n===2)msg+=' Running low. Extra Credit has a quick reset when you want one.';
-    ecSave();renderECHome();renderECRow();notify(msg);});
   function renderECRow(){const w=$('#ecRowWrap');if(!w)return;w.hidden=!!prefs.ecOff;$('#ecRowSub').textContent=ecS.credits+' credits · '+(ecS.days[ecDay()]==='st'?'today\'s sticker earned':'bosses, resets and stickers');}
   $('#ecTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ectab]');if(b){ecTab=b.dataset.ectab;ecRender();}});
   $('#ecClose').addEventListener('click',()=>$('#ecDialog').close());
@@ -5949,10 +5947,6 @@ $('#plText').textContent=pCur.steps[pIdx];
   $('#helpFab').addEventListener('click',()=>{if(!prefs.ecOff){ecMark('rest');ecSave();}});
   ecBody().addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-    if(d.ecbat){const n=+d.ecbat,day=ecDay(),slot=ecSlot();ecS.bat[day]=ecS.bat[day]||{};const first=!ecS.bat[day][slot];ecS.bat[day][slot]=n;
-      Object.keys(ecS.bat).sort().slice(0,-60).forEach(k=>delete ecS.bat[k]);
-      if(n===1){ecMark('rest');ecSave();return ecRender();}
-      ecSave();ecRender();if(first)ecEarn(1,'Battery checked.');return;}
     if(d.ecboss)return ecBossFile(d.ecboss);
     if(d.ecdipboss){ecAddBoss();$('#ecBWhen').value=d.ecdipboss==='After work or school'?'After work or school':d.ecdipboss==='Morning'?'Mornings':'Midday';$('#ecBName').focus();return;}
     if(d.ecpick){ecFlow={notice:true,len:60};ecS.ms.noticed=true;ecS.credits+=3;ecMark('st');ecS.noticeLog.push(ecDay());ecS.noticeLog=ecS.noticeLog.slice(-400);
@@ -5973,7 +5967,8 @@ $('#plText').textContent=pCur.steps[pIdx];
     switch(d.ec){
       case 'back':return ecRender();
       case 'notice':return ecNotice();
-      case 'practice':ecFlow={len:60};return ecChoose(ecBattery()&&ecBattery()<=2?'pow':'cool');
+      case 'practice':ecFlow={len:60};return ecChoose('cool');
+      case 'checkin':return ecToCheckin();
       case 'gentle':ecFlow={len:60};return ecChoose('cool');
       case 'plan':return ecToPlan();
       case 'soft':return ecToSoft();
@@ -5998,8 +5993,8 @@ $('#plText').textContent=pCur.steps[pIdx];
   ['#settingsBtn','#settingsHdrBtn'].forEach(s=>{const b=$(s);if(b)b.addEventListener('click',()=>{$('#setEc').checked=!prefs.ecOff;});});
   // Opt-in reminders: a gentle note when the app opens during a time the person picked.
   setTimeout(()=>{if(prefs.ecOff)return;const slot=ecSlot(),day=ecDay();
-    if(!ecS.rem.includes(slot)||(ecS.bat[day]&&ecS.bat[day][slot])||ecS.remSeen[slot]===day)return;
-    ecS.remSeen[slot]=day;ecSave();notify('Extra Credit: time for a '+slot.toLowerCase()+' battery check-in. It\'s in My Locker.');},2500);
+    if(!ecS.rem.includes(slot)||(ecS.st[day]&&ecS.st[day][slot])||ecS.remSeen[slot]===day)return;
+    ecS.remSeen[slot]=day;ecSave();notify('Time for your '+(slot==='After work or school'?'after-work':slot.toLowerCase())+' check-in. How\'s your stress right now?');},2500);
   renderECRow();renderECHome();
   initRooms();
 })();
