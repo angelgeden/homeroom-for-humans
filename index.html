@@ -1573,8 +1573,9 @@
 </div>
 <div id="breathe" class="hidden" role="dialog" aria-modal="true" aria-label="Breathe with me">
   <div class="bmodes" role="group" aria-label="Breathing pattern">
-    <button type="button" data-bmode="calm" aria-pressed="true">Calm · in 4, out 6</button>
-    <button type="button" data-bmode="box" aria-pressed="false">Box · 4-4-4-4</button>
+    <button type="button" data-bmode="calm" aria-pressed="true">Calm<br>in 4, out 6</button>
+    <button type="button" data-bmode="box" aria-pressed="false">Box<br>4-4-4-4</button>
+    <button type="button" data-bmode="relaxed" aria-pressed="false">Relaxed<br>4-2-4-2</button>
   </div>
   <div class="bstage"><div id="bCircle"></div></div>
   <div id="bPhase" aria-live="polite">Breathe in</div>
@@ -2455,7 +2456,7 @@
   // =====================================================================
   //  Guided breathing
   // =====================================================================
-  const PATTERNS={calm:[['Breathe in',4,1],['Breathe out',6,0]],box:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]]};
+  const PATTERNS={calm:[['Breathe in',4,1],['Breathe out',6,0]],box:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]],relaxed:[['Breathe in',4,1],['Pause',2,1],['Breathe out',4,0],['Pause',2,0]]};
   let bMode='calm',bTimer=null,bTick=null,bBreaths=0,bStart=0,wakeLock=null,lastFocus=null;
   function bStatsText(){const s=Math.floor((Date.now()-bStart)/1000);$('#bStats').textContent=`${bBreaths} ${bBreaths===1?'breath':'breaths'} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
   function runPhase(i){
@@ -4151,7 +4152,7 @@
   };
   const CORNER_ICON={make:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="34" width="10" height="32" rx="2"/><path d="M20 34 L25 21 L30 34"/><path d="M20 42 H30 M20 58 H30"/><rect x="35" y="28" width="10" height="38" rx="2"/><path d="M35 28 L40 15 L45 28"/><path d="M35 36 H45 M35 58 H45"/><rect x="50" y="36" width="10" height="30" rx="2"/><path d="M50 36 L55 23 L60 36"/><path d="M50 44 H60 M50 58 H60"/></svg>',meditation:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 Q29 44 40 24 Q51 44 40 60 Z"/><path d="M40 60 Q22 56 17 38 Q34 40 40 60"/><path d="M40 60 Q58 56 63 38 Q46 40 40 60"/><path d="M20 64 Q40 70 60 64"/></svg>',soft:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="30" width="48" height="12" rx="6"/><rect x="14" y="44" width="52" height="12" rx="6"/><rect x="12" y="58" width="56" height="10" rx="5"/><path d="M40 26 C34 20 30 14 36 12 C38 11 40 13 40 15 C40 13 42 11 44 12 C50 14 46 20 40 26 Z"/></svg>',garden:'<svg viewBox="8 8 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 H56 L51 68 H29 Z"/><path d="M40 50 V30"/><path d="M40 38 Q28 36 26 24 Q38 26 40 38"/><path d="M40 33 Q52 31 54 21 Q42 21 40 33"/></svg>'};
   const CORNERS={
-    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','sound','yoga','bodyscan','notice']},
+    meditation:{name:'Meditation corner',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',list:['breathe','palmbreath','sound','yoga','bodyscan','notice']},
     yoga:{name:'Yoga',parent:'meditation',color:'#5E5CE6',deep:'#24225E',img:'meditate',alt:'Angel meditating with eyes closed',groups:[
       {title:'Rest and stretch',note:'Slow, gentle poses for when you need to soften.',list:['restpose','childpose','heartopener','chestopener']},
       {title:'Wake up: breath',note:'For heavy, low-energy days. These wake you up instead of calming you down. If one leaves you jumpy, dizzy or feeling worse, stop and breathe normally. That tells you something useful. It isn\'t failing. If you have a medical condition, check with your doctor first.',list:['ly_stair1','ly_stair2','ly_sun','ly_bellows','ly_joy','ly_pull','ly_power','ly_buzz']},
@@ -4168,7 +4169,7 @@
   };
   const PRACTICES={
     yoga:{title:'Yoga',sub:'Poses and breath to rest or wake up',corner:'meditation',min:24,count:43},
-    breathe:{title:'Breathe with me',sub:'Calm or box breathing',corner:'meditation',min:2},
+    breathe:{title:'Breathe with me',sub:'Calm, box or relaxed breathing',corner:'meditation',min:2},
     sound:{title:'Sound bath',sub:'Singing bowl or a steady tone',corner:'meditation',min:5},
     restpose:{title:'Resting pose (savasana)',sub:'Lie down and let the floor hold you',corner:'meditation',min:5,steps:[
       'Lie on your back on a bed, mat or rug. If lying down doesn\'t feel okay, sit back in a comfy chair instead.',
@@ -4211,6 +4212,15 @@
       'Ask: where do I feel it in my body?',
       'Say it to yourself kindly: "I\'m noticing I feel ___." Naming a feeling can make it a little easier to hold.',
       'If you want, log it in My Locker so you can see your patterns later.']},
+    palmbreath:{title:'Palm breathing',sub:'Trace your fingers, one breath each',corner:'meditation',min:2,steps:[
+      'Sit comfortably. Hold one hand out in front of you, palm up, with your fingers spread a little. Giving your hands something to do can help a busy mind settle.',
+      'Rest the pointer finger of your other hand at the base of your thumb, on the outside edge.',
+      'Breathe in slowly through your nose while you trace up your thumb to the tip. Counting to 4 can help.',
+      'Pause at the tip for a moment, if that feels okay.',
+      'Breathe out slowly while you trace down the other side, into the dip before your next finger. Let the breath out be a little longer than the breath in, around a count of 6, and pause again in the dip.',
+      'Keep going: trace up each finger as you breathe in and down as you breathe out, all the way to your pinky. That is five slow breaths.',
+      'Trace back toward your thumb, or switch hands for another round. Then rest your hands and notice how you feel.',
+      'Tip: try it a few times when you already feel calm. It will feel more familiar when you really need it.']},
     ly_stair1:{title:'Stair-step breath',sub:'Viloma · ride up, step down',corner:'meditation',min:2,steps:[
       'Sit or lie down. This one is for heavy, low-energy moments.',
       'Breathe in slowly through your nose. Picture a glass elevator carrying you up to a mountaintop.',
@@ -4842,6 +4852,7 @@
     else notify(b.dataset.feel==='lighter'?'Nice. Turns out recess still works for grown-ups.':'Thanks for checking in. Showing up still counts.');
   }));
   const FIGS={
+    palmbreath:'<path d="M131 168 L138 150 L142 114 L140 109 L167 67 L168 65 L167 62 L166 60 L163 59 L159 59 L133 98 L132 98 L129 96 L124 96 L124 94 L136 36 L135 33 L134 31 L130 30 L127 31 L124 35 L110 96 L109 97 L105 97 L104 96 L102 27 L99 23 L96 22 L93 22 L91 25 L90 28 L92 97 L91 99 L86 99 L85 98 L70 43 L66 40 L61 40 L59 43 L58 48 L73 101 L70 115 L68 116 L39 98 L36 98 L33 100 L32 104 L33 108 L68 132 L76 168"/><path class="t d" d="M62 136 L29 113 L25 107 L25 101 L27 97 L31 93 L35 91 L40 91 L45 93 L65 106 L66 101 L52 49 L52 42 L56 36 L61 34 L68 34 L73 37 L76 42 L85 73 L84 26 L85 21 L89 17 L93 16 L98 16 L105 19 L108 25 L110 69 L118 33 L120 28 L125 24 L132 23 L138 26 L142 31 L142 38 L131 89 L152 57 L155 54 L160 52 L166 53 L170 55 L173 60 L174 65 L172 70 L147 109 L148 115 L145 150"/><circle class="t" cx="62" cy="136" r="5" fill="#fff"/>',
     ly_stair1:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M146 118 h12 v-12 h12 v-12 h12 v-12"/>',
     ly_stair2:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L124 100 L104 116"/><path class="t" d="M136 118 h9 v-12 h9 v-12 h9 v12 h9 v12 h9"/>',
     ly_sun:'<circle cx="100" cy="46" r="13"/><path d="M100 60 V112"/><path d="M100 112 L58 128 L122 142 M100 112 L142 128 L78 142"/><path d="M100 72 L76 100 L96 116 M100 72 L128 92 L108 56"/><circle class="t" cx="160" cy="34" r="9"/><path class="t" d="M160 16 v6 M160 46 v6 M142 34 h6 M172 34 h6 M147 21 l4 4 M169 43 l4 4 M147 47 l4 -4 M169 25 l4 -4"/>',
