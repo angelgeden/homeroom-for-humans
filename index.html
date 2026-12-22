@@ -1128,6 +1128,14 @@
     .ec-slot svg{width:60%;height:auto}.ec-slot.today{outline:2px solid var(--ink);outline-offset:2px}
     .ec-mono{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none;font-size:.9rem}
     .ec-cool{background:#5E5CE6}.ec-pow{background:#2F6FA8}.ec-new{background:var(--surface);color:var(--ink)}
+    .rem-list{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+    .rem-time{display:flex;gap:10px;align-items:center}
+    .rem-time input{flex:1;min-width:0;min-height:44px;font-size:1.05rem}
+    .rem-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 14px}
+    .rem-days button{min-width:0;padding:0;min-height:44px;border:1px solid var(--line2);border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+    .rem-days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .rem-row{margin:0 0 14px}
+    #remDialog [hidden]{display:none!important}
     .ec-opt{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
     .ec-opt input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
     .ec-opt .t{display:flex;flex-direction:column}.ec-opt small{color:var(--muted)}
@@ -1220,6 +1228,7 @@
   <section id="checkView" role="tabpanel" aria-labelledby="checkTab" class="hidden" hidden>
     <div class="pending-slot"></div>
     <div class="guide-row" style="gap:8px"><button type="button" class="btn" id="skillsCheckBtn">🧰 Skills</button><button type="button" class="btn" id="thoughtCheckBtn">📝 Thought log</button><button type="button" class="btn" id="guideBtn">📚 Emotion guide</button></div>
+    <p class="rem-row"><button type="button" class="linkish" data-rem="open"></button></p>
     <div id="checkResult"></div>
     <form id="checkForm" novalidate>
       <div class="check-card">
@@ -1736,6 +1745,11 @@
       <div class="row-btns"><button type="button" class="btn" id="setGuide">📚 Open the emotion guide</button><button type="button" class="btn" id="setSkills">🧰 Open the skills library</button><button type="button" class="btn" id="setThoughts">📝 Open the thought log</button></div>
     </section>
     <section class="set-sec">
+      <h3>Check-in reminders</h3>
+      <p>Get a nudge to do an emotion check-in, at one time or a few. Off unless you turn it on.</p>
+      <button type="button" class="linkish" data-rem="open"></button>
+    </section>
+    <section class="set-sec">
       <h3>Privacy &amp; safety</h3>
       <p>Quick exit leaves the app right away and opens an ordinary web page, in case someone checks your phone. It doesn't erase your browser history.</p>
       <label class="toggle-row"><input type="checkbox" id="setQexit"> <span>Show a Quick exit button on every screen</span></label>
@@ -1776,6 +1790,33 @@
       <p class="tiny">My Safety Plan is a personal planning tool, not an emergency service or medical advice. It works best alongside care from a clinician and the people you trust. If you are in danger, call your local emergency number.</p>
     </section>
     <div class="dialog-actions"><span></span><button type="submit" class="btn primary">Done</button></div>
+  </form>
+</dialog>
+<dialog id="remDialog" aria-labelledby="remTitle">
+  <form method="dialog" id="remForm" novalidate>
+    <h2 id="remTitle">Check-in reminders</h2>
+    <p>A nudge to notice how you're feeling. Pick one time or a few.</p>
+    <label class="toggle-row"><input type="checkbox" id="remOn"> <span>Remind me to check in</span></label>
+    <div id="remBody">
+      <span class="field-label">Times</span>
+      <div class="rem-list" id="remTimes"></div>
+      <p><button type="button" class="linkish" id="remAdd">Add another time</button></p>
+      <span class="field-label" id="remDaysLabel">Days</span>
+      <div class="rem-days" id="remDays" role="group" aria-labelledby="remDaysLabel"></div>
+      <div id="remStyle" hidden>
+        <span class="field-label">How it reaches you</span>
+        <label class="ec-opt"><input type="radio" name="remStyle" value="note"><span class="t"><b>Notification</b><small>A quiet banner. Follows silent mode and Focus.</small></span></label>
+        <label class="ec-opt" id="remAlarmOpt"><input type="radio" name="remStyle" value="alarm"><span class="t"><b>Alarm</b><small>Rings until you stop it, even in silent mode or Focus.</small></span></label>
+        <p class="tiny" id="remAlarmNo" hidden>Alarms need iOS 26 or later.</p>
+        <p class="tiny">It only says "Time for your check-in." Your answers never show in it.</p>
+      </div>
+      <div id="remWeb" hidden>
+        <p class="tiny">On the web, Homeroom can only remind you while it's open. To get an alert when it's closed, add these times to your calendar. If you change them later, delete the old calendar events.</p>
+        <button type="button" class="btn" id="remCal">Add to my calendar</button>
+      </div>
+    </div>
+    <p class="form-error hidden" id="remErr" role="alert"></p>
+    <div class="dialog-actions"><button type="button" class="btn" id="remCancel">Cancel</button><button type="submit" class="btn primary" id="remSave">Save</button></div>
   </form>
 </dialog>
 <dialog id="meDialog" aria-labelledby="meTitle">
@@ -5657,6 +5698,128 @@ $('#plText').textContent=pCur.steps[pIdx];
   /* Homeroom: guided setup opens the first time someone opens My Backpack */
   showLock();
 
+  /* ============ CHECK-IN REMINDERS ============
+     Always opt-in. Saved on this device in prefs.reminders = {on, style, times, days} (days: 0 = Sunday).
+     iPhone app: Capacitor's LocalNotifications plugin for notifications, and the app's own HomeroomAlarm
+     plugin (AlarmKit, iOS 26+) for alarms. Web: a note while the app is open, plus a calendar file,
+     because browsers can't schedule alerts for later without a server. */
+  const REM_MAX=6,REM_ID=7100,REM_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const REM_TITLE='Homeroom',REM_TEXT='Time for your check-in';
+  const remCap=window.Capacitor,remNative=!!(remCap&&remCap.isNativePlatform&&remCap.isNativePlatform());
+  const remPlug=n=>remNative&&remCap.Plugins&&remCap.Plugins[n]||null;
+  function remGet(){const r=prefs.reminders||{};
+    const times=[...new Set((Array.isArray(r.times)?r.times:[]).filter(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))].sort().slice(0,REM_MAX);
+    const days=[...new Set((Array.isArray(r.days)?r.days:[0,1,2,3,4,5,6]).filter(d=>Number.isInteger(d)&&d>=0&&d<7))].sort();
+    return {on:!!r.on&&!!times.length&&!!days.length,style:r.style==='alarm'?'alarm':'note',times,days};}
+  const remClock=t=>{const [h,m]=t.split(':');return new Date(2000,0,1,+h,+m).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});};
+  function remLabel(){const r=remGet();return r.on?'Reminders on: '+r.times.map(remClock).join(', '):'Reminders are off. Turn them on';}
+  function remPaint(){document.querySelectorAll('[data-rem="open"]').forEach(b=>b.textContent=remLabel());}
+  // Clears whatever is scheduled, then schedules what's saved. With ask=false it never shows a permission prompt.
+  // Returns '' when it worked, or the reason it didn't.
+  async function remSync(ask){
+    const r=remGet(),ln=remPlug('LocalNotifications'),al=remPlug('HomeroomAlarm');
+    if(!remNative)return '';
+    if(ln)await ln.cancel({notifications:Array.from({length:REM_MAX*8},(_,i)=>({id:REM_ID+i}))});
+    if(al)await al.set({alarms:[]});
+    if(!r.on)return '';
+    if(r.style==='alarm'){
+      if(!al||!(await al.status()).available)return 'Alarms need iOS 26 or later. Pick Notification instead.';
+      const ok=ask?(await al.request()).granted:(await al.status()).granted;
+      if(!ok)return 'Alarms are turned off for Homeroom. Turn them on in your phone\'s Settings, under Homeroom, then save again.';
+      await al.set({title:REM_TEXT,alarms:r.times.map(t=>({hour:+t.slice(0,2),minute:+t.slice(3),days:r.days}))});
+      return '';
+    }
+    if(!ln)return 'Update the Homeroom app to get notifications.';
+    let p=(await ln.checkPermissions()).display;
+    if(p!=='granted'&&ask)p=(await ln.requestPermissions()).display;
+    if(p!=='granted')return 'Notifications are turned off for Homeroom. Turn them on in your phone\'s Settings, under Homeroom, then save again.';
+    const list=[];
+    r.times.forEach((t,i)=>{const at={hour:+t.slice(0,2),minute:+t.slice(3)};
+      (r.days.length===7?[-1]:r.days).forEach(d=>list.push({id:REM_ID+i*8+d+1,title:REM_TITLE,body:REM_TEXT,sound:'default',extra:{open:'check'},schedule:{on:d<0?at:{weekday:d+1,...at}}}));});
+    await ln.schedule({notifications:list});
+    return '';
+  }
+  function remGo(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());runAction('check');window.scrollTo(0,0);}
+  let remDraft=null;
+  function remError(t){const e=$('#remErr');e.textContent=t;e.classList.toggle('hidden',!t);}
+  function remRender(){
+    $('#remBody').hidden=!$('#remOn').checked;
+    const box=$('#remTimes');box.replaceChildren();
+    remDraft.times.forEach((t,i)=>{const row=node('div',{class:'rem-time'}),inp=node('input',{type:'time','aria-label':'Reminder time '+(i+1)});inp.value=t;
+      inp.addEventListener('input',()=>{remDraft.times[i]=inp.value;});row.append(inp);
+      if(remDraft.times.length>1){const x=node('button',{type:'button',class:'btn','aria-label':'Remove time '+(i+1)},'Remove');x.addEventListener('click',()=>{remDraft.times.splice(i,1);remRender();$('#remAdd').focus();});row.append(x);}
+      box.append(row);});
+    $('#remAdd').hidden=remDraft.times.length>=REM_MAX;
+    const days=$('#remDays');days.replaceChildren();
+    REM_DAYS.forEach((n,d)=>{const b=node('button',{type:'button','aria-label':n,'aria-pressed':remDraft.days.includes(d)},n.slice(0,2));
+      b.addEventListener('click',()=>{const on=!remDraft.days.includes(d);remDraft.days=on?[...remDraft.days,d].sort():remDraft.days.filter(x=>x!==d);b.setAttribute('aria-pressed',on);});days.append(b);});
+  }
+  async function openReminders(){
+    remDraft=remGet();if(!remDraft.times.length)remDraft.times=['09:00'];if(!remDraft.days.length)remDraft.days=[0,1,2,3,4,5,6];
+    $('#remOn').checked=remDraft.on;remError('');
+    $('#remStyle').hidden=!remNative;$('#remWeb').hidden=remNative;
+    remRender();openDlg($('#remDialog'));
+    if(!remNative)return;
+    let can=false;try{const al=remPlug('HomeroomAlarm');can=!!al&&(await al.status()).available;}catch(e){}
+    $('#remAlarmOpt').hidden=!can;$('#remAlarmNo').hidden=can;
+    $('#remForm').elements.remStyle.value=can?remDraft.style:'note';
+  }
+  // Checks the form and saves it. Returns false, with the reason on screen, if something needs fixing.
+  function remStore(){
+    const on=$('#remOn').checked,times=[...new Set(remDraft.times.filter(Boolean))].sort();
+    if(on&&!times.length){remError('Pick a time first.');return false;}
+    if(on&&!remDraft.days.length){remError('Pick at least one day.');return false;}
+    prefs.reminders={on,style:remNative&&$('#remForm').elements.remStyle.value==='alarm'?'alarm':'note',times,days:remDraft.days,since:Date.now()};
+    savePrefs();remPaint();remError('');return true;
+  }
+  function remICS(r){
+    const pad=n=>String(n).padStart(2,'0'),day=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),by=['SU','MO','TU','WE','TH','FR','SA'];
+    const url=location.href.split('#')[0]+'#checkin',stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+    const first=new Date();first.setHours(12,0,0,0);while(!r.days.includes(first.getDay()))first.setDate(first.getDate()+1);
+    const ev=r.times.flatMap(t=>['BEGIN:VEVENT','UID:checkin-'+t.replace(':','')+'@homeroom-for-humans','DTSTAMP:'+stamp,'DTSTART:'+day(first)+'T'+t.replace(':','')+'00','DURATION:PT5M',
+      'RRULE:FREQ=WEEKLY;BYDAY='+r.days.map(d=>by[d]).join(','),'SUMMARY:'+REM_TEXT,'URL:'+url,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+REM_TEXT,'TRIGGER:PT0M','END:VALARM','END:VEVENT']);
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homeroom for Humans//Check-in reminders//EN',...ev,'END:VCALENDAR',''].join('\r\n');
+  }
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rem="open"]'))openReminders();});
+  $('#remOn').addEventListener('change',()=>{remError('');remRender();});
+  $('#remAdd').addEventListener('click',()=>{const last=remDraft.times[remDraft.times.length-1]||'09:00';remDraft.times.push(pad2((+last.slice(0,2)+4)%24)+last.slice(2));remRender();$('#remTimes').lastElementChild.firstElementChild.focus();});
+  const pad2=n=>String(n).padStart(2,'0');
+  $('#remCancel').addEventListener('click',()=>$('#remDialog').close());
+  $('#remCal').addEventListener('click',()=>{if(remStore())downloadBlob(remICS(remGet()),'homeroom-check-ins.ics','text/calendar');});
+  $('#remForm').addEventListener('submit',async e=>{
+    e.preventDefault();const before=prefs.reminders;if(!remStore())return;
+    const b=$('#remSave');b.disabled=true;let why;
+    try{why=await remSync(true);}catch(x){why='That didn\'t save. Try again.';}
+    b.disabled=false;
+    if(why){prefs.reminders=before;savePrefs();remPaint();remError(why);try{await remSync(false);}catch(x){}return;}
+    $('#remDialog').close();notify(remGet().on?'Reminders set.':'Reminders are off.');
+  });
+  // While the app is open: one note per reminder time, up to 3 hours after it, unless they've checked in since.
+  async function remTick(){
+    const r=remGet(),now=new Date();if(!r.on||document.visibilityState==='hidden'||!r.days.includes(now.getDay()))return;
+    if(!$('#lock').classList.contains('hidden'))return;
+    const due=r.times.map(t=>new Date(now.getFullYear(),now.getMonth(),now.getDate(),+t.slice(0,2),+t.slice(3))).filter(d=>d<=now&&now-d<3*36e5).pop();
+    if(!due||due.getTime()<=(prefs.reminders.seen||0)||due.getTime()+6e4<=(prefs.reminders.since||0))return;
+    prefs.reminders.seen=due.getTime();savePrefs();
+    if(remNative){try{const p=r.style==='alarm'?(await remPlug('HomeroomAlarm').status()).granted:(await remPlug('LocalNotifications').checkPermissions()).display==='granted';if(p)return;}catch(e){}}
+    if(plan.checkins.some(c=>new Date(c.at)>=due))return;
+    notify(REM_TEXT+'. How are you feeling?');
+  }
+  function initReminders(){
+    // Times picked in Extra Credit before reminders had their own setting carry over.
+    const old=(readJSON('homeroom-extra-credit-v1',null)||{}).rem;
+    if(!prefs.reminders&&Array.isArray(old)&&old.length){prefs.reminders={on:true,style:'note',days:[0,1,2,3,4,5,6],since:Date.now(),
+      times:old.map(s=>({'Morning':'09:00','Midday':'12:00','After work or school':'17:00'}[s])).filter(Boolean)};savePrefs();}
+    remPaint();
+    const ln=remPlug('LocalNotifications'),al=remPlug('HomeroomAlarm');
+    if(ln)ln.addListener('localNotificationActionPerformed',a=>{const x=a&&a.notification&&a.notification.extra;if(x&&x.open==='check')remGo();});
+    const opened=async()=>{if(al)try{if((await al.opened()).open)remGo();}catch(e){}};
+    remSync(false).catch(()=>{});opened();
+    if(location.hash==='#checkin')remGo();
+    window.addEventListener('hashchange',()=>{if(location.hash==='#checkin')remGo();});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){opened();remTick();}});
+    setTimeout(remTick,2500);setInterval(remTick,30000);
+  }
   /* ============ EXTRA CREDIT ============
      A self-contained game mode: credits for noticing a feeling early and trying a reset.
      Credits only go up and are never spent. Everything is saved on this device under EC_KEY,
@@ -5736,7 +5899,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     {id:'c-dahlia',kind:'ch',n:'Dahlia blossom',ms:'Practice on 20 different days'}];
   const ecArt=id=>{const it=EC_ITEMS.find(x=>x.id===id);return !it?'':it.kind==='st'?`<img src="images/sticker-${id}.webp" alt="" width="96" height="96" loading="lazy">`:`<img src="images/charm-${id.slice(2)}.webp" alt="" width="128" height="128" loading="lazy">`;};
   const ecFresh=()=>({v:1,credits:0,pauses:0,pauseLog:[],days:{},bat:{},passWeek:'',passesUsed:0,ms:{},got:[],placed:{st:['star','apple','pencil','locker'],ch:[]},cnt:{calm:0,resets:0,tried:[],added:0,pdays:[]},
-    load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},rem:[],remSeen:{},
+    load:{cool:['q_exhale','ly_eagle','q_cold'],pow:['q_squats','ly_power','q_outside']},custom:{},
     noticeLog:[],st:{},bosses:EC_STARTERS.map((b,i)=>({id:'s'+i,name:b.n,k:b.k,when:b.when,tells:b.t,feels:b.f,works:b.w,says:'',seen:0,tried:0,notes:[]}))});
   let ecS=readJSON(EC_KEY,null);if(!ecS||typeof ecS!=='object')ecS=ecFresh();
   {const f=ecFresh();for(const k in f)if(ecS[k]==null)ecS[k]=f[k];}
@@ -5785,7 +5948,7 @@ $('#plText').textContent=pCur.steps[pIdx];
     ecBody().innerHTML=`
       <div class="ec-card"><b>${lv?'Checked in: '+EC_LV[lv].n:'Check-in'} · ${ecSlot()}</b><p class="ec-sub">${hint}</p>
         <button type="button" class="${lv?'linkish':'btn ec-wide'}" data-ec="checkin">${lv?'Check in again':'Check in on Homeroom'}</button>
-        <button type="button" class="linkish" data-ec="rem">${ecS.rem.length?'Reminders on: '+ecS.rem.join(', '):'Reminders are off. Turn them on'}</button></div>
+        <button type="button" class="linkish" data-rem="open">${ecEsc(remLabel())}</button></div>
       <button type="button" class="btn primary ec-wide" data-ec="notice">I noticed a boss</button>
       <button type="button" class="btn ec-wide" data-ec="practice">Practice a reset${lv==='ready'?' (calm-day bonus)':''}</button>
       <div class="ec-stats"><div class="ec-card"><span class="ec-sub">Credits</span><b class="ec-big">${ecS.credits}</b></div><div class="ec-card"><span class="ec-sub">Pauses this week</span><b class="ec-big">${ecWeekPauses()}</b></div></div>
@@ -5907,11 +6070,6 @@ $('#plText').textContent=pCur.steps[pIdx];
       <button type="button" class="btn primary ec-wide" data-ec="saveboss">Save boss</button>
       <p class="group-label" style="margin-top:18px">Or pick a suggested one</p>${ecSugList()}`);
   }
-  function ecRem(){
-    ecShow(`<h3>Check-in reminders</h3><p class="ec-sub">Off unless you turn them on. Pick the times that fit your day. For now, Homeroom reminds you when you open the app during a time you picked.</p>
-      ${EC_SLOTS.map(t=>`<label class="ec-opt"><input type="checkbox" data-ecrem="${t}" ${ecS.rem.includes(t)?'checked':''}><span class="t"><b>${t}</b><small>${t==='Morning'?'Before 11 AM':t==='Midday'?'11 AM to 3 PM':'After 3 PM'}</small></span></label>`).join('')}
-      <button type="button" class="btn primary ec-wide" data-ec="saverem">Save</button>`);
-  }
   function ecToPlan(){ecStop();$('#ecDialog').close();toPack('quick');}
   function ecToSoft(){ecStop();$('#ecDialog').close();setRoom('corners',{focusTop:false});showCorner('soft');}
   function openEC(){if(prefs.ecOff)return;ecTab='today';$('#ecToast').hidden=true;ecRender();openDlg($('#ecDialog'));}
@@ -5988,8 +6146,6 @@ $('#plText').textContent=pCur.steps[pIdx];
       case 'stop':return ecLog(false);
       case 'pass':if(!ecPassesLeft())return;ecS.passesUsed++;ecS.ms.pass=true;ecS.days[ecDay()]='ps';ecRender();return ecSay('Hall pass used. Today counts as a rest day.');
       case 'addboss':return ecAddBoss();
-      case 'rem':return ecRem();
-      case 'saverem':ecS.rem=[...ecBody().querySelectorAll('[data-ecrem]:checked')].map(x=>x.dataset.ecrem);ecRender();return ecSay(ecS.rem.length?'Reminders set.':'Reminders are off.');
       case 'savenote':{const v=$('#ecNote').value.trim();if(v&&ecFlow.boss){ecFlow.boss.notes.push(v);ecS.credits+=1;ecRender();return ecSay('+1 credit. Note saved.');}return ecRender();}
       case 'saveshelf':{const k=ecFlow.edit,v=$('#ecCustom').value.trim();let sel=[...ecBody().querySelectorAll('[data-ecslot]:checked')].map(x=>x.dataset.ecslot);
         if(v){if(EC_NEVER.test(v))return ecSafety();const id='c_'+Date.now();ecS.custom[id]={k,n:v};sel.unshift(id);}
@@ -6004,12 +6160,9 @@ $('#plText').textContent=pCur.steps[pIdx];
     <button type="button" class="btn primary ec-wide" data-ec="plan">Open My Safety Plan</button><p class="ec-sub">If you're in crisis in the US, call or text 988. Outside the US, contact your local crisis line.</p>`);}
   $('#setEc').addEventListener('change',e=>{prefs.ecOff=!e.target.checked;savePrefs();renderECRow();renderECHome();});
   ['#settingsBtn','#settingsHdrBtn'].forEach(s=>{const b=$(s);if(b)b.addEventListener('click',()=>{$('#setEc').checked=!prefs.ecOff;});});
-  // Opt-in reminders: a gentle note when the app opens during a time the person picked.
-  setTimeout(()=>{if(prefs.ecOff)return;const slot=ecSlot(),day=ecDay();
-    if(!ecS.rem.includes(slot)||(ecS.st[day]&&ecS.st[day][slot])||ecS.remSeen[slot]===day)return;
-    ecS.remSeen[slot]=day;ecSave();notify('Time for your '+(slot==='After work or school'?'after-work':slot.toLowerCase())+' check-in. How\'s your stress right now?');},2500);
   renderECRow();renderECHome();
   initRooms();
+  initReminders();
 })();
 </script>
 </body>
